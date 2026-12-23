@@ -366,6 +366,7 @@ export function Example() {
 - `title` (`string`, default: `"AI Response"`): Card heading.
 - `thinkingDelay` (`number`, default: `900`): Thinking phase delay (ms).
 - `wordInterval` (`number`, default: `85`): Delay between words (ms).
+- `labels` (`{ generate?, generateAgain?, stop?, copy?, copied?, interrupted? }`, default: `English defaults`): Custom button and status text.
 - `sound` (`boolean`, default: `false`): Enables Web Audio feedback.
 
 **Example**:
@@ -608,6 +609,7 @@ export function Example() {
 **Props**:
 - `items` (`CommandItem[]`, default: `required`): Commands ({ id, label, hint?, onSelect? }).
 - `shortcut` (`boolean`, default: `true`): Enables Ctrl+K / Cmd+K shortcut.
+- `selectedLabel` (`string`, default: `"Selected:"`): Prefix before the last selected command.
 - `sound` (`boolean`, default: `false`): Enables Web Audio feedback.
 
 **Example**:
@@ -730,6 +732,9 @@ export function Example() {
 - `before` (`React.ReactNode`, default: `required`): Left / before layer.
 - `after` (`React.ReactNode`, default: `required`): Right / after layer.
 - `defaultPosition` (`number`, default: `50`): Initial split percentage (0–100).
+- `beforeLabel` (`string`, default: `"Before"`): Text badge shown on the before side.
+- `afterLabel` (`string`, default: `"After"`): Text badge shown on the after side.
+- `showLabels` (`boolean`, default: `true`): Shows or hides the corner labels.
 
 **Example**:
 ```tsx
@@ -752,8 +757,10 @@ export function Example() {
 
 **Props**:
 - `title` (`string`, default: `required`): Action title.
+- `eyebrow` (`string`, default: `"Agent permission"`): Small label above the title.
 - `description` (`string`, default: `required`): Action details.
 - `command` (`string`, default: `undefined`): Optional command preview.
+- `labels` (`{ approve?, reject?, approved?, rejected?, reset? }`, default: `English defaults`): Custom button and badge text.
 - `sound` (`boolean`, default: `false`): Enables Web Audio feedback.
 
 **Example**:
@@ -780,6 +787,8 @@ export function Example() {
 - `used` (`number`, default: `required`): Consumed tokens.
 - `limit` (`number`, default: `required`): Maximum token limit.
 - `title` (`string`, default: `"Context window"`): Card heading.
+- `unit` (`string`, default: `"tokens"`): Token unit label.
+- `remainingLabel` (`string`, default: `"remaining"`): Suffix for remaining count.
 
 **Example**:
 ```tsx
@@ -800,6 +809,7 @@ export function Example() {
 - `title` (`string`, default: `"Conversion funnel"`): Card heading.
 - `barColor` (`string`, default: `"#3ecf8e"`): Default stage bar color.
 - `formatValue` (`(value: number) => string`, default: `toLocaleString`): Formats stage counts.
+- `labels` (`{ overall?, lost?, retained? }`, default: `English defaults`): Custom text suffixes for conversion & drop-off.
 - `sound` (`boolean`, default: `false`): Enables Web Audio feedback.
 
 **Example**:
@@ -880,6 +890,9 @@ export function Example() {
 
 **Props**:
 - `initialMonth` (`string`, default: `"2026-12"`): Initial YYYY-MM month.
+- `locale` (`string`, default: `"en-US"`): Locale for month/year formatting (e.g. pt-BR).
+- `weekdays` (`string[]`, default: `["Su",...]`): 7 weekday column headers.
+- `labels` (`{ start?, end? }`, default: `{ start: "Start", end: "End" }`): Footer placeholder labels.
 - `onRangeChange` (`(range: DateRange) => void`, default: `undefined`): Callback on range change.
 - `sound` (`boolean`, default: `false`): Enables Web Audio feedback.
 
@@ -926,6 +939,7 @@ export function Example() {
 **Props**:
 - `title` (`string`, default: `"Create password"`): Card heading.
 - `minLength` (`number`, default: `8`): Minimum length rule.
+- `labels` (`{ show?, hide?, empty?, weak?, fair?, good?, strong?, minLength?, uppercase?, number?, symbol? }`, default: `English defaults`): Custom strength and rule labels.
 
 **Example**:
 ```tsx
@@ -1031,6 +1045,7 @@ export function Example() {
 **Props**:
 - `filename` (`string`, default: `"src/theme.ts"`): Header filename.
 - `lines` (`DiffLine[]`, default: `required`): Diff lines ({ type, content }).
+- `labels` (`{ accept?, reject?, accepted?, rejected?, reset? }`, default: `English defaults`): Custom button and status labels.
 - `sound` (`boolean`, default: `false`): Enables Web Audio feedback.
 
 **Example**:
@@ -1080,6 +1095,7 @@ export function Example() {
 - `toasts` (`ToastItem[]`, default: `required`): Toast items ({ id, title, description?, variant? }).
 - `onDismiss` (`(id: string) => void`, default: `required`): Called when a toast is swiped or closed.
 - `maxVisible` (`number`, default: `3`): Maximum visible stacked toasts.
+- `emptyText` (`string`, default: `"No active notifications."`): Text shown when list is empty.
 - `sound` (`boolean`, default: `false`): Enables Web Audio feedback on dismiss.
 
 **Example**:
@@ -1107,6 +1123,7 @@ export function Example() {
 - `triggerLabel` (`string`, default: `"Open modal"`): Trigger button text.
 - `title` (`string`, default: `required`): Dialog title.
 - `description` (`string`, default: `undefined`): Optional subtitle.
+- `closeLabel` (`string`, default: `"Done"`): Footer close button text.
 - `sound` (`boolean`, default: `false`): Enables Web Audio feedback.
 
 **Example**:
@@ -1250,6 +1267,7 @@ export function Example() {
 **Props**:
 - `steps` (`WizardStep[]`, default: `required`): Steps ({ id, title, content }).
 - `onComplete` (`() => void`, default: `undefined`): Called when finished.
+- `labels` (`{ back?, next?, finish?, restart?, completed?, completedTitle?, completedDescription?, stepOf? }`, default: `English defaults`): Custom navigation and completion text.
 - `sound` (`boolean`, default: `false`): Enables Web Audio feedback.
 
 **Example**:

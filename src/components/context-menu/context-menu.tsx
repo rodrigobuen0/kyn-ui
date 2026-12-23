@@ -94,14 +94,24 @@ export function ContextMenu({
         openAt(e.clientX, e.clientY);
       }}
       onPointerDown={(e) => {
-        if (e.pointerType === "touch") {
+        if (e.button === 0) {
           const { clientX, clientY } = e;
+          if (longPressRef.current !== null) {
+            window.clearTimeout(longPressRef.current);
+          }
           longPressRef.current = window.setTimeout(() => {
+            longPressRef.current = null;
             openAt(clientX, clientY);
           }, 450);
         }
       }}
       onPointerUp={() => {
+        if (longPressRef.current !== null) {
+          window.clearTimeout(longPressRef.current);
+          longPressRef.current = null;
+        }
+      }}
+      onPointerLeave={() => {
         if (longPressRef.current !== null) {
           window.clearTimeout(longPressRef.current);
           longPressRef.current = null;

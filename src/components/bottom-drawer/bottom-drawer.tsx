@@ -10,6 +10,8 @@ export interface BottomDrawerProps {
   title: string;
   /** Drawer body */
   children?: React.ReactNode;
+  /** Accessible label for close button */
+  closeLabel?: string;
   /** Enable subtle Web Audio feedback (off by default) */
   sound?: boolean;
   /** Optional extra className */
@@ -46,6 +48,7 @@ export function BottomDrawer({
   triggerLabel = "Open drawer",
   title,
   children,
+  closeLabel = "Close drawer",
   sound = false,
   className = "",
 }: BottomDrawerProps) {
@@ -115,7 +118,7 @@ export function BottomDrawer({
                 <button
                   type="button"
                   onClick={() => toggle(false)}
-                  aria-label="Close drawer"
+                  aria-label={closeLabel}
                   className="grid h-7 w-7 cursor-pointer place-items-center rounded-full border-0 bg-[var(--kyn-control-bg)] text-xs text-[var(--kyn-muted)] hover:text-[var(--kyn-text)]"
                 >
                   ×

@@ -12,6 +12,8 @@ export interface SpringModalProps {
   description?: string;
   /** Modal body content */
   children?: React.ReactNode;
+  /** Footer close button label */
+  closeLabel?: string;
   /** Enable subtle Web Audio feedback (off by default) */
   sound?: boolean;
   /** Optional extra className */
@@ -49,6 +51,7 @@ export function SpringModal({
   title,
   description,
   children,
+  closeLabel = "Done",
   sound = false,
   className = "",
 }: SpringModalProps) {
@@ -191,7 +194,7 @@ export function SpringModal({
                   onClick={close}
                   className="cursor-pointer rounded-[var(--kyn-radius-pill)] border-0 bg-[var(--kyn-accent)] px-4 py-2 text-xs font-medium text-[var(--kyn-accent-fg)]"
                 >
-                  Done
+                  {closeLabel}
                 </button>
               </div>
             </motion.div>

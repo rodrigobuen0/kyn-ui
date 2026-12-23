@@ -16,6 +16,15 @@ export interface AIResponseProps {
   thinkingDelay?: number;
   /** Interval between words (ms) */
   wordInterval?: number;
+  /** Custom button and status labels */
+  labels?: {
+    generate?: string;
+    generateAgain?: string;
+    stop?: string;
+    copy?: string;
+    copied?: string;
+    interrupted?: string;
+  };
   /** Enable subtle Web Audio feedback on completion (off by default) */
   sound?: boolean;
   /** Optional extra className */
@@ -55,9 +64,18 @@ export function AIResponse({
   thinkingText = "Thinking...",
   thinkingDelay = 900,
   wordInterval = 85,
+  labels,
   sound = false,
   className = "",
 }: AIResponseProps) {
+  const resolvedLabels = {
+    generate: labels?.generate ?? "Generate response",
+    generateAgain: labels?.generateAgain ?? "Generate again",
+    stop: labels?.stop ?? "Stop",
+    copy: labels?.copy ?? "Copy",
+    copied: labels?.copied ?? "Copied",
+    interrupted: labels?.interrupted ?? "Response interrupted.",
+  };
   const prefersReducedMotion = Boolean(useReducedMotion());
   const [phase, setPhase] = React.useState<
     "idle" | "thinking" | "streaming" | "done" | "stopped"
@@ -174,7 +192,7 @@ export function AIResponse({
           <>
             {words.length === 0 && phase === "stopped" ? (
               <span className="text-[var(--kyn-muted)]">
-                Response interrupted.
+                {resolvedLabels.interrupted}
               </span>
             ) : (
               words.map((word, idx) => (
@@ -214,10 +232,10 @@ export function AIResponse({
           }`}
         >
           {isActive
-            ? "Stop"
+            ? resolvedLabels.stop
             : phase === "idle"
-              ? "Generate response"
-              : "Generate again"}
+              ? resolvedLabels.generate
+              : resolvedLabels.generateAgain}
         </button>
 
         {words.length > 0 && !isActive && (
@@ -226,7 +244,7 @@ export function AIResponse({
             onClick={handleCopy}
             className="cursor-pointer rounded-[var(--kyn-radius-pill)] border border-[var(--kyn-border)] bg-transparent px-3.5 py-1.5 text-xs font-medium text-[var(--kyn-muted)] transition-colors hover:text-[var(--kyn-text)]"
           >
-            {copied ? "Copied" : "Copy"}
+            {copied ? resolvedLabels.copied : resolvedLabels.copy}
           </button>
         )}
       </div>

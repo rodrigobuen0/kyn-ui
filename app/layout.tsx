@@ -3,6 +3,7 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { SoundProvider } from "@/components/sound-provider";
+import { LocaleProvider } from "@/components/locale-provider";
 import { SiteHeader } from "@/components/site-header";
 
 const inter = Inter({
@@ -29,14 +30,16 @@ export default function RootLayout({
     <html lang="en" className={inter.variable}>
       <body>
         <ThemeProvider>
-          <SoundProvider>
-            <div className="min-h-screen bg-[var(--kyn-bg)] text-[var(--kyn-text)]">
-              <SiteHeader />
-              <main className="mx-auto max-w-6xl px-5 py-10 sm:py-14">
-                {children}
-              </main>
-            </div>
-          </SoundProvider>
+          <LocaleProvider>
+            <SoundProvider>
+              <div className="min-h-screen overflow-x-hidden bg-[var(--kyn-bg)] text-[var(--kyn-text)]">
+                <SiteHeader />
+                <main className="mx-auto max-w-6xl px-5 py-10 sm:py-14">
+                  {children}
+                </main>
+              </div>
+            </SoundProvider>
+          </LocaleProvider>
         </ThemeProvider>
       </body>
     </html>

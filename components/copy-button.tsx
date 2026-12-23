@@ -2,17 +2,22 @@
 
 import * as React from "react";
 import { Check, Copy } from "lucide-react";
+import { useLocale } from "@/components/locale-provider";
+import { LOCALE_STRINGS } from "@/lib/i18n-presets";
 
 export function CopyButton({
   value,
-  label = "Copy",
+  label,
   className = "",
 }: {
   value: string;
   label?: string;
   className?: string;
 }) {
+  const { locale } = useLocale();
+  const t = LOCALE_STRINGS[locale];
   const [copied, setCopied] = React.useState(false);
+  const displayLabel = label ?? t.copyLabel;
 
   const handleCopy = async () => {
     try {
@@ -28,18 +33,18 @@ export function CopyButton({
     <button
       type="button"
       onClick={handleCopy}
-      aria-label={copied ? "Copied to clipboard" : label}
+      aria-label={copied ? t.copiedLabel : displayLabel}
       className={`inline-flex cursor-pointer items-center gap-1.5 rounded-[var(--kyn-radius-sm)] border border-[var(--kyn-border)] bg-[var(--kyn-surface)] px-2.5 py-1 text-xs font-medium text-[var(--kyn-text)] transition-colors hover:border-[var(--kyn-border-strong)] ${className}`}
     >
       {copied ? (
         <>
           <Check className="h-3.5 w-3.5 text-emerald-400" />
-          <span>Copied</span>
+          <span>{t.copiedLabel}</span>
         </>
       ) : (
         <>
           <Copy className="h-3.5 w-3.5 text-[var(--kyn-muted)]" />
-          <span>{label}</span>
+          <span>{displayLabel}</span>
         </>
       )}
     </button>

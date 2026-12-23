@@ -276,3 +276,8 @@ export {
   CardTitle,
   type CardProps,
 } from "./components/card";
+
+export {
+  AuroraBackground,
+  type AuroraBackgroundProps,
+} from "./components/aurora-background";

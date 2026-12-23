@@ -11,6 +11,8 @@ import {
   type RingChartSegment,
 } from "kyn-ui";
 import { useSound } from "./sound-provider";
+import { useLocale } from "./locale-provider";
+import { LOCALE_STRINGS } from "@/lib/i18n-presets";
 
 const SAMPLE_SEGMENTS: RingChartSegment[] = [
   { id: "build", label: "Build", value: 16, color: "#ff6b4a", depthColor: "#b4432e" },
@@ -21,11 +23,22 @@ const SAMPLE_SEGMENTS: RingChartSegment[] = [
 
 export function RingChartGalleryPreview() {
   const { soundEnabled } = useSound();
+  const { locale } = useLocale();
+  const t = LOCALE_STRINGS[locale];
+  const localizedSegments = React.useMemo(
+    () =>
+      SAMPLE_SEGMENTS.map((seg, i) => ({
+        ...seg,
+        label: t.ringLabels[i] ?? seg.label,
+      })),
+    [t]
+  );
 
   return (
     <RingChart
-      title="Weekly time"
-      segments={SAMPLE_SEGMENTS}
+      title={t.ringTitle}
+      modeLabels={t.ringModes}
+      segments={localizedSegments}
       formatValue={(v) => `${v} h`}
       sound={soundEnabled}
     />

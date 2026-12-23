@@ -23,6 +23,8 @@ export interface ToastStackProps {
   onDismiss: (id: string) => void;
   /** Maximum visible stacked toasts */
   maxVisible?: number;
+  /** Text shown when there are no active notifications */
+  emptyText?: string;
   /** Enable subtle Web Audio feedback (off by default) */
   sound?: boolean;
   /** Optional extra className */
@@ -66,6 +68,7 @@ export function ToastStack({
   toasts,
   onDismiss,
   maxVisible = 3,
+  emptyText = "No active notifications.",
   sound = false,
   className = "",
 }: ToastStackProps) {
@@ -93,7 +96,7 @@ export function ToastStack({
             exit={prefersReducedMotion ? undefined : { opacity: 0 }}
             className="m-0 text-xs text-[var(--kyn-muted)]"
           >
-            No active notifications.
+            {emptyText}
           </motion.p>
         ) : (
           visible.map((toast, index) => {

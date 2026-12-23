@@ -14,6 +14,17 @@ export interface StepWizardProps {
   steps: WizardStep[];
   /** Callback when final step is submitted */
   onComplete?: () => void;
+  /** Custom text labels */
+  labels?: {
+    back?: string;
+    next?: string;
+    finish?: string;
+    restart?: string;
+    completed?: string;
+    completedTitle?: string;
+    completedDescription?: string;
+    stepOf?: (current: number, total: number) => string;
+  };
   /** Enable subtle Web Audio feedback (off by default) */
   sound?: boolean;
   /** Optional extra className */
@@ -49,9 +60,22 @@ function playStepTone(freq: number, enabled: boolean) {
 export function StepWizard({
   steps,
   onComplete,
+  labels,
   sound = false,
   className = "",
 }: StepWizardProps) {
+  const resolvedLabels = {
+    back: labels?.back ?? "Back",
+    next: labels?.next ?? "Next",
+    finish: labels?.finish ?? "Finish",
+    restart: labels?.restart ?? "Restart",
+    completed: labels?.completed ?? "Completed",
+    completedTitle: labels?.completedTitle ?? "All steps completed",
+    completedDescription:
+      labels?.completedDescription ?? "Your configuration is ready.",
+    stepOf:
+      labels?.stepOf ?? ((c: number, t: number) => `Step ${c} of ${t}`),
+  };
   const prefersReducedMotion = Boolean(useReducedMotion());
   const [stepIndex, setStepIndex] = React.useState(0);
   const [done, setDone] = React.useState(false);
@@ -89,8 +113,8 @@ export function StepWizard({
       <div className="mb-3 flex items-center justify-between text-xs text-[var(--kyn-muted)]">
         <span>
           {done
-            ? "Completed"
-            : `Step ${stepIndex + 1} of ${steps.length}`}
+            ? resolvedLabels.completed
+            : resolvedLabels.stepOf(stepIndex + 1, steps.length)}
         </span>
         <span className="font-mono tabular-nums">{progress}%</span>
       </div>
@@ -117,10 +141,10 @@ export function StepWizard({
             className="py-4 text-center"
           >
             <p className="m-0 text-sm font-semibold text-[var(--kyn-text)]">
-              All steps completed
+              {resolvedLabels.completedTitle}
             </p>
             <p className="m-0 mt-1 text-xs text-[var(--kyn-muted)]">
-              Your configuration is ready.
+              {resolvedLabels.completedDescription}
             </p>
           </motion.div>
         ) : (
@@ -151,7 +175,7 @@ export function StepWizard({
           disabled={!done && stepIndex === 0}
           className="cursor-pointer rounded-[var(--kyn-radius-pill)] border border-[var(--kyn-border)] bg-transparent px-3.5 py-1.5 text-xs font-medium text-[var(--kyn-muted)] hover:text-[var(--kyn-text)] disabled:cursor-not-allowed disabled:opacity-35"
         >
-          Back
+          {resolvedLabels.back}
         </button>
 
         {!done ? (
@@ -160,7 +184,9 @@ export function StepWizard({
             onClick={next}
             className="cursor-pointer rounded-[var(--kyn-radius-pill)] border-0 bg-[var(--kyn-accent)] px-4 py-1.5 text-xs font-semibold text-[var(--kyn-accent-fg)]"
           >
-            {stepIndex === steps.length - 1 ? "Finish" : "Next"}
+            {stepIndex === steps.length - 1
+              ? resolvedLabels.finish
+              : resolvedLabels.next}
           </button>
         ) : (
           <button
@@ -171,7 +197,7 @@ export function StepWizard({
             }}
             className="cursor-pointer rounded-[var(--kyn-radius-pill)] border-0 bg-[var(--kyn-accent)] px-4 py-1.5 text-xs font-semibold text-[var(--kyn-accent-fg)]"
           >
-            Restart
+            {resolvedLabels.restart}
           </button>
         )}
       </div>

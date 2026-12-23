@@ -23,6 +23,8 @@ export interface CommandBarProps {
   emptyText?: string;
   /** Trigger button label */
   triggerLabel?: string;
+  /** Prefix shown before the last selected command */
+  selectedLabel?: string;
   /** Enable Ctrl+K / Cmd+K global shortcut */
   shortcut?: boolean;
   /** Enable subtle Web Audio feedback (off by default) */
@@ -62,6 +64,7 @@ export function CommandBar({
   placeholder = "Type a command or search...",
   emptyText = "No matching commands.",
   triggerLabel = "Open command bar",
+  selectedLabel = "Selected:",
   shortcut = true,
   sound = false,
   className = "",
@@ -160,7 +163,8 @@ export function CommandBar({
 
       {lastExecuted && (
         <span className="text-xs text-[var(--kyn-muted)]">
-          Selected: <strong className="text-[var(--kyn-text)]">{lastExecuted}</strong>
+          {selectedLabel}{" "}
+          <strong className="text-[var(--kyn-text)]">{lastExecuted}</strong>
         </span>
       )}
 

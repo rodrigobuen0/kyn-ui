@@ -14,6 +14,8 @@ export interface ImageCompareProps {
   beforeLabel?: string;
   /** Label for after side */
   afterLabel?: string;
+  /** Show or hide the corner labels */
+  showLabels?: boolean;
   /** Enable subtle Web Audio feedback (off by default) */
   sound?: boolean;
   /** Optional extra className */
@@ -26,6 +28,7 @@ export function ImageCompare({
   defaultPosition = 50,
   beforeLabel = "Before",
   afterLabel = "After",
+  showLabels = true,
   className = "",
 }: ImageCompareProps) {
   const prefersReducedMotion = Boolean(useReducedMotion());
@@ -57,6 +60,20 @@ export function ImageCompare({
     }
   };
 
+  const renderLayer = (node: React.ReactNode, alt: string) => {
+    if (typeof node === "string") {
+      return (
+        <img
+          src={node}
+          alt={alt}
+          draggable={false}
+          className="pointer-events-none h-full w-full object-cover select-none"
+        />
+      );
+    }
+    return node;
+  };
+
   return (
     <div
       ref={containerRef}
@@ -66,6 +83,7 @@ export function ImageCompare({
       aria-valuemin={0}
       aria-valuemax={100}
       aria-valuenow={Math.round(position)}
+      onDragStart={(e) => e.preventDefault()}
       onPointerDown={(e) => {
         e.currentTarget.setPointerCapture(e.pointerId);
         setDragging(true);
@@ -77,26 +95,35 @@ export function ImageCompare({
       onPointerUp={() => setDragging(false)}
       onPointerCancel={() => setDragging(false)}
       onKeyDown={handleKeyDown}
-      className={`relative aspect-[16/10] w-full max-w-[400px] cursor-ew-resize overflow-hidden rounded-[var(--kyn-radius-lg)] border border-[var(--kyn-border)] bg-[var(--kyn-card)] shadow-[var(--kyn-shadow-card)] touch-none select-none ${className}`}
+      className={`relative aspect-[16/10] w-full cursor-ew-resize overflow-hidden rounded-[var(--kyn-radius-lg)] border border-[var(--kyn-border)] bg-[var(--kyn-card)] shadow-[var(--kyn-shadow-card)] touch-none select-none ${className}`}
     >
-      {/* After layer (full width underneath) */}
-      <div className="absolute inset-0 h-full w-full">{after}</div>
+      {/* After layer (clipped to right side) */}
+      <div
+        style={{ clipPath: `inset(0 0 0 ${position}%)` }}
+        className="pointer-events-none absolute inset-0 h-full w-full [&>img]:pointer-events-none [&>img]:h-full [&>img]:w-full [&>img]:object-cover [&>img]:select-none"
+      >
+        {renderLayer(after, afterLabel)}
+      </div>
 
-      {/* Before layer (clipped by position) */}
+      {/* Before layer (clipped to left side) */}
       <div
         style={{ clipPath: `inset(0 ${100 - position}% 0 0)` }}
-        className="absolute inset-0 h-full w-full"
+        className="pointer-events-none absolute inset-0 h-full w-full [&>img]:pointer-events-none [&>img]:h-full [&>img]:w-full [&>img]:object-cover [&>img]:select-none"
       >
-        {before}
+        {renderLayer(before, beforeLabel)}
       </div>
 
       {/* Labels */}
-      <span className="pointer-events-none absolute top-3 left-3 rounded-full bg-black/55 px-2.5 py-0.5 text-[11px] font-medium text-white backdrop-blur-sm">
-        {beforeLabel}
-      </span>
-      <span className="pointer-events-none absolute top-3 right-3 rounded-full bg-black/55 px-2.5 py-0.5 text-[11px] font-medium text-white backdrop-blur-sm">
-        {afterLabel}
-      </span>
+      {showLabels && beforeLabel && (
+        <span className="pointer-events-none absolute top-3 left-3 rounded-full bg-black/55 px-2.5 py-0.5 text-[11px] font-medium text-white backdrop-blur-sm">
+          {beforeLabel}
+        </span>
+      )}
+      {showLabels && afterLabel && (
+        <span className="pointer-events-none absolute top-3 right-3 rounded-full bg-black/55 px-2.5 py-0.5 text-[11px] font-medium text-white backdrop-blur-sm">
+          {afterLabel}
+        </span>
+      )}
 
       {/* Divider line & handle */}
       <div

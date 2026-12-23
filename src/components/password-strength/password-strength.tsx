@@ -14,6 +14,20 @@ export interface PasswordStrengthProps {
   placeholder?: string;
   /** Minimum character length requirement */
   minLength?: number;
+  /** Custom text labels */
+  labels?: {
+    show?: string;
+    hide?: string;
+    empty?: string;
+    weak?: string;
+    fair?: string;
+    good?: string;
+    strong?: string;
+    minLength?: string;
+    uppercase?: string;
+    number?: string;
+    symbol?: string;
+  };
   /** Optional extra className */
   className?: string;
 }
@@ -24,8 +38,22 @@ export function PasswordStrength({
   title = "Create password",
   placeholder = "Type a password...",
   minLength = 8,
+  labels: customLabels,
   className = "",
 }: PasswordStrengthProps) {
+  const resolvedLabels = {
+    show: customLabels?.show ?? "Show",
+    hide: customLabels?.hide ?? "Hide",
+    empty: customLabels?.empty ?? "Enter password",
+    weak: customLabels?.weak ?? "Weak",
+    fair: customLabels?.fair ?? "Fair",
+    good: customLabels?.good ?? "Good",
+    strong: customLabels?.strong ?? "Strong",
+    minLength: customLabels?.minLength ?? `At least ${minLength} characters`,
+    uppercase: customLabels?.uppercase ?? "One uppercase letter",
+    number: customLabels?.number ?? "One number",
+    symbol: customLabels?.symbol ?? "One symbol",
+  };
   const prefersReducedMotion = Boolean(useReducedMotion());
   const [internalVal, setInternalVal] = React.useState("");
   const [visible, setVisible] = React.useState(false);
@@ -33,10 +61,10 @@ export function PasswordStrength({
   const val = controlledValue ?? internalVal;
 
   const rules = [
-    { id: "len", label: `At least ${minLength} characters`, met: val.length >= minLength },
-    { id: "upper", label: "One uppercase letter", met: /[A-Z]/.test(val) },
-    { id: "num", label: "One number", met: /\d/.test(val) },
-    { id: "sym", label: "One symbol", met: /[^A-Za-z0-9]/.test(val) },
+    { id: "len", label: resolvedLabels.minLength, met: val.length >= minLength },
+    { id: "upper", label: resolvedLabels.uppercase, met: /[A-Z]/.test(val) },
+    { id: "num", label: resolvedLabels.number, met: /\d/.test(val) },
+    { id: "sym", label: resolvedLabels.symbol, met: /[^A-Za-z0-9]/.test(val) },
   ];
 
   const score = rules.filter((r) => r.met).length;
@@ -44,14 +72,14 @@ export function PasswordStrength({
     score <= 1 ? "#e5484d" : score === 2 ? "#f5c542" : score === 3 ? "#5fb4ff" : "#3ecf8e";
   const label =
     val.length === 0
-      ? "Enter password"
+      ? resolvedLabels.empty
       : score <= 1
-        ? "Weak"
+        ? resolvedLabels.weak
         : score === 2
-          ? "Fair"
+          ? resolvedLabels.fair
           : score === 3
-            ? "Good"
-            : "Strong";
+            ? resolvedLabels.good
+            : resolvedLabels.strong;
 
   return (
     <div
@@ -86,7 +114,7 @@ export function PasswordStrength({
           onClick={() => setVisible((v) => !v)}
           className="absolute right-2.5 cursor-pointer rounded-[8px] border-0 bg-transparent px-2 py-1 text-xs font-medium text-[var(--kyn-muted)] hover:text-[var(--kyn-text)]"
         >
-          {visible ? "Hide" : "Show"}
+          {visible ? resolvedLabels.hide : resolvedLabels.show}
         </button>
       </div>
 

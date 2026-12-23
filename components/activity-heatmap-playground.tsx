@@ -9,6 +9,8 @@ import {
   Input,
 } from "kyn-ui";
 import { useSound } from "./sound-provider";
+import { useLocale } from "./locale-provider";
+import { LOCALE_STRINGS } from "@/lib/i18n-presets";
 
 function buildSampleHeatmapData(weeks = 12): ActivityHeatmapDay[] {
   const pattern = [0, 2, 5, 1, 7, 3, 9, 4, 0, 6, 8, 2, 3, 10, 1, 4, 6, 0, 5];
@@ -31,11 +33,13 @@ const SAMPLE_HEATMAP = buildSampleHeatmapData(12);
 
 export function ActivityHeatmapGalleryPreview() {
   const { soundEnabled } = useSound();
+  const { locale } = useLocale();
+  const t = LOCALE_STRINGS[locale];
 
   return (
     <ActivityHeatmap
-      title="Activity"
-      unit="commits"
+      title={t.heatmapTitle}
+      unit={t.heatmapUnit}
       data={SAMPLE_HEATMAP}
       sound={soundEnabled}
     />

@@ -3,15 +3,19 @@
 import * as React from "react";
 import { Button, Checkbox, ElasticSlider, HolographicCard, Input } from "kyn-ui";
 import { useSound } from "./sound-provider";
+import { useLocale } from "./locale-provider";
+import { LOCALE_STRINGS } from "@/lib/i18n-presets";
 
 export function HolographicCardGalleryPreview() {
   const { soundEnabled } = useSound();
+  const { locale } = useLocale();
+  const t = LOCALE_STRINGS[locale];
 
   return (
     <HolographicCard
-      label="Creator pass"
-      serial="NO. 0001"
-      holder="Your name here"
+      label={t.cardLabel}
+      serial={t.cardSerial}
+      holder={t.cardHolder}
       year="2026"
       sound={soundEnabled}
     />

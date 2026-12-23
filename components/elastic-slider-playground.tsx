@@ -3,13 +3,17 @@
 import * as React from "react";
 import { Button, Checkbox, ElasticSlider, Input } from "kyn-ui";
 import { useSound } from "./sound-provider";
+import { useLocale } from "./locale-provider";
+import { LOCALE_STRINGS } from "@/lib/i18n-presets";
 
 export function ElasticSliderGalleryPreview() {
   const { soundEnabled } = useSound();
+  const { locale } = useLocale();
+  const t = LOCALE_STRINGS[locale];
 
   return (
     <ElasticSlider
-      title="Intensity"
+      title={t.sliderTitle}
       defaultValue={60}
       keyboardStep={5}
       sound={soundEnabled}

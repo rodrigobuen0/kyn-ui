@@ -11,6 +11,12 @@ export interface DateRange {
 export interface DateRangeCalendarProps {
   /** Initial month (YYYY-MM) */
   initialMonth?: string;
+  /** Locale for month/year formatting (e.g. "pt-BR", "en-US") */
+  locale?: string;
+  /** 7 weekday column headers */
+  weekdays?: string[];
+  /** Custom footer placeholder labels */
+  labels?: { start?: string; end?: string };
   /** Callback when date range changes */
   onRangeChange?: (range: DateRange) => void;
   /** Enable subtle Web Audio feedback (off by default) */
@@ -53,10 +59,15 @@ function playCalTone(freq: number, enabled: boolean) {
 
 export function DateRangeCalendar({
   initialMonth = "2026-12",
+  locale = "en-US",
+  weekdays = WEEKDAYS,
+  labels,
   onRangeChange,
   sound = false,
   className = "",
 }: DateRangeCalendarProps) {
+  const startPlaceholder = labels?.start ?? "Start";
+  const endPlaceholder = labels?.end ?? "End";
   useReducedMotion();
   const [yearMonth, setYearMonth] = React.useState(() => {
     const [y, m] = initialMonth.split("-").map(Number);
@@ -91,7 +102,7 @@ export function DateRangeCalendar({
     yearMonth.year,
     yearMonth.month,
     1
-  ).toLocaleDateString("en-US", { month: "long", year: "numeric" });
+  ).toLocaleDateString(locale, { month: "long", year: "numeric" });
 
   return (
     <div
@@ -121,8 +132,8 @@ export function DateRangeCalendar({
       </div>
 
       <div className="mb-1.5 grid grid-cols-7 text-center text-[11px] font-medium text-[var(--kyn-muted)]">
-        {WEEKDAYS.map((w) => (
-          <span key={w}>{w}</span>
+        {weekdays.map((w, idx) => (
+          <span key={`${w}-${idx}`}>{w}</span>
         ))}
       </div>
 
@@ -185,9 +196,9 @@ export function DateRangeCalendar({
       </div>
 
       <div className="mt-4 flex items-center justify-between border-t border-[var(--kyn-border)] pt-3 text-xs text-[var(--kyn-muted)] tabular-nums">
-        <span>{range.start ?? "Start"}</span>
+        <span>{range.start ?? startPlaceholder}</span>
         <span>→</span>
-        <span>{range.end ?? "End"}</span>
+        <span>{range.end ?? endPlaceholder}</span>
       </div>
     </div>
   );

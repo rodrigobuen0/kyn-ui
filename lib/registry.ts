@@ -367,6 +367,7 @@ export function Example() {
       { name: "title", type: "string", defaultValue: '"AI Response"', description: "Card heading." },
       { name: "thinkingDelay", type: "number", defaultValue: "900", description: "Thinking phase delay (ms)." },
       { name: "wordInterval", type: "number", defaultValue: "85", description: "Delay between words (ms)." },
+      { name: "labels", type: "{ generate?, generateAgain?, stop?, copy?, copied?, interrupted? }", defaultValue: "English defaults", description: "Custom button and status text." },
       { name: "sound", type: "boolean", defaultValue: "false", description: "Enables Web Audio feedback." },
     ],
   },
@@ -611,6 +612,7 @@ export function Example() {
     props: [
       { name: "items", type: "CommandItem[]", defaultValue: "required", description: "Commands ({ id, label, hint?, onSelect? })." },
       { name: "shortcut", type: "boolean", defaultValue: "true", description: "Enables Ctrl+K / Cmd+K shortcut." },
+      { name: "selectedLabel", type: "string", defaultValue: '"Selected:"', description: "Prefix before the last selected command." },
       { name: "sound", type: "boolean", defaultValue: "false", description: "Enables Web Audio feedback." },
     ],
   },
@@ -726,6 +728,9 @@ export function Example() {
       { name: "before", type: "React.ReactNode", defaultValue: "required", description: "Left / before layer." },
       { name: "after", type: "React.ReactNode", defaultValue: "required", description: "Right / after layer." },
       { name: "defaultPosition", type: "number", defaultValue: "50", description: "Initial split percentage (0–100)." },
+      { name: "beforeLabel", type: "string", defaultValue: '"Before"', description: "Text badge shown on the before side." },
+      { name: "afterLabel", type: "string", defaultValue: '"After"', description: "Text badge shown on the after side." },
+      { name: "showLabels", type: "boolean", defaultValue: "true", description: "Shows or hides the corner labels." },
     ],
   },
   {
@@ -748,8 +753,10 @@ export function Example() {
     sourcePath: "src/components/action-approval/action-approval.tsx",
     props: [
       { name: "title", type: "string", defaultValue: "required", description: "Action title." },
+      { name: "eyebrow", type: "string", defaultValue: '"Agent permission"', description: "Small label above the title." },
       { name: "description", type: "string", defaultValue: "required", description: "Action details." },
       { name: "command", type: "string", defaultValue: "undefined", description: "Optional command preview." },
+      { name: "labels", type: "{ approve?, reject?, approved?, rejected?, reset? }", defaultValue: "English defaults", description: "Custom button and badge text." },
       { name: "sound", type: "boolean", defaultValue: "false", description: "Enables Web Audio feedback." },
     ],
   },
@@ -769,6 +776,8 @@ export function Example() {
       { name: "used", type: "number", defaultValue: "required", description: "Consumed tokens." },
       { name: "limit", type: "number", defaultValue: "required", description: "Maximum token limit." },
       { name: "title", type: "string", defaultValue: '"Context window"', description: "Card heading." },
+      { name: "unit", type: "string", defaultValue: '"tokens"', description: "Token unit label." },
+      { name: "remainingLabel", type: "string", defaultValue: '"remaining"', description: "Suffix for remaining count." },
     ],
   },
   {
@@ -799,6 +808,7 @@ export function Example() {
       { name: "title", type: "string", defaultValue: '"Conversion funnel"', description: "Card heading." },
       { name: "barColor", type: "string", defaultValue: '"#3ecf8e"', description: "Default stage bar color." },
       { name: "formatValue", type: "(value: number) => string", defaultValue: "toLocaleString", description: "Formats stage counts." },
+      { name: "labels", type: "{ overall?, lost?, retained? }", defaultValue: "English defaults", description: "Custom text suffixes for conversion & drop-off." },
       { name: "sound", type: "boolean", defaultValue: "false", description: "Enables Web Audio feedback." },
     ],
   },
@@ -866,6 +876,9 @@ export function Example() {
     sourcePath: "src/components/date-range-calendar/date-range-calendar.tsx",
     props: [
       { name: "initialMonth", type: "string", defaultValue: '"2026-12"', description: "Initial YYYY-MM month." },
+      { name: "locale", type: "string", defaultValue: '"en-US"', description: "Locale for month/year formatting (e.g. pt-BR)." },
+      { name: "weekdays", type: "string[]", defaultValue: '["Su",...]', description: "7 weekday column headers." },
+      { name: "labels", type: "{ start?, end? }", defaultValue: '{ start: "Start", end: "End" }', description: "Footer placeholder labels." },
       { name: "onRangeChange", type: "(range: DateRange) => void", defaultValue: "undefined", description: "Callback on range change." },
       { name: "sound", type: "boolean", defaultValue: "false", description: "Enables Web Audio feedback." },
     ],
@@ -910,6 +923,7 @@ export function Example() {
     props: [
       { name: "title", type: "string", defaultValue: '"Create password"', description: "Card heading." },
       { name: "minLength", type: "number", defaultValue: "8", description: "Minimum length rule." },
+      { name: "labels", type: "{ show?, hide?, empty?, weak?, fair?, good?, strong?, minLength?, uppercase?, number?, symbol? }", defaultValue: "English defaults", description: "Custom strength and rule labels." },
     ],
   },
   {
@@ -996,6 +1010,31 @@ export function Example() {
     ],
   },
   {
+    slug: "aurora-background",
+    name: "Aurora Background",
+    category: "interactive",
+    description: "Pure WebGL fragment-shader aurora with silky undulating folds, film grain, and spring cursor bending.",
+    installCommand: "npm install kyn-ui motion",
+    usageCode: `import { AuroraBackground } from "kyn-ui";
+
+export function Example() {
+  return (
+    <AuroraBackground className="min-h-[360px] rounded-2xl p-8">
+      <h2>Hero content</h2>
+    </AuroraBackground>
+  );
+}`,
+    sourcePath: "src/components/aurora-background/aurora-background.tsx",
+    props: [
+      { name: "colors", type: "[string, string, string]", defaultValue: '["#8b7cff", "#5fb4ff", "#e879f9"]', description: "Three accent colors for the aurora bands." },
+      { name: "theme", type: '"auto" | "dark" | "light"', defaultValue: '"auto"', description: "Theme mode; auto watches html.light." },
+      { name: "speed", type: "number", defaultValue: "1", description: "Animation speed multiplier." },
+      { name: "grain", type: "number", defaultValue: "0.09", description: "Static per-pixel shader film-grain intensity." },
+      { name: "interactive", type: "boolean", defaultValue: "true", description: "Small soft cursor glow with spring delay." },
+      { name: "titleVignette", type: "boolean", defaultValue: "true", description: "Preserves contrast behind left-side title." },
+    ],
+  },
+  {
     slug: "code-diff",
     name: "Code Diff",
     category: "interactive",
@@ -1018,6 +1057,7 @@ export function Example() {
     props: [
       { name: "filename", type: "string", defaultValue: '"src/theme.ts"', description: "Header filename." },
       { name: "lines", type: "DiffLine[]", defaultValue: "required", description: "Diff lines ({ type, content })." },
+      { name: "labels", type: "{ accept?, reject?, accepted?, rejected?, reset? }", defaultValue: "English defaults", description: "Custom button and status labels." },
       { name: "sound", type: "boolean", defaultValue: "false", description: "Enables Web Audio feedback." },
     ],
   },
@@ -1065,6 +1105,7 @@ export function Example() {
       { name: "toasts", type: "ToastItem[]", defaultValue: "required", description: "Toast items ({ id, title, description?, variant? })." },
       { name: "onDismiss", type: "(id: string) => void", defaultValue: "required", description: "Called when a toast is swiped or closed." },
       { name: "maxVisible", type: "number", defaultValue: "3", description: "Maximum visible stacked toasts." },
+      { name: "emptyText", type: "string", defaultValue: '"No active notifications."', description: "Text shown when list is empty." },
       { name: "sound", type: "boolean", defaultValue: "false", description: "Enables Web Audio feedback on dismiss." },
     ],
   },
@@ -1088,6 +1129,7 @@ export function Example() {
       { name: "triggerLabel", type: "string", defaultValue: '"Open modal"', description: "Trigger button text." },
       { name: "title", type: "string", defaultValue: "required", description: "Dialog title." },
       { name: "description", type: "string", defaultValue: "undefined", description: "Optional subtitle." },
+      { name: "closeLabel", type: "string", defaultValue: '"Done"', description: "Footer close button text." },
       { name: "sound", type: "boolean", defaultValue: "false", description: "Enables Web Audio feedback." },
     ],
   },
@@ -1228,6 +1270,7 @@ export function Example() {
     props: [
       { name: "steps", type: "WizardStep[]", defaultValue: "required", description: "Steps ({ id, title, content })." },
       { name: "onComplete", type: "() => void", defaultValue: "undefined", description: "Called when finished." },
+      { name: "labels", type: "{ back?, next?, finish?, restart?, completed?, completedTitle?, completedDescription?, stepOf? }", defaultValue: "English defaults", description: "Custom navigation and completion text." },
       { name: "sound", type: "boolean", defaultValue: "false", description: "Enables Web Audio feedback." },
     ],
   },

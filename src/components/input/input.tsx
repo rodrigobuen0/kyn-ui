@@ -13,6 +13,8 @@ export interface InputProps
   error?: string;
   /** Show a quick clear button when the input has a value */
   clearable?: boolean;
+  /** Accessible label for the clear button */
+  clearLabel?: string;
   /** Callback when cleared */
   onClear?: () => void;
 }
@@ -24,6 +26,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
       hint,
       error,
       clearable = false,
+      clearLabel = "Clear input",
       onClear,
       id,
       value,
@@ -127,7 +130,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
             <motion.button
               type="button"
               onClick={handleClear}
-              aria-label="Clear input"
+              aria-label={clearLabel}
               initial={prefersReducedMotion ? false : { scale: 0.6, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               whileTap={prefersReducedMotion ? undefined : { scale: 0.85 }}

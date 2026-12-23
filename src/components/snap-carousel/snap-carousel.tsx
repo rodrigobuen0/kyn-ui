@@ -13,6 +13,8 @@ export interface CarouselItem {
 export interface SnapCarouselProps {
   /** Slides to display */
   items: CarouselItem[];
+  /** Accessible navigation labels */
+  labels?: { previous?: string; next?: string };
   /** Enable subtle Web Audio feedback (off by default) */
   sound?: boolean;
   /** Optional extra className */
@@ -47,9 +49,12 @@ function playSnapTone(enabled: boolean) {
 
 export function SnapCarousel({
   items,
+  labels,
   sound = false,
   className = "",
 }: SnapCarouselProps) {
+  const prevLabel = labels?.previous ?? "Previous slide";
+  const nextLabel = labels?.next ?? "Next slide";
   const prefersReducedMotion = Boolean(useReducedMotion());
   const [index, setIndex] = React.useState(0);
   const viewportRef = React.useRef<HTMLDivElement>(null);
@@ -161,7 +166,7 @@ export function SnapCarousel({
             type="button"
             disabled={index === 0}
             onClick={() => goTo(index - 1)}
-            aria-label="Previous slide"
+            aria-label={prevLabel}
             className="grid h-7 w-7 cursor-pointer place-items-center rounded-full border border-[var(--kyn-border)] bg-[var(--kyn-control-bg)] text-xs text-[var(--kyn-text)] disabled:opacity-35"
           >
             ←
@@ -170,7 +175,7 @@ export function SnapCarousel({
             type="button"
             disabled={index === items.length - 1}
             onClick={() => goTo(index + 1)}
-            aria-label="Next slide"
+            aria-label={nextLabel}
             className="grid h-7 w-7 cursor-pointer place-items-center rounded-full border border-[var(--kyn-border)] bg-[var(--kyn-control-bg)] text-xs text-[var(--kyn-text)] disabled:opacity-35"
           >
             →

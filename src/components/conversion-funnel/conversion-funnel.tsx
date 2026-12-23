@@ -23,6 +23,8 @@ export interface ConversionFunnelProps {
   barColor?: string;
   /** Format numeric value */
   formatValue?: (value: number) => string;
+  /** Custom text suffixes */
+  labels?: { overall?: string; lost?: string; retained?: string };
   /** Enable subtle Web Audio feedback on hover/focus (off by default) */
   sound?: boolean;
   /** Optional extra className */
@@ -65,9 +67,15 @@ export function ConversionFunnel({
   title = "Conversion funnel",
   barColor = "#3ecf8e",
   formatValue = (v) => v.toLocaleString("en-US"),
+  labels,
   sound = false,
   className = "",
 }: ConversionFunnelProps) {
+  const resolvedLabels = {
+    overall: labels?.overall ?? "overall",
+    lost: labels?.lost ?? "lost",
+    retained: labels?.retained ?? "retained",
+  };
   const prefersReducedMotion = Boolean(useReducedMotion());
   const [activeIndex, setActiveIndex] = React.useState<number | null>(null);
 
@@ -88,7 +96,7 @@ export function ConversionFunnel({
             ? `${stages[activeIndex].label}: ${Math.round(
                 (stages[activeIndex].value / firstValue) * 100
               )}%`
-            : `${overallRate}% overall`}
+            : `${overallRate}% ${resolvedLabels.overall}`}
         </span>
       </div>
 
@@ -114,12 +122,12 @@ export function ConversionFunnel({
                   <span className="inline-flex items-center gap-1">
                     <span aria-hidden="true">↓</span>
                     <span>
-                      -{dropPct}% ({formatValue(dropCount)} lost)
+                      -{dropPct}% ({formatValue(dropCount)} {resolvedLabels.lost})
                     </span>
                   </span>
                   <span>
                     {prev.value > 0
-                      ? `${Math.round((stage.value / prev.value) * 100)}% retained`
+                      ? `${Math.round((stage.value / prev.value) * 100)}% ${resolvedLabels.retained}`
                       : "—"}
                   </span>
                 </div>

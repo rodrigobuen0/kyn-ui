@@ -9,6 +9,8 @@ import {
   type LineChartPoint,
 } from "kyn-ui";
 import { useSound } from "./sound-provider";
+import { useLocale } from "./locale-provider";
+import { LOCALE_STRINGS } from "@/lib/i18n-presets";
 
 const SAMPLE_LINE_DATA: LineChartPoint[] = [
   { id: "mon", label: "Mon", value: 24 },
@@ -22,10 +24,12 @@ const SAMPLE_LINE_DATA: LineChartPoint[] = [
 
 export function LineChartGalleryPreview() {
   const { soundEnabled } = useSound();
+  const { locale } = useLocale();
+  const t = LOCALE_STRINGS[locale];
 
   return (
     <LineChart
-      title="Weekly visits"
+      title={t.lineTitle}
       unit="k"
       data={SAMPLE_LINE_DATA}
       sound={soundEnabled}

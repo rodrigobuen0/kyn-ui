@@ -4,10 +4,20 @@ import Link from "next/link";
 import { Moon, Sun, Volume2, VolumeX } from "lucide-react";
 import { useTheme } from "./theme-provider";
 import { useSound } from "./sound-provider";
+import { useLocale, type KynLocale } from "./locale-provider";
+import { LOCALE_STRINGS } from "@/lib/i18n-presets";
+
+const LOCALE_OPTIONS: { id: KynLocale; label: string }[] = [
+  { id: "en", label: "EN" },
+  { id: "pt-BR", label: "PT" },
+  { id: "es", label: "ES" },
+];
 
 export function SiteHeader() {
   const { theme, toggleTheme } = useTheme();
   const { soundEnabled, toggleSound } = useSound();
+  const { locale, setLocale } = useLocale();
+  const t = LOCALE_STRINGS[locale];
 
   return (
     <header className="sticky top-0 z-40 border-b border-[var(--kyn-border)] bg-[var(--kyn-bg)]/85 backdrop-blur-md">
@@ -34,6 +44,28 @@ export function SiteHeader() {
         </div>
 
         <div className="flex items-center gap-2">
+          <div
+            role="group"
+            aria-label="Language"
+            className="flex rounded-[var(--kyn-radius-pill)] border border-[var(--kyn-border)] bg-[var(--kyn-card)] p-0.5"
+          >
+            {LOCALE_OPTIONS.map((opt) => (
+              <button
+                key={opt.id}
+                type="button"
+                onClick={() => setLocale(opt.id)}
+                aria-pressed={locale === opt.id}
+                className={`cursor-pointer rounded-[var(--kyn-radius-pill)] border-0 px-2.5 py-1 text-[11px] font-medium transition-colors ${
+                  locale === opt.id
+                    ? "bg-[var(--kyn-accent)] text-[var(--kyn-accent-fg)]"
+                    : "bg-transparent text-[var(--kyn-muted)] hover:text-[var(--kyn-text)]"
+                }`}
+              >
+                {opt.label}
+              </button>
+            ))}
+          </div>
+
           <button
             type="button"
             onClick={toggleSound}
@@ -46,7 +78,7 @@ export function SiteHeader() {
             }`}
           >
             {soundEnabled ? <Volume2 className="h-3.5 w-3.5" /> : <VolumeX className="h-3.5 w-3.5" />}
-            <span>{soundEnabled ? "Sound on" : "Sound off"}</span>
+            <span>{soundEnabled ? t.soundOn : t.soundOff}</span>
           </button>
 
           <button
@@ -56,7 +88,7 @@ export function SiteHeader() {
             className="inline-flex cursor-pointer items-center gap-1.5 rounded-[var(--kyn-radius-pill)] border border-[var(--kyn-border)] bg-[var(--kyn-card)] px-3 py-1.5 text-xs font-medium text-[var(--kyn-text)] transition-colors hover:border-[var(--kyn-border-strong)]"
           >
             {theme === "dark" ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
-            <span>{theme === "dark" ? "Light" : "Dark"}</span>
+            <span>{theme === "dark" ? t.lightMode : t.darkMode}</span>
           </button>
         </div>
       </div>

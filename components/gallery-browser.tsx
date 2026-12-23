@@ -11,12 +11,17 @@ import { HolographicCardGalleryPreview } from "./holographic-card-playground";
 import { ActivityHeatmapGalleryPreview } from "./activity-heatmap-playground";
 import { LineChartGalleryPreview } from "./line-chart-playground";
 import { GalleryCardPreview } from "./all-playgrounds";
+import { useLocale } from "./locale-provider";
+import { LOCALE_STRINGS } from "@/lib/i18n-presets";
+import { getComponentDescription } from "@/lib/i18n-descriptions";
 
 export function GalleryBrowser({
   components,
 }: {
   components: ComponentMeta[];
 }) {
+  const { locale } = useLocale();
+  const t = LOCALE_STRINGS[locale];
   const [query, setQuery] = React.useState("");
   const [tab, setTab] = React.useState("all");
 
@@ -72,7 +77,7 @@ export function GalleryBrowser({
             {comp.name}
           </h3>
           <p className="m-0 mt-0.5 truncate text-xs text-[var(--kyn-muted)]">
-            {comp.description}
+            {getComponentDescription(comp.slug, locale, comp.description)}
           </p>
         </div>
 
@@ -80,7 +85,7 @@ export function GalleryBrowser({
           href={`/components/${comp.slug}`}
           className="inline-flex shrink-0 items-center gap-1 rounded-full border border-[var(--kyn-border)] bg-[var(--kyn-card)] px-3.5 py-1.5 text-xs font-medium text-[var(--kyn-text)] no-underline transition-colors group-hover:border-[var(--kyn-border-strong)] group-hover:bg-[var(--kyn-accent)] group-hover:text-[var(--kyn-accent-fg)]"
         >
-          <span>Inspect</span>
+          <span>{t.inspect}</span>
           <ArrowRight className="h-3 w-3" />
         </Link>
       </div>
@@ -88,16 +93,16 @@ export function GalleryBrowser({
   );
 
   return (
-    <div className="flex flex-col gap-10">
+    <div id="gallery" className="flex flex-col gap-10 scroll-mt-24">
       <div className="flex flex-col gap-4 border-b border-[var(--kyn-border)] pb-6 sm:flex-row sm:items-center sm:justify-between">
         <div className="w-full sm:max-w-[360px]">
           <SpringTabs
             value={tab}
             onValueChange={setTab}
             tabs={[
-              { id: "all", label: `All (${components.length})` },
-              { id: "interactive", label: `Interactive (${interactiveCount})` },
-              { id: "primitive", label: `Primitives (${primitiveCount})` },
+              { id: "all", label: `${t.allTab} (${components.length})` },
+              { id: "interactive", label: `${t.interactiveTab} (${interactiveCount})` },
+              { id: "primitive", label: `${t.primitivesTab} (${primitiveCount})` },
             ]}
           />
         </div>
@@ -111,7 +116,7 @@ export function GalleryBrowser({
             onChange={(e) => setQuery(e.target.value)}
             onClear={() => setQuery("")}
             clearable
-            placeholder="Search components..."
+            placeholder={t.searchPlaceholder}
             aria-label="Search components"
           />
         </div>
@@ -120,10 +125,10 @@ export function GalleryBrowser({
       {filtered.length === 0 ? (
         <div className="flex flex-col items-center justify-center gap-3 rounded-[24px] border border-[var(--kyn-border)] bg-[var(--kyn-surface)] py-16 text-center">
           <p className="m-0 text-sm text-[var(--kyn-muted)]">
-            No components match &ldquo;{query}&rdquo;.
+            {t.noMatchPrefix} &ldquo;{query}&rdquo;.
           </p>
           <Button size="sm" variant="secondary" onClick={() => setQuery("")}>
-            Clear search
+            {t.clearSearch}
           </Button>
         </div>
       ) : (
@@ -131,7 +136,7 @@ export function GalleryBrowser({
           {interactiveItems.length > 0 && (
             <section className="flex flex-col gap-5">
               <h2 className="m-0 text-xs font-medium uppercase tracking-wider text-[var(--kyn-muted)]">
-                Interactive ({interactiveItems.length})
+                {t.interactiveSection} ({interactiveItems.length})
               </h2>
               <div className="grid gap-6 md:grid-cols-2">
                 {interactiveItems.map((comp) => renderCard(comp, false))}
@@ -142,7 +147,7 @@ export function GalleryBrowser({
           {primitiveItems.length > 0 && (
             <section className="flex flex-col gap-5">
               <h2 className="m-0 text-xs font-medium uppercase tracking-wider text-[var(--kyn-muted)]">
-                Core Primitives ({primitiveItems.length})
+                {t.primitivesSection} ({primitiveItems.length})
               </h2>
               <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                 {primitiveItems.map((comp) => renderCard(comp, true))}

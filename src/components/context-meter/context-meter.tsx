@@ -12,6 +12,8 @@ export interface ContextMeterProps {
   title?: string;
   /** Unit label */
   unit?: string;
+  /** Remaining suffix text */
+  remainingLabel?: string;
   /** Optional extra className */
   className?: string;
 }
@@ -27,6 +29,7 @@ export function ContextMeter({
   limit,
   title = "Context window",
   unit = "tokens",
+  remainingLabel = "remaining",
   className = "",
 }: ContextMeterProps) {
   const prefersReducedMotion = Boolean(useReducedMotion());
@@ -75,7 +78,7 @@ export function ContextMeter({
           {formatCompact(safeUsed)} / {formatCompact(safeLimit)} {unit}
         </span>
         <span>
-          {formatCompact(safeLimit - safeUsed)} remaining
+          {formatCompact(safeLimit - safeUsed)} {remainingLabel}
         </span>
       </div>
     </div>

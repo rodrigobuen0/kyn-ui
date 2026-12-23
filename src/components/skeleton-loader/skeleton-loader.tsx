@@ -8,6 +8,8 @@ export interface SkeletonLoaderProps {
   loaded: boolean;
   /** Real content to morph into */
   children: React.ReactNode;
+  /** Accessible loading label */
+  loadingLabel?: string;
   /** Optional extra className */
   className?: string;
 }
@@ -15,6 +17,7 @@ export interface SkeletonLoaderProps {
 export function SkeletonLoader({
   loaded,
   children,
+  loadingLabel = "Loading content",
   className = "",
 }: SkeletonLoaderProps) {
   const prefersReducedMotion = Boolean(useReducedMotion());
@@ -32,7 +35,7 @@ export function SkeletonLoader({
             exit={prefersReducedMotion ? undefined : { opacity: 0, scale: 0.98 }}
             transition={{ duration: 0.2 }}
             aria-busy="true"
-            aria-label="Loading content"
+            aria-label={loadingLabel}
             className="flex flex-col gap-3"
           >
             <div className="flex items-center gap-3">

@@ -20,8 +20,16 @@ export interface ActionApprovalProps {
   onApprove?: () => void;
   /** Callback when rejected */
   onReject?: () => void;
+  /** Eyebrow label above the title */
+  eyebrow?: string;
   /** Button labels */
-  labels?: { approve: string; reject: string; approved: string; rejected: string };
+  labels?: {
+    approve?: string;
+    reject?: string;
+    approved?: string;
+    rejected?: string;
+    reset?: string;
+  };
   /** Enable subtle Web Audio feedback (off by default) */
   sound?: boolean;
   /** Optional extra className */
@@ -62,15 +70,18 @@ export function ActionApproval({
   defaultStatus = "pending",
   onApprove,
   onReject,
-  labels = {
-    approve: "Approve",
-    reject: "Reject",
-    approved: "Approved",
-    rejected: "Rejected",
-  },
+  eyebrow = "Agent permission",
+  labels,
   sound = false,
   className = "",
 }: ActionApprovalProps) {
+  const resolvedLabels = {
+    approve: labels?.approve ?? "Approve",
+    reject: labels?.reject ?? "Reject",
+    approved: labels?.approved ?? "Approved",
+    rejected: labels?.rejected ?? "Rejected",
+    reset: labels?.reset ?? "Reset",
+  };
   const prefersReducedMotion = Boolean(useReducedMotion());
   const [internalStatus, setInternalStatus] =
     React.useState<ActionApprovalStatus>(defaultStatus);
@@ -91,9 +102,11 @@ export function ActionApproval({
     >
       <div className="flex items-start justify-between gap-3">
         <div>
-          <span className="text-[11px] font-medium uppercase tracking-wider text-[var(--kyn-muted)]">
-            Agent permission
-          </span>
+          {eyebrow && (
+            <span className="text-[11px] font-medium uppercase tracking-wider text-[var(--kyn-muted)]">
+              {eyebrow}
+            </span>
+          )}
           <h3 className="m-0 mt-1 text-[15px] font-semibold tracking-tight text-[var(--kyn-text)]">
             {title}
           </h3>
@@ -109,7 +122,7 @@ export function ActionApproval({
                 : "bg-[#e5484d]/15 text-[#e5484d]"
             }`}
           >
-            {status === "approved" ? labels.approved : labels.rejected}
+            {status === "approved" ? resolvedLabels.approved : resolvedLabels.rejected}
           </motion.span>
         )}
       </div>
@@ -132,7 +145,7 @@ export function ActionApproval({
             onClick={() => decide("approved")}
             className="flex-1 cursor-pointer rounded-[14px] border-0 bg-[#3ecf8e] px-4 py-2.5 text-xs font-semibold text-[#0a0a0a] transition-opacity hover:opacity-90"
           >
-            {labels.approve}
+            {resolvedLabels.approve}
           </motion.button>
           <motion.button
             type="button"
@@ -140,7 +153,7 @@ export function ActionApproval({
             onClick={() => decide("rejected")}
             className="flex-1 cursor-pointer rounded-[14px] border border-[var(--kyn-border)] bg-[var(--kyn-control-bg)] px-4 py-2.5 text-xs font-medium text-[var(--kyn-text)] transition-colors hover:border-[#e5484d]/60 hover:text-[#e5484d]"
           >
-            {labels.reject}
+            {resolvedLabels.reject}
           </motion.button>
         </div>
       ) : (
@@ -150,7 +163,7 @@ export function ActionApproval({
             onClick={() => setInternalStatus("pending")}
             className="mt-4 cursor-pointer rounded-[var(--kyn-radius-pill)] border border-[var(--kyn-border)] bg-transparent px-3 py-1 text-xs text-[var(--kyn-muted)] hover:text-[var(--kyn-text)]"
           >
-            Reset
+            {resolvedLabels.reset}
           </button>
         )
       )}

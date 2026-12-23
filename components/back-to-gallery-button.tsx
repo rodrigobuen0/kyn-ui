@@ -3,9 +3,13 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
+import { useLocale } from "./locale-provider";
+import { LOCALE_STRINGS } from "@/lib/i18n-presets";
 
 export function BackToGalleryButton() {
   const router = useRouter();
+  const { locale } = useLocale();
+  const t = LOCALE_STRINGS[locale];
 
   return (
     <Link
@@ -26,7 +30,7 @@ export function BackToGalleryButton() {
       className="inline-flex w-fit items-center gap-1.5 text-xs font-medium text-[var(--kyn-muted)] no-underline transition-colors hover:text-[var(--kyn-text)]"
     >
       <ArrowLeft className="h-3.5 w-3.5" />
-      <span>Back to gallery</span>
+      <span>{t.backToGallery}</span>
     </Link>
   );
 }

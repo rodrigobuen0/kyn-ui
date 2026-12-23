@@ -17,6 +17,14 @@ export interface CodeDiffProps {
   onAccept?: () => void;
   /** Callback when rejected */
   onReject?: () => void;
+  /** Custom button and status labels */
+  labels?: {
+    accept?: string;
+    reject?: string;
+    accepted?: string;
+    rejected?: string;
+    reset?: string;
+  };
   /** Enable subtle Web Audio feedback (off by default) */
   sound?: boolean;
   /** Optional extra className */
@@ -54,9 +62,17 @@ export function CodeDiff({
   lines,
   onAccept,
   onReject,
+  labels,
   sound = false,
   className = "",
 }: CodeDiffProps) {
+  const resolvedLabels = {
+    accept: labels?.accept ?? "Accept",
+    reject: labels?.reject ?? "Reject",
+    accepted: labels?.accepted ?? "Accepted",
+    rejected: labels?.rejected ?? "Rejected",
+    reset: labels?.reset ?? "Reset",
+  };
   const prefersReducedMotion = Boolean(useReducedMotion());
   const [decision, setDecision] = React.useState<
     "pending" | "accepted" | "rejected"
@@ -85,7 +101,9 @@ export function CodeDiff({
                 : "bg-[#e5484d]/15 text-[#e5484d]"
             }`}
           >
-            {decision === "accepted" ? "Accepted" : "Rejected"}
+            {decision === "accepted"
+              ? resolvedLabels.accepted
+              : resolvedLabels.rejected}
           </span>
         )}
       </div>
@@ -119,7 +137,7 @@ export function CodeDiff({
               onClick={() => decide("accepted")}
               className="flex-1 cursor-pointer rounded-[12px] border-0 bg-[#3ecf8e] px-3 py-2 text-xs font-semibold text-[#0a0a0a] hover:opacity-90"
             >
-              Accept
+              {resolvedLabels.accept}
             </motion.button>
             <motion.button
               type="button"
@@ -127,7 +145,7 @@ export function CodeDiff({
               onClick={() => decide("rejected")}
               className="flex-1 cursor-pointer rounded-[12px] border border-[var(--kyn-border)] bg-[var(--kyn-control-bg)] px-3 py-2 text-xs font-medium text-[var(--kyn-text)] hover:border-[#e5484d]/60 hover:text-[#e5484d]"
             >
-              Reject
+              {resolvedLabels.reject}
             </motion.button>
           </>
         ) : (
@@ -136,7 +154,7 @@ export function CodeDiff({
             onClick={() => setDecision("pending")}
             className="cursor-pointer rounded-full border border-[var(--kyn-border)] bg-transparent px-3 py-1 text-xs text-[var(--kyn-muted)] hover:text-[var(--kyn-text)]"
           >
-            Reset
+            {resolvedLabels.reset}
           </button>
         )}
       </div>
