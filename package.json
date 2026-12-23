@@ -3,6 +3,14 @@
   "version": "0.1.1",
   "description": "Interactive open-source UI component library built with React, TypeScript, Tailwind CSS, and Motion.",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rodrigobuen0/kyn-ui.git"
+  },
+  "homepage": "https://github.com/rodrigobuen0/kyn-ui#readme",
+  "bugs": {
+    "url": "https://github.com/rodrigobuen0/kyn-ui/issues"
+  },
   "type": "module",
   "main": "./dist/index.js",
   "module": "./dist/index.js",
