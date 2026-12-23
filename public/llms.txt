@@ -1,0 +1,1439 @@
+# Kyn UI
+
+> Open-source React + TypeScript + Motion UI component library.
+> Dark mode by default (`:root`), light mode via `.light` on `<html>`, reduced-motion aware (`useReducedMotion()`), and optional Web Audio feedback (`sound={false}` by default).
+
+## Installation & Setup
+
+```bash
+npm install kyn-ui motion
+```
+
+Import the compiled stylesheet once in your root layout or entry file (includes `--kyn-*` CSS variables and compiled component utility classes, without Tailwind preflight or global resets):
+
+```tsx
+import "kyn-ui/styles.css";
+```
+
+## Theme & Design Tokens
+
+- Dark theme is active by default on `:root`.
+- Add class `light` to `document.documentElement` (`<html>`) for light mode.
+- Customize tokens by overriding CSS variables: `--kyn-bg`, `--kyn-surface`, `--kyn-card`, `--kyn-card-elevated`, `--kyn-border`, `--kyn-border-strong`, `--kyn-text`, `--kyn-muted`, `--kyn-accent`, `--kyn-accent-fg`, `--kyn-control-bg`, `--kyn-radius-sm/md/lg/xl/pill`, `--kyn-speed-fast/base/slow`, `--kyn-shadow-card`.
+
+## Global Conventions
+
+- Every interactive component supports mouse, touch (`PointerEvent`), and keyboard navigation.
+- Every animated component respects `prefers-reduced-motion`.
+- Pass `sound={true}` to opt into subtle Web Audio API feedback (disabled by default).
+
+## Components (58)
+
+### Ring Chart (`ring-chart`)
+
+- **Category**: Interactive
+- **What it does**: Interactive 3D/flat ring chart with spring transitions, keyboard navigation, and optional Web Audio feedback.
+
+**Props**:
+- `segments` (`RingChartSegment[]`, default: `required`): Segments ({ id?, label, value, color, depthColor? }) to render.
+- `title` (`string`, default: `undefined`): Optional card title.
+- `mode` (`"3d" | "flat"`, default: `undefined`): Controlled perspective mode.
+- `defaultMode` (`"3d" | "flat"`, default: `"3d"`): Initial perspective mode.
+- `formatValue` (`(value, total) => string`, default: `(v) => `${v}``): Formatter for center value.
+- `depth` (`number`, default: `24`): Extrusion height in 3D mode.
+- `showModeToggle` (`boolean`, default: `true`): Shows 3D / Flat toggle.
+- `showLegend` (`boolean`, default: `true`): Shows interactive legend.
+- `sound` (`boolean`, default: `false`): Enables Web Audio feedback.
+
+**Example**:
+```tsx
+import { RingChart } from "kyn-ui";
+
+export function Example() {
+  return (
+    <RingChart
+      title="Weekly time"
+      formatValue={(v) => `${v} h`}
+      segments={[
+        { label: "Build", value: 16, color: "#ff6b4a" },
+        { label: "Meetings", value: 10, color: "#f5c542" },
+        { label: "Study", value: 8, color: "#3ecf8e" },
+        { label: "Break", value: 6, color: "#8b7cff" },
+      ]}
+    />
+  );
+}
+```
+
+### Elastic Slider (`elastic-slider`)
+
+- **Category**: Interactive
+- **What it does**: Tactile range slider with rolling digit counter, over-drag elastic stretch, and proximity-reactive tick marks.
+
+**Props**:
+- `value` (`number`, default: `undefined`): Controlled value.
+- `defaultValue` (`number`, default: `60`): Initial uncontrolled value.
+- `min` (`number`, default: `0`): Minimum value.
+- `max` (`number`, default: `100`): Maximum value.
+- `step` (`number`, default: `1`): Step increment.
+- `unit` (`string`, default: `"%"`): Unit suffix after digits.
+- `showValue` (`boolean`, default: `true`): Shows rolling digit counter.
+- `showTicks` (`boolean`, default: `true`): Shows proximity tick marks.
+- `card` (`boolean`, default: `true`): Wraps slider in a card container.
+- `sound` (`boolean`, default: `false`): Enables Web Audio feedback.
+
+**Example**:
+```tsx
+import { ElasticSlider } from "kyn-ui";
+
+export function Example() {
+  return <ElasticSlider title="Intensity" defaultValue={60} unit="%" />;
+}
+```
+
+### Holographic Card (`holographic-card`)
+
+- **Category**: Interactive
+- **What it does**: Interactive pass card with spring-driven 3D tilt, holographic rainbow foil, and specular spotlight.
+
+**Props**:
+- `label` (`string`, default: `"Creator pass"`): Top-left card label.
+- `serial` (`string`, default: `"NO. 0001"`): Top-right embossed serial.
+- `holder` (`string`, default: `"Your name here"`): Bottom-left holder name.
+- `year` (`string`, default: `"2026"`): Bottom-right embossed year.
+- `showChip` (`boolean`, default: `true`): Shows metallic chip.
+- `maxTilt` (`number`, default: `20`): Maximum 3D tilt in degrees.
+- `sound` (`boolean`, default: `false`): Enables Web Audio feedback.
+
+**Example**:
+```tsx
+import { HolographicCard } from "kyn-ui";
+
+export function Example() {
+  return (
+    <HolographicCard
+      label="Creator pass"
+      serial="NO. 0001"
+      holder="Your name here"
+      year="2026"
+    />
+  );
+}
+```
+
+### Hold to Confirm (`hold-button`)
+
+- **Category**: Interactive
+- **What it does**: Press-and-hold confirmation button with smooth fill progress, keyboard Space/Enter support, and auto-reset.
+
+**Props**:
+- `label` (`string`, default: `"Hold to confirm"`): Idle button label.
+- `holdingLabel` (`string`, default: `"Keep holding..."`): Label while holding.
+- `confirmedLabel` (`string`, default: `"Confirmed"`): Label after completion.
+- `duration` (`number`, default: `1200`): Hold duration in ms.
+- `fillColor` (`string`, default: `"#e5484d"`): Progress fill color.
+- `onConfirm` (`() => void`, default: `undefined`): Called when hold completes.
+- `sound` (`boolean`, default: `false`): Enables Web Audio feedback.
+
+**Example**:
+```tsx
+import { HoldButton } from "kyn-ui";
+
+export function Example() {
+  return (
+    <HoldButton
+      label="Hold to delete"
+      holdingLabel="Keep holding..."
+      confirmedLabel="Deleted"
+      onConfirm={() => console.log("Confirmed")}
+    />
+  );
+}
+```
+
+### Agent Steps (`agent-steps`)
+
+- **Category**: Interactive
+- **What it does**: Animated step-by-step execution tracker with progress bar, spinner/check states, and step metadata.
+
+**Props**:
+- `steps` (`AgentStepItem[]`, default: `required`): List of steps ({ id?, label, detail?, status? }).
+- `title` (`string`, default: `"Agent"`): Card heading.
+- `showAction` (`boolean`, default: `true`): Shows built-in Run/Repeat button.
+- `stepDuration` (`number`, default: `900`): Milliseconds per step in demo mode.
+- `sound` (`boolean`, default: `false`): Enables Web Audio feedback.
+
+**Example**:
+```tsx
+import { AgentSteps } from "kyn-ui";
+
+export function Example() {
+  return (
+    <AgentSteps
+      title="Agent"
+      steps={[
+        { label: "Read files", detail: "12 files" },
+        { label: "Plan changes", detail: "3 steps" },
+        { label: "Write code", detail: "+48 lines" },
+        { label: "Run tests", detail: "9 of 9" },
+      ]}
+    />
+  );
+}
+```
+
+### Activity Bars (`activity-bars`)
+
+- **Category**: Interactive
+- **What it does**: Staggered spring bar chart with hover/focus inspection and optional Web Audio tones.
+
+**Props**:
+- `bars` (`ActivityBarItem[]`, default: `required`): Bars ({ id?, label, value, color? }) to render.
+- `title` (`string`, default: `"Activity"`): Card heading.
+- `subtitle` (`string`, default: `"Week"`): Default header readout.
+- `unit` (`string`, default: `"min"`): Unit suffix on hover/focus.
+- `barColor` (`string`, default: `"#f5c542"`): Default bar fill color.
+- `sound` (`boolean`, default: `false`): Enables Web Audio feedback.
+
+**Example**:
+```tsx
+import { ActivityBars } from "kyn-ui";
+
+export function Example() {
+  return (
+    <ActivityBars
+      title="Activity"
+      subtitle="Week"
+      unit="min"
+      bars={[
+        { label: "Mon", value: 35 },
+        { label: "Tue", value: 60 },
+        { label: "Wed", value: 45 },
+        { label: "Thu", value: 80 },
+        { label: "Fri", value: 95 },
+      ]}
+    />
+  );
+}
+```
+
+### Goal Gauge (`goal-gauge`)
+
+- **Category**: Interactive
+- **What it does**: Semi-circular SVG progress gauge with animated arc sweep, numeric readout, and replay control.
+
+**Props**:
+- `value` (`number`, default: `72`): Target percentage (0–100).
+- `title` (`string`, default: `"Monthly goal"`): Card heading.
+- `color` (`string`, default: `"#3ecf8e"`): Arc stroke color.
+- `showReplay` (`boolean`, default: `true`): Shows replay button.
+- `sound` (`boolean`, default: `false`): Enables Web Audio feedback.
+
+**Example**:
+```tsx
+import { GoalGauge } from "kyn-ui";
+
+export function Example() {
+  return <GoalGauge title="Monthly goal" value={72} />;
+}
+```
+
+### Liquid Switch (`liquid-switch`)
+
+- **Category**: Interactive
+- **What it does**: Tactile toggle switch with a stretching thumb on press and spring-animated state transitions.
+
+**Props**:
+- `checked` (`boolean`, default: `undefined`): Controlled checked state.
+- `defaultChecked` (`boolean`, default: `false`): Initial uncontrolled state.
+- `onCheckedChange` (`(checked: boolean) => void`, default: `undefined`): Callback on toggle.
+- `activeColor` (`string`, default: `"#3ecf8e"`): Track color when checked.
+- `disabled` (`boolean`, default: `false`): Disables interaction.
+- `sound` (`boolean`, default: `false`): Enables Web Audio feedback.
+
+**Example**:
+```tsx
+import { LiquidSwitch } from "kyn-ui";
+
+export function Example() {
+  return <LiquidSwitch ariaLabel="Focus mode" defaultChecked={false} />;
+}
+```
+
+### Verification Code (`verification-code`)
+
+- **Category**: Interactive
+- **What it does**: One-time passcode (OTP) input with spring digit lift, success/error states, and shake feedback.
+
+**Props**:
+- `length` (`number`, default: `4`): Number of digit slots.
+- `expectedCode` (`string`, default: `undefined`): Optional code for built-in validation.
+- `onComplete` (`(code: string) => void`, default: `undefined`): Called when all digits are entered.
+- `status` (`"idle" | "success" | "error"`, default: `undefined`): External validation state.
+- `sound` (`boolean`, default: `false`): Enables Web Audio feedback.
+
+**Example**:
+```tsx
+import { VerificationCode } from "kyn-ui";
+
+export function Example() {
+  return <VerificationCode length={4} expectedCode="1234" />;
+}
+```
+
+### Magnetic Button (`magnetic-button`)
+
+- **Category**: Interactive
+- **What it does**: Button that subtly pulls toward the pointer within a configurable radius using spring physics.
+
+**Props**:
+- `children` (`React.ReactNode`, default: `"Come closer"`): Button content.
+- `radius` (`number`, default: `170`): Attraction radius in pixels.
+- `strength` (`number`, default: `0.4`): Pull multiplier (0–1).
+- `onClick` (`() => void`, default: `undefined`): Click handler.
+- `sound` (`boolean`, default: `false`): Enables Web Audio feedback.
+
+**Example**:
+```tsx
+import { MagneticButton } from "kyn-ui";
+
+export function Example() {
+  return <MagneticButton>Come closer</MagneticButton>;
+}
+```
+
+### Notification Stack (`notification-stack`)
+
+- **Category**: Interactive
+- **What it does**: Collapsible stack of notification cards that fans out with spring physics on click or keyboard activation.
+
+**Props**:
+- `items` (`NotificationItem[]`, default: `required`): Up to 3 notification items.
+- `expanded` (`boolean`, default: `undefined`): Controlled expanded state.
+- `defaultExpanded` (`boolean`, default: `false`): Initial expanded state.
+- `sound` (`boolean`, default: `false`): Enables Web Audio feedback.
+
+**Example**:
+```tsx
+import { NotificationStack } from "kyn-ui";
+
+export function Example() {
+  return (
+    <NotificationStack
+      items={[
+        { icon: "M", title: "New comment", description: "Ana replied", time: "now", accentColor: "#8b7cff" },
+        { icon: "R", title: "Release live", description: "v1.0 deployed", time: "5m", accentColor: "#3ecf8e" },
+        { icon: "$", title: "Payment received", description: "$120.00", time: "1h", accentColor: "#f5c542" },
+      ]}
+    />
+  );
+}
+```
+
+### Chat (`chat-box`)
+
+- **Category**: Interactive
+- **What it does**: Compact conversational thread with auto-resizing composer, typing indicator, and keyboard submission.
+
+**Props**:
+- `messages` (`ChatMessage[]`, default: `undefined`): Controlled messages array.
+- `defaultMessages` (`ChatMessage[]`, default: `[]`): Initial messages.
+- `onSendMessage` (`(text) => string | void | Promise<...>`, default: `undefined`): Handles sent messages.
+- `isTyping` (`boolean`, default: `false`): Shows typing dots.
+- `sound` (`boolean`, default: `false`): Enables Web Audio feedback.
+
+**Example**:
+```tsx
+import { ChatBox } from "kyn-ui";
+
+export function Example() {
+  return (
+    <ChatBox
+      defaultMessages={[{ role: "assistant", content: "Hello! How can I help?" }]}
+      onSendMessage={async () => "Here is a sample reply."}
+    />
+  );
+}
+```
+
+### AI Response (`ai-response`)
+
+- **Category**: Interactive
+- **What it does**: Streaming AI output card with animated conic orb, thinking phase, word-by-word reveal, stop, and copy.
+
+**Props**:
+- `responseText` (`string`, default: `required`): Text to stream word by word.
+- `title` (`string`, default: `"AI Response"`): Card heading.
+- `thinkingDelay` (`number`, default: `900`): Thinking phase delay (ms).
+- `wordInterval` (`number`, default: `85`): Delay between words (ms).
+- `sound` (`boolean`, default: `false`): Enables Web Audio feedback.
+
+**Example**:
+```tsx
+import { AIResponse } from "kyn-ui";
+
+export function Example() {
+  return (
+    <AIResponse responseText="This is a sample response streaming word by word." />
+  );
+}
+```
+
+### Button (`button`)
+
+- **Category**: Core Primitive
+- **What it does**: Spring-pressed button primitive with primary, secondary, ghost, and danger variants.
+
+**Props**:
+- `variant` (`"primary" | "secondary" | "ghost" | "danger"`, default: `"primary"`): Visual style.
+- `size` (`"sm" | "md" | "lg"`, default: `"md"`): Button size.
+- `sound` (`boolean`, default: `false`): Enables Web Audio click tone.
+
+**Example**:
+```tsx
+import { Button } from "kyn-ui";
+
+export function Example() {
+  return <Button variant="primary">Save changes</Button>;
+}
+```
+
+### Input (`input`)
+
+- **Category**: Core Primitive
+- **What it does**: Clean text input primitive with label, helper hint, and error state.
+
+**Props**:
+- `label` (`string`, default: `undefined`): Optional field label.
+- `hint` (`string`, default: `undefined`): Helper text below input.
+- `error` (`string`, default: `undefined`): Error message and highlight.
+
+**Example**:
+```tsx
+import { Input } from "kyn-ui";
+
+export function Example() {
+  return <Input label="Project name" placeholder="kyn-ui" />;
+}
+```
+
+### Checkbox (`checkbox`)
+
+- **Category**: Core Primitive
+- **What it does**: Accessible checkbox primitive with spring-animated checkmark, optional description, and sound.
+
+**Props**:
+- `checked` (`boolean`, default: `undefined`): Controlled checked state.
+- `defaultChecked` (`boolean`, default: `false`): Initial state.
+- `onCheckedChange` (`(checked: boolean) => void`, default: `undefined`): Change handler.
+- `label` (`string`, default: `undefined`): Label text.
+- `description` (`string`, default: `undefined`): Secondary description.
+- `sound` (`boolean`, default: `false`): Enables Web Audio feedback.
+
+**Example**:
+```tsx
+import { Checkbox } from "kyn-ui";
+
+export function Example() {
+  return <Checkbox label="Enable notifications" defaultChecked />;
+}
+```
+
+### Badge (`badge`)
+
+- **Category**: Core Primitive
+- **What it does**: Compact pill badge for status indicators, tags, and counts.
+
+**Props**:
+- `variant` (`"neutral" | "accent" | "success" | "warning" | "danger"`, default: `"neutral"`): Color variant.
+
+**Example**:
+```tsx
+import { Badge } from "kyn-ui";
+
+export function Example() {
+  return <Badge variant="success">Ready</Badge>;
+}
+```
+
+### Card (`card`)
+
+- **Category**: Core Primitive
+- **What it does**: Surface container with consistent Kyn UI radius, border, and elevation tokens.
+
+**Props**:
+- `padding` (`"sm" | "md" | "lg"`, default: `"md"`): Inner padding.
+
+**Example**:
+```tsx
+import { Card, CardHeader, CardTitle, CardDescription } from "kyn-ui";
+
+export function Example() {
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>Title</CardTitle>
+      </CardHeader>
+      <CardDescription>Clean surface container.</CardDescription>
+    </Card>
+  );
+}
+```
+
+### Activity Heatmap (`activity-heatmap`)
+
+- **Category**: Interactive
+- **What it does**: Weekly activity grid where hovering, focusing, or tapping any day reveals its value with spring scaling and optional Web Audio feedback.
+
+**Props**:
+- `data` (`ActivityHeatmapDay[]`, default: `required`): Daily entries ({ id?, date, value, label? }).
+- `title` (`string`, default: `"Activity heatmap"`): Card heading.
+- `subtitle` (`string`, default: `total + unit`): Default header readout when no cell is active.
+- `unit` (`string`, default: `"actions"`): Unit suffix shown next to the day value.
+- `accentColor` (`string`, default: `"#3ecf8e"`): Base accent color for active cells.
+- `rows` (`number`, default: `7`): Rows per column (7 for a week).
+- `showLegend` (`boolean`, default: `true`): Shows the Less / More intensity legend.
+- `legendLabels` (`{ less: string; more: string }`, default: `{ less: "Less", more: "More" }`): Custom legend labels.
+- `onDaySelect` (`(day: ActivityHeatmapDay | null) => void`, default: `undefined`): Callback when a day is clicked or toggled.
+- `sound` (`boolean`, default: `false`): Enables Web Audio feedback.
+
+**Example**:
+```tsx
+import { ActivityHeatmap } from "kyn-ui";
+
+export function Example() {
+  return (
+    <ActivityHeatmap
+      title="Activity"
+      unit="commits"
+      data={[
+        { date: "2026-01-01", value: 4 },
+        { date: "2026-01-02", value: 9 },
+        { date: "2026-01-03", value: 2 },
+      ]}
+    />
+  );
+}
+```
+
+### Line Chart (`line-chart`)
+
+- **Category**: Interactive
+- **What it does**: Smooth SVG line chart with a spring-animated cursor marker, rolling digit counter, keyboard scrubbing, and optional Web Audio feedback.
+
+**Props**:
+- `data` (`LineChartPoint[]`, default: `required`): Ordered points ({ id?, label, value }).
+- `title` (`string`, default: `"Line chart"`): Card heading.
+- `unit` (`string`, default: `""`): Unit suffix next to rolling digits.
+- `color` (`string`, default: `"#3ecf8e"`): Line, area, and marker accent color.
+- `showArea` (`boolean`, default: `true`): Shows subtle gradient fill under the line.
+- `showLabels` (`boolean`, default: `true`): Shows start, mid, and end X-axis labels.
+- `sound` (`boolean`, default: `false`): Enables Web Audio feedback when scrubbing.
+
+**Example**:
+```tsx
+import { LineChart } from "kyn-ui";
+
+export function Example() {
+  return (
+    <LineChart
+      title="Weekly revenue"
+      unit="k"
+      data={[
+        { label: "Mon", value: 24 },
+        { label: "Tue", value: 38 },
+        { label: "Wed", value: 31 },
+        { label: "Thu", value: 52 },
+        { label: "Fri", value: 64 },
+      ]}
+    />
+  );
+}
+```
+
+### Ranking (`ranking-bars`)
+
+- **Category**: Interactive
+- **What it does**: Animated leaderboard bars that smoothly reorder when values change.
+
+**Props**:
+- `items` (`RankingItem[]`, default: `required`): Items ({ id, label, value, color? }) to sort.
+- `title` (`string`, default: `"Ranking"`): Card heading.
+- `unit` (`string`, default: `""`): Optional value suffix.
+- `sound` (`boolean`, default: `false`): Enables Web Audio feedback.
+
+**Example**:
+```tsx
+import { RankingBars } from "kyn-ui";
+
+export function Example() {
+  return (
+    <RankingBars
+      title="Top frameworks"
+      items={[
+        { id: "a", label: "Next.js", value: 92 },
+        { id: "b", label: "Motion", value: 84 },
+        { id: "c", label: "Tailwind", value: 78 },
+      ]}
+    />
+  );
+}
+```
+
+### File Upload (`file-upload`)
+
+- **Category**: Interactive
+- **What it does**: Dropzone that expands on drag-over and shows animated upload progress.
+
+**Props**:
+- `accept` (`string`, default: `undefined`): Accepted file MIME/extensions.
+- `multiple` (`boolean`, default: `true`): Allow multiple files.
+- `label` (`string`, default: `"Drop files here or click to browse"`): Primary prompt.
+- `sound` (`boolean`, default: `false`): Enables Web Audio feedback.
+
+**Example**:
+```tsx
+import { FileUpload } from "kyn-ui";
+
+export function Example() {
+  return <FileUpload onFilesSelected={(files) => console.log(files)} />;
+}
+```
+
+### Command Bar (`command-bar`)
+
+- **Category**: Interactive
+- **What it does**: Ctrl+K / Cmd+K command palette with instant search and arrow-key navigation.
+
+**Props**:
+- `items` (`CommandItem[]`, default: `required`): Commands ({ id, label, hint?, onSelect? }).
+- `shortcut` (`boolean`, default: `true`): Enables Ctrl+K / Cmd+K shortcut.
+- `sound` (`boolean`, default: `false`): Enables Web Audio feedback.
+
+**Example**:
+```tsx
+import { CommandBar } from "kyn-ui";
+
+export function Example() {
+  return (
+    <CommandBar
+      items={[
+        { id: "theme", label: "Toggle theme", hint: "T" },
+        { id: "docs", label: "Open docs", hint: "D" },
+      ]}
+    />
+  );
+}
+```
+
+### Tabs (`spring-tabs`)
+
+- **Category**: Interactive
+- **What it does**: Segmented tab bar where the active pill slides smoothly with spring physics.
+
+**Props**:
+- `tabs` (`SpringTabItem[]`, default: `required`): Tabs ({ id, label, content? }).
+- `value` (`string`, default: `undefined`): Controlled active tab id.
+- `sound` (`boolean`, default: `false`): Enables Web Audio feedback.
+
+**Example**:
+```tsx
+import { SpringTabs } from "kyn-ui";
+
+export function Example() {
+  return (
+    <SpringTabs
+      tabs={[
+        { id: "overview", label: "Overview", content: "Overview panel" },
+        { id: "tokens", label: "Tokens", content: "CSS variables panel" },
+        { id: "code", label: "Code", content: "Usage snippet" },
+      ]}
+    />
+  );
+}
+```
+
+### Quantity Selector (`quantity-selector`)
+
+- **Category**: Interactive
+- **What it does**: Numeric stepper with rolling digits and press-and-hold acceleration.
+
+**Props**:
+- `value` (`number`, default: `undefined`): Controlled quantity.
+- `defaultValue` (`number`, default: `1`): Initial quantity.
+- `min` (`number`, default: `0`): Minimum value.
+- `max` (`number`, default: `999`): Maximum value.
+- `sound` (`boolean`, default: `false`): Enables Web Audio feedback.
+
+**Example**:
+```tsx
+import { QuantitySelector } from "kyn-ui";
+
+export function Example() {
+  return <QuantitySelector defaultValue={1} min={0} max={99} />;
+}
+```
+
+### Dock (`dock`)
+
+- **Category**: Interactive
+- **What it does**: Interactive icon dock that magnifies items smoothly as the pointer approaches.
+
+**Props**:
+- `items` (`DockItem[]`, default: `required`): Dock items ({ id, label, icon, onClick? }).
+- `baseSize` (`number`, default: `44`): Idle icon size in px.
+- `maxSize` (`number`, default: `68`): Magnified icon size in px.
+- `sound` (`boolean`, default: `false`): Enables Web Audio feedback.
+
+**Example**:
+```tsx
+import { Dock } from "kyn-ui";
+
+export function Example() {
+  return (
+    <Dock
+      items={[
+        { id: "home", label: "Home", icon: "H" },
+        { id: "search", label: "Search", icon: "S" },
+        { id: "settings", label: "Settings", icon: "G" },
+      ]}
+    />
+  );
+}
+```
+
+### Confetti (`confetti-button`)
+
+- **Category**: Interactive
+- **What it does**: Button that bursts spring-animated confetti particles from its click point.
+
+**Props**:
+- `children` (`React.ReactNode`, default: `"Celebrate"`): Button label.
+- `particleCount` (`number`, default: `24`): Particles per burst.
+- `sound` (`boolean`, default: `false`): Enables Web Audio feedback.
+
+**Example**:
+```tsx
+import { ConfettiButton } from "kyn-ui";
+
+export function Example() {
+  return <ConfettiButton>Celebrate</ConfettiButton>;
+}
+```
+
+### Image Compare (`image-compare`)
+
+- **Category**: Interactive
+- **What it does**: Before/after comparison container with a draggable and keyboard-accessible divider.
+
+**Props**:
+- `before` (`React.ReactNode`, default: `required`): Left / before layer.
+- `after` (`React.ReactNode`, default: `required`): Right / after layer.
+- `defaultPosition` (`number`, default: `50`): Initial split percentage (0–100).
+
+**Example**:
+```tsx
+import { ImageCompare } from "kyn-ui";
+
+export function Example() {
+  return (
+    <ImageCompare
+      before={<div className="h-full w-full bg-neutral-800" />}
+      after={<div className="h-full w-full bg-emerald-600" />}
+    />
+  );
+}
+```
+
+### Action Approval (`action-approval`)
+
+- **Category**: Interactive
+- **What it does**: AI agent permission prompt with command preview and Approve / Reject actions.
+
+**Props**:
+- `title` (`string`, default: `required`): Action title.
+- `description` (`string`, default: `required`): Action details.
+- `command` (`string`, default: `undefined`): Optional command preview.
+- `sound` (`boolean`, default: `false`): Enables Web Audio feedback.
+
+**Example**:
+```tsx
+import { ActionApproval } from "kyn-ui";
+
+export function Example() {
+  return (
+    <ActionApproval
+      title="Run database migration"
+      description="The agent wants to apply 2 pending migrations."
+      command="npx prisma migrate deploy"
+    />
+  );
+}
+```
+
+### Context Meter (`context-meter`)
+
+- **Category**: Interactive
+- **What it does**: Context window usage meter showing consumed tokens, percentage, and threshold color.
+
+**Props**:
+- `used` (`number`, default: `required`): Consumed tokens.
+- `limit` (`number`, default: `required`): Maximum token limit.
+- `title` (`string`, default: `"Context window"`): Card heading.
+
+**Example**:
+```tsx
+import { ContextMeter } from "kyn-ui";
+
+export function Example() {
+  return <ContextMeter used={74000} limit={128000} />;
+}
+```
+
+### Conversion Funnel (`conversion-funnel`)
+
+- **Category**: Interactive
+- **What it does**: Multi-stage funnel showing proportional bars and step-to-step drop-off loss between stages.
+
+**Props**:
+- `stages` (`FunnelStage[]`, default: `required`): Ordered stages ({ id?, label, value, color? }).
+- `title` (`string`, default: `"Conversion funnel"`): Card heading.
+- `barColor` (`string`, default: `"#3ecf8e"`): Default stage bar color.
+- `formatValue` (`(value: number) => string`, default: `toLocaleString`): Formats stage counts.
+- `sound` (`boolean`, default: `false`): Enables Web Audio feedback.
+
+**Example**:
+```tsx
+import { ConversionFunnel } from "kyn-ui";
+
+export function Example() {
+  return (
+    <ConversionFunnel
+      title="Signup funnel"
+      stages={[
+        { label: "Visited", value: 4000 },
+        { label: "Started signup", value: 2480 },
+        { label: "Verified email", value: 1620 },
+        { label: "Activated", value: 940 },
+      ]}
+    />
+  );
+}
+```
+
+### Metric Card (`metric-card`)
+
+- **Category**: Interactive
+- **What it does**: KPI card with animated counting number, trend delta badge, and SVG sparkline.
+
+**Props**:
+- `title` (`string`, default: `required`): Metric label.
+- `value` (`number`, default: `required`): Target numeric value.
+- `delta` (`string`, default: `undefined`): Delta badge text.
+- `sparkline` (`number[]`, default: `[]`): Sparkline data points.
+
+**Example**:
+```tsx
+import { MetricCard } from "kyn-ui";
+
+export function Example() {
+  return (
+    <MetricCard
+      title="Monthly recurring revenue"
+      prefix="$"
+      value={48290}
+      delta="+18.4%"
+      sparkline={[18, 24, 21, 32, 39, 44, 48]}
+    />
+  );
+}
+```
+
+### Timeline (`timeline`)
+
+- **Category**: Interactive
+- **What it does**: Chronological event list where clicking or activating any item expands its details.
+
+**Props**:
+- `events` (`TimelineEvent[]`, default: `required`): List of events ({ id, title, time, summary, details }).
+- `sound` (`boolean`, default: `false`): Enables Web Audio feedback.
+
+**Example**:
+```tsx
+import { Timeline } from "kyn-ui";
+
+export function Example() {
+  return (
+    <Timeline
+      events={[
+        { id: "1", title: "Release v1.0", time: "10:00", summary: "Initial deploy", details: "All checks passed." },
+      ]}
+    />
+  );
+}
+```
+
+### Calendar (`date-range-calendar`)
+
+- **Category**: Interactive
+- **What it does**: Monthly calendar supporting drag-to-select date ranges and month navigation.
+
+**Props**:
+- `initialMonth` (`string`, default: `"2026-12"`): Initial YYYY-MM month.
+- `onRangeChange` (`(range: DateRange) => void`, default: `undefined`): Callback on range change.
+- `sound` (`boolean`, default: `false`): Enables Web Audio feedback.
+
+**Example**:
+```tsx
+import { DateRangeCalendar } from "kyn-ui";
+
+export function Example() {
+  return <DateRangeCalendar initialMonth="2026-12" />;
+}
+```
+
+### Reorder List (`reorder-list`)
+
+- **Category**: Interactive
+- **What it does**: Drag-and-drop list with spring physics and accessible up/down keyboard buttons.
+
+**Props**:
+- `items` (`ReorderListItem[]`, default: `required`): Items ({ id, label, meta? }).
+- `onReorder` (`(items) => void`, default: `undefined`): Called when order changes.
+- `sound` (`boolean`, default: `false`): Enables Web Audio feedback.
+
+**Example**:
+```tsx
+import { ReorderList } from "kyn-ui";
+
+export function Example() {
+  return (
+    <ReorderList
+      items={[
+        { id: "1", label: "Design tokens" },
+        { id: "2", label: "Spring physics" },
+      ]}
+    />
+  );
+}
+```
+
+### Password Strength (`password-strength`)
+
+- **Category**: Interactive
+- **What it does**: Password field with live strength meter and animated requirement checklist.
+
+**Props**:
+- `title` (`string`, default: `"Create password"`): Card heading.
+- `minLength` (`number`, default: `8`): Minimum length rule.
+
+**Example**:
+```tsx
+import { PasswordStrength } from "kyn-ui";
+
+export function Example() {
+  return <PasswordStrength title="Create password" />;
+}
+```
+
+### Slide to Confirm (`slide-to-confirm`)
+
+- **Category**: Interactive
+- **What it does**: Draggable pill handle that springs back if released before reaching the end.
+
+**Props**:
+- `label` (`string`, default: `"Slide to confirm"`): Idle prompt.
+- `confirmedLabel` (`string`, default: `"Confirmed"`): Completed text.
+- `onConfirm` (`() => void`, default: `undefined`): Called on completion.
+- `sound` (`boolean`, default: `false`): Enables Web Audio feedback.
+
+**Example**:
+```tsx
+import { SlideToConfirm } from "kyn-ui";
+
+export function Example() {
+  return <SlideToConfirm label="Slide to pay" confirmedLabel="Paid" />;
+}
+```
+
+### Scroll Reveal (`scroll-reveal`)
+
+- **Category**: Interactive
+- **What it does**: Viewport-triggered spring reveal wrapper respecting reduced-motion preferences.
+
+**Props**:
+- `offsetY` (`number`, default: `20`): Initial vertical offset in px.
+- `delay` (`number`, default: `0`): Delay in seconds.
+- `once` (`boolean`, default: `true`): Trigger only once.
+
+**Example**:
+```tsx
+import { ScrollReveal } from "kyn-ui";
+
+export function Example() {
+  return (
+    <ScrollReveal>
+      <div>Revealed on scroll</div>
+    </ScrollReveal>
+  );
+}
+```
+
+### Scramble Text (`scramble-text`)
+
+- **Category**: Interactive
+- **What it does**: Kinetic text reveal where glyphs scramble before locking into the target phrase.
+
+**Props**:
+- `text` (`string`, default: `required`): Target phrase.
+- `speed` (`number`, default: `32`): Frame interval in ms.
+- `triggerOnHover` (`boolean`, default: `true`): Re-scramble on hover.
+
+**Example**:
+```tsx
+import { ScrambleText } from "kyn-ui";
+
+export function Example() {
+  return <ScrambleText text="KYN DESIGN SYSTEM" />;
+}
+```
+
+### Glow Border Grid (`glow-grid`)
+
+- **Category**: Interactive
+- **What it does**: Multi-card grid where a shared radial glow tracks the cursor across card borders.
+
+**Props**:
+- `items` (`GlowGridItem[]`, default: `required`): Cards ({ id, title, description }).
+- `glowColor` (`string`, default: `"#3ecf8e"`): Border glow color.
+
+**Example**:
+```tsx
+import { GlowGrid } from "kyn-ui";
+
+export function Example() {
+  return (
+    <GlowGrid
+      items={[
+        { id: "1", title: "Fast", description: "60fps springs" },
+        { id: "2", title: "Typed", description: "Full TypeScript" },
+      ]}
+    />
+  );
+}
+```
+
+### Code Diff (`code-diff`)
+
+- **Category**: Interactive
+- **What it does**: AI code change viewer highlighting removed and added lines with Accept / Reject actions.
+
+**Props**:
+- `filename` (`string`, default: `"src/theme.ts"`): Header filename.
+- `lines` (`DiffLine[]`, default: `required`): Diff lines ({ type, content }).
+- `sound` (`boolean`, default: `false`): Enables Web Audio feedback.
+
+**Example**:
+```tsx
+import { CodeDiff } from "kyn-ui";
+
+export function Example() {
+  return (
+    <CodeDiff
+      filename="src/theme.ts"
+      lines={[
+        { type: "removed", content: "const radius = 8;" },
+        { type: "added", content: "const radius = 16;" },
+      ]}
+    />
+  );
+}
+```
+
+### Voice Input (`voice-input`)
+
+- **Category**: Interactive
+- **What it does**: Microphone button requesting permission and animating sound waves from live audio input.
+
+**Props**:
+- `label` (`string`, default: `"Start voice input"`): Idle button label.
+- `listeningLabel` (`string`, default: `"Listening..."`): Active button label.
+- `barCount` (`number`, default: `7`): Number of waveform bars (3–32).
+- `onListeningChange` (`(listening: boolean) => void`, default: `undefined`): Called when mic toggles.
+- `sound` (`boolean`, default: `false`): Enables Web Audio feedback on toggle.
+
+**Example**:
+```tsx
+import { VoiceInput } from "kyn-ui";
+
+export function Example() {
+  return <VoiceInput label="Start voice input" />;
+}
+```
+
+### Toast (`toast-stack`)
+
+- **Category**: Interactive
+- **What it does**: Stacked toast notifications that can be dragged horizontally to dismiss or closed via button.
+
+**Props**:
+- `toasts` (`ToastItem[]`, default: `required`): Toast items ({ id, title, description?, variant? }).
+- `onDismiss` (`(id: string) => void`, default: `required`): Called when a toast is swiped or closed.
+- `maxVisible` (`number`, default: `3`): Maximum visible stacked toasts.
+- `sound` (`boolean`, default: `false`): Enables Web Audio feedback on dismiss.
+
+**Example**:
+```tsx
+import { ToastStack } from "kyn-ui";
+
+export function Example() {
+  return (
+    <ToastStack
+      toasts={[
+        { id: "1", title: "Saved", description: "Your changes are live.", variant: "success" },
+      ]}
+      onDismiss={(id) => console.log("Dismissed", id)}
+    />
+  );
+}
+```
+
+### Modal (`spring-modal`)
+
+- **Category**: Interactive
+- **What it does**: Accessible dialog that opens from the trigger button's coordinates and traps keyboard focus.
+
+**Props**:
+- `triggerLabel` (`string`, default: `"Open modal"`): Trigger button text.
+- `title` (`string`, default: `required`): Dialog title.
+- `description` (`string`, default: `undefined`): Optional subtitle.
+- `sound` (`boolean`, default: `false`): Enables Web Audio feedback.
+
+**Example**:
+```tsx
+import { SpringModal } from "kyn-ui";
+
+export function Example() {
+  return (
+    <SpringModal title="Confirm action" description="Focus is trapped inside until closed.">
+      <p>Modal content</p>
+    </SpringModal>
+  );
+}
+```
+
+### Drawer (`bottom-drawer`)
+
+- **Category**: Interactive
+- **What it does**: Mobile-friendly bottom sheet that slides up and dismisses when dragged down.
+
+**Props**:
+- `triggerLabel` (`string`, default: `"Open drawer"`): Trigger button text.
+- `title` (`string`, default: `required`): Drawer heading.
+- `sound` (`boolean`, default: `false`): Enables Web Audio feedback.
+
+**Example**:
+```tsx
+import { BottomDrawer } from "kyn-ui";
+
+export function Example() {
+  return (
+    <BottomDrawer title="Filter options">
+      <p>Drag down or press Escape to close.</p>
+    </BottomDrawer>
+  );
+}
+```
+
+### Tooltip (`shared-tooltip`)
+
+- **Category**: Interactive
+- **What it does**: Shared floating tooltip that slides smoothly between items without disappearing.
+
+**Props**:
+- `items` (`SharedTooltipItem[]`, default: `required`): Items ({ id, label, tooltip }).
+- `sound` (`boolean`, default: `false`): Enables Web Audio feedback.
+
+**Example**:
+```tsx
+import { SharedTooltipGroup } from "kyn-ui";
+
+export function Example() {
+  return (
+    <SharedTooltipGroup
+      items={[
+        { id: "copy", label: "Copy", tooltip: "Copy to clipboard" },
+        { id: "share", label: "Share", tooltip: "Share link" },
+      ]}
+    />
+  );
+}
+```
+
+### Context Menu (`context-menu`)
+
+- **Category**: Interactive
+- **What it does**: Floating menu opening on right-click or touch long-press at the pointer position.
+
+**Props**:
+- `items` (`ContextMenuItem[]`, default: `required`): Menu actions ({ id, label, danger?, onSelect? }).
+- `prompt` (`string`, default: `"Right-click or long-press here"`): Area prompt.
+- `sound` (`boolean`, default: `false`): Enables Web Audio feedback.
+
+**Example**:
+```tsx
+import { ContextMenu } from "kyn-ui";
+
+export function Example() {
+  return (
+    <ContextMenu
+      items={[
+        { id: "dup", label: "Duplicate" },
+        { id: "del", label: "Delete", danger: true },
+      ]}
+    />
+  );
+}
+```
+
+### Accordion (`accordion`)
+
+- **Category**: Interactive
+- **What it does**: Expandable sections opening and closing with smooth spring-animated height.
+
+**Props**:
+- `items` (`AccordionItem[]`, default: `required`): Sections ({ id, title, content }).
+- `multiple` (`boolean`, default: `false`): Allow multiple sections open.
+- `sound` (`boolean`, default: `false`): Enables Web Audio feedback.
+
+**Example**:
+```tsx
+import { Accordion } from "kyn-ui";
+
+export function Example() {
+  return (
+    <Accordion
+      items={[
+        { id: "1", title: "What is Kyn UI?", content: "An interactive component library." },
+      ]}
+    />
+  );
+}
+```
+
+### Skeleton (`skeleton-loader`)
+
+- **Category**: Interactive
+- **What it does**: Shimmer placeholder that smoothly morphs into the loaded content.
+
+**Props**:
+- `loaded` (`boolean`, default: `required`): Toggles between skeleton and content.
+
+**Example**:
+```tsx
+import { SkeletonLoader } from "kyn-ui";
+
+export function Example() {
+  return (
+    <SkeletonLoader loaded={true}>
+      <p>Loaded content</p>
+    </SkeletonLoader>
+  );
+}
+```
+
+### Step Wizard (`step-wizard`)
+
+- **Category**: Interactive
+- **What it does**: Multi-step form container with animated progress bar and step transitions.
+
+**Props**:
+- `steps` (`WizardStep[]`, default: `required`): Steps ({ id, title, content }).
+- `onComplete` (`() => void`, default: `undefined`): Called when finished.
+- `sound` (`boolean`, default: `false`): Enables Web Audio feedback.
+
+**Example**:
+```tsx
+import { StepWizard } from "kyn-ui";
+
+export function Example() {
+  return (
+    <StepWizard
+      steps={[
+        { id: "1", title: "Account", content: "Enter your details." },
+        { id: "2", title: "Confirm", content: "Review and finish." },
+      ]}
+    />
+  );
+}
+```
+
+### Carousel (`snap-carousel`)
+
+- **Category**: Interactive
+- **What it does**: Draggable carousel with inertia that snaps cleanly to the nearest slide.
+
+**Props**:
+- `items` (`CarouselItem[]`, default: `required`): Slides ({ id, title, subtitle?, accentColor? }).
+- `sound` (`boolean`, default: `false`): Enables Web Audio feedback.
+
+**Example**:
+```tsx
+import { SnapCarousel } from "kyn-ui";
+
+export function Example() {
+  return (
+    <SnapCarousel
+      items={[
+        { id: "1", title: "Slide 1", subtitle: "Drag or use arrow keys" },
+        { id: "2", title: "Slide 2", subtitle: "Snaps with spring physics" },
+      ]}
+    />
+  );
+}
+```
+
+### Status Button (`status-button`)
+
+- **Category**: Interactive
+- **What it does**: Stateful action button transitioning across idle, loading, success, and error.
+
+**Props**:
+- `status` (`"idle" | "loading" | "success" | "error"`, default: `undefined`): Controlled status.
+- `onAction` (`() => Promise<void>`, default: `undefined`): Async action handler.
+- `sound` (`boolean`, default: `false`): Enables Web Audio feedback.
+
+**Example**:
+```tsx
+import { StatusButton } from "kyn-ui";
+
+export function Example() {
+  return <StatusButton />;
+}
+```
+
+### Textarea (`textarea`)
+
+- **Category**: Core Primitive
+- **What it does**: Multiline text input with focus spring, recessed surface, and error shake.
+
+**Props**:
+- `label` (`string`, default: `undefined`): Field label.
+- `hint` (`string`, default: `undefined`): Helper text.
+- `error` (`string`, default: `undefined`): Error message.
+
+**Example**:
+```tsx
+import { Textarea } from "kyn-ui";
+
+export function Example() {
+  return <Textarea label="Notes" placeholder="Write something..." />;
+}
+```
+
+### Select (`select`)
+
+- **Category**: Core Primitive
+- **What it does**: Animated dropdown select with spring menu entrance and active check indicator.
+
+**Props**:
+- `options` (`SelectOption[]`, default: `required`): Options ({ value, label }).
+- `label` (`string`, default: `undefined`): Field label.
+- `onValueChange` (`(value: string) => void`, default: `undefined`): Selection handler.
+
+**Example**:
+```tsx
+import { Select } from "kyn-ui";
+
+export function Example() {
+  return (
+    <Select
+      label="Theme"
+      options={[
+        { value: "dark", label: "Dark mode" },
+        { value: "light", label: "Light mode" },
+      ]}
+    />
+  );
+}
+```
+
+### Radio Group (`radio-group`)
+
+- **Category**: Core Primitive
+- **What it does**: Tactile radio cards with spring-scaled selection dot and descriptions.
+
+**Props**:
+- `options` (`RadioOption[]`, default: `required`): Options ({ value, label, description? }).
+- `onValueChange` (`(value: string) => void`, default: `undefined`): Change handler.
+
+**Example**:
+```tsx
+import { RadioGroup } from "kyn-ui";
+
+export function Example() {
+  return (
+    <RadioGroup
+      options={[
+        { value: "fast", label: "Fast", description: "Snappy 160ms springs" },
+        { value: "calm", label: "Calm", description: "Gentle 300ms springs" },
+      ]}
+    />
+  );
+}
+```
+
+### Avatar (`avatar`)
+
+- **Category**: Core Primitive
+- **What it does**: Circular user avatar with initials fallback, status dot, and spring hover.
+
+**Props**:
+- `fallback` (`string`, default: `required`): Initials shown when no image.
+- `src` (`string`, default: `undefined`): Optional image URL.
+- `size` (`"sm" | "md" | "lg"`, default: `"md"`): Avatar size.
+- `status` (`"online" | "busy" | "offline"`, default: `undefined`): Optional status dot.
+
+**Example**:
+```tsx
+import { Avatar } from "kyn-ui";
+
+export function Example() {
+  return <Avatar fallback="RD" status="online" />;
+}
+```
+
+### Divider (`divider`)
+
+- **Category**: Core Primitive
+- **What it does**: Clean horizontal separator with optional centered text label.
+
+**Props**:
+- `label` (`string`, default: `undefined`): Optional centered label.
+
+**Example**:
+```tsx
+import { Divider } from "kyn-ui";
+
+export function Example() {
+  return <Divider label="OR" />;
+}
+```
+
+### Spinner (`spinner`)
+
+- **Category**: Core Primitive
+- **What it does**: Minimal loading spinner respecting reduced-motion preferences.
+
+**Props**:
+- `size` (`"sm" | "md" | "lg"`, default: `"md"`): Spinner diameter.
+- `label` (`string`, default: `"Loading"`): Accessible label.
+
+**Example**:
+```tsx
+import { Spinner } from "kyn-ui";
+
+export function Example() {
+  return <Spinner size="md" />;
+}
+```
