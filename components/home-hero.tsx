@@ -82,12 +82,12 @@ export function HomeHero({
   let charOffset = 0;
 
   return (
-    <div className="relative left-1/2 -mt-10 w-screen -translate-x-1/2 sm:-mt-14">
-      <AuroraBackground className="px-5 pb-16 pt-10 sm:pb-20 sm:pt-14">
+    <div className="relative left-1/2 -mt-10 w-screen -translate-x-1/2 overflow-x-hidden sm:-mt-14">
+      <AuroraBackground className="px-4 pb-12 pt-10 sm:px-5 sm:pb-20 sm:pt-14">
         <section className="mx-auto max-w-6xl">
-          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[1.02fr_0.98fr] lg:gap-10">
+          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-[1.02fr_0.98fr] lg:gap-10">
             {/* Left column: copy & actions */}
-            <div className="flex flex-col gap-6">
+            <div className="flex min-w-0 flex-col gap-6">
               <div className="flex flex-wrap items-center gap-2.5 text-xs text-[var(--kyn-muted)]">
                 <span className="inline-flex items-center gap-2 rounded-full border border-[var(--kyn-border)] bg-[var(--kyn-surface)] px-3 py-1 font-medium text-[var(--kyn-text)]">
                   <img src="/kyn-icon.svg" alt="" className="h-3.5 w-3.5" />
@@ -197,7 +197,7 @@ export function HomeHero({
               onPointerDownCapture={stopIdle}
               onFocusCapture={stopIdle}
               onMouseEnter={stopIdle}
-              className="relative flex flex-col gap-4 lg:block lg:min-h-[450px]"
+              className="relative flex min-w-0 flex-col gap-4 lg:block lg:min-h-[450px]"
             >
               {/* 1. RingChart (visible mobile + desktop) */}
               <motion.div

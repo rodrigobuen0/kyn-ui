@@ -21,7 +21,7 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-[var(--kyn-border)] bg-[var(--kyn-bg)]/85 backdrop-blur-md">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-3 sm:gap-4 sm:px-5 sm:py-4">
         <div className="flex items-center gap-4">
           <Link
             href="/"
@@ -78,17 +78,17 @@ export function SiteHeader() {
             }`}
           >
             {soundEnabled ? <Volume2 className="h-3.5 w-3.5" /> : <VolumeX className="h-3.5 w-3.5" />}
-            <span>{soundEnabled ? t.soundOn : t.soundOff}</span>
+            <span className="hidden sm:inline">{soundEnabled ? t.soundOn : t.soundOff}</span>
           </button>
 
           <button
             type="button"
             onClick={toggleTheme}
             aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded-[var(--kyn-radius-pill)] border border-[var(--kyn-border)] bg-[var(--kyn-card)] px-3 py-1.5 text-xs font-medium text-[var(--kyn-text)] transition-colors hover:border-[var(--kyn-border-strong)]"
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-[var(--kyn-radius-pill)] border border-[var(--kyn-border)] bg-[var(--kyn-card)] px-2.5 py-1.5 text-xs font-medium text-[var(--kyn-text)] transition-colors hover:border-[var(--kyn-border-strong)] sm:px-3"
           >
             {theme === "dark" ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
-            <span>{theme === "dark" ? t.lightMode : t.darkMode}</span>
+            <span className="hidden sm:inline">{theme === "dark" ? t.lightMode : t.darkMode}</span>
           </button>
         </div>
       </div>

@@ -42,7 +42,7 @@ React · TypeScript · Motion — spring physics, dark & light themes, keyboard 
 - **Accessible input** — mouse, touch (`PointerEvent`) and keyboard on every interactive component, responsive down to small screens.
 - **Optional sound** — subtle Web Audio feedback, **off by default** (`sound={false}`).
 - **Typed props with defaults** — no hard-coded data; everything comes from props.
-- **AI friendly** — a full component and props reference in [`llms.txt`](https://kyn-ui.rodrigobueno.dev/llms.txt).
+- **AI friendly** — a full component and props reference in [`llms.txt`](https://kyn-ui.r![alt text](image.png)odrigobueno.dev/llms.txt).
 
 ## Installation
 

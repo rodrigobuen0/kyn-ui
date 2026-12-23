@@ -61,10 +61,10 @@ export function GalleryBrowser({
   const renderCard = (comp: ComponentMeta, compact = false) => (
     <div
       key={comp.slug}
-      className="group flex flex-col justify-between gap-4 rounded-[24px] border border-[var(--kyn-border)] bg-[var(--kyn-surface)] p-5 transition-colors hover:border-[var(--kyn-border-strong)] sm:p-6"
+      className="group flex min-w-0 flex-col justify-between gap-4 overflow-hidden rounded-[24px] border border-[var(--kyn-border)] bg-[var(--kyn-surface)] p-4 transition-colors hover:border-[var(--kyn-border-strong)] sm:p-6"
     >
       <div
-        className={`flex items-center justify-center ${
+        className={`flex w-full min-w-0 items-center justify-center overflow-hidden ${
           compact ? "min-h-[160px]" : "min-h-[280px]"
         }`}
       >
@@ -95,7 +95,7 @@ export function GalleryBrowser({
   return (
     <div id="gallery" className="flex flex-col gap-10 scroll-mt-24">
       <div className="flex flex-col gap-4 border-b border-[var(--kyn-border)] pb-6 sm:flex-row sm:items-center sm:justify-between">
-        <div className="w-full sm:max-w-[360px]">
+        <div className="w-full max-w-full overflow-x-auto sm:max-w-[360px]">
           <SpringTabs
             value={tab}
             onValueChange={setTab}
