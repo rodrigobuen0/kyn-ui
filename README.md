@@ -1,6 +1,6 @@
 <div align="center">
 
-<a href="https://www.npmjs.com/package/kyn-ui">
+<a href="https://kyn-ui.rodrigobueno.dev/">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/rodrigobuen0/kyn-ui/refs/heads/master/public/kyn-logo-dark.svg" />
     <img src="https://raw.githubusercontent.com/rodrigobuen0/kyn-ui/refs/heads/master/public/kyn-logo-light.svg" alt="Kyn UI" height="56" />
@@ -23,9 +23,10 @@ React · TypeScript · Motion — spring physics, dark & light themes, keyboard 
 [![GitHub stars](https://img.shields.io/github/stars/rodrigobuen0/kyn-ui?style=flat-square&color=f5c542)](https://github.com/rodrigobuen0/kyn-ui)
 [![last commit](https://img.shields.io/github/last-commit/rodrigobuen0/kyn-ui?style=flat-square&color=ff6b4a)](https://github.com/rodrigobuen0/kyn-ui/commits/master)
 
+[**Live Docs**](https://kyn-ui.rodrigobueno.dev/) ·
 [**npm**](https://www.npmjs.com/package/kyn-ui) ·
 [**GitHub**](https://github.com/rodrigobuen0/kyn-ui) ·
-[**AI reference (llms.txt)**](https://raw.githubusercontent.com/rodrigobuen0/kyn-ui/refs/heads/master/public/llms.txt) ·
+[**AI reference (llms.txt)**](https://kyn-ui.rodrigobueno.dev/llms.txt) ·
 [**Contributing**](https://github.com/rodrigobuen0/kyn-ui/blob/master/CONTRIBUTING.md)
 
 </div>
@@ -34,14 +35,14 @@ React · TypeScript · Motion — spring physics, dark & light themes, keyboard 
 
 ## Why Kyn UI
 
-- **58 components** — charts, tactile controls, overlays, visual effects, AI interfaces and core primitives.
+- **59 components** — charts, tactile controls, overlays, visual effects, AI interfaces and core primitives.
 - **Spring physics** — every motion is powered by [`motion`](https://motion.dev) and respects `prefers-reduced-motion`.
 - **Dark & light** — dark by default, light with a single `.light` class. Colors, radii and speeds are CSS variables (`--kyn-*`).
 - **Safe to install** — `kyn-ui/styles.css` ships only `--kyn-*` tokens and compiled utility classes. No Tailwind required, no preflight, no global resets.
 - **Accessible input** — mouse, touch (`PointerEvent`) and keyboard on every interactive component, responsive down to small screens.
 - **Optional sound** — subtle Web Audio feedback, **off by default** (`sound={false}`).
 - **Typed props with defaults** — no hard-coded data; everything comes from props.
-- **AI friendly** — a full component and props reference in [`llms.txt`](https://raw.githubusercontent.com/rodrigobuen0/kyn-ui/refs/heads/master/public/llms.txt).
+- **AI friendly** — a full component and props reference in [`llms.txt`](https://kyn-ui.rodrigobueno.dev/llms.txt).
 
 ## Installation
 
@@ -142,9 +143,9 @@ Override any token in your own CSS:
 </details>
 
 <details open>
-<summary><strong>Visual effects</strong> (7)</summary>
+<summary><strong>Visual effects</strong> (8)</summary>
 
-`HolographicCard` · `Dock` · `ConfettiButton` · `ImageCompare` · `ScrollReveal` · `ScrambleText` · `GlowGrid`
+`AuroraBackground` · `HolographicCard` · `Dock` · `ConfettiButton` · `ImageCompare` · `ScrollReveal` · `ScrambleText` · `GlowGrid`
 
 </details>
 
@@ -173,7 +174,7 @@ Use the Kyn UI library in this project.
 3. Import components from "kyn-ui".
 4. Dark mode is the default; toggle the "light" class on <html> for light mode.
 5. Full component and prop reference:
-   https://raw.githubusercontent.com/rodrigobuen0/kyn-ui/refs/heads/master/public/llms.txt
+   https://kyn-ui.rodrigobueno.dev/llms.txt
 ```
 
 ## Development
@@ -197,7 +198,7 @@ Contributions are welcome. Read the [contributing guide](https://github.com/rodr
 
 <div align="center">
   <br />
-  <a href="https://www.npmjs.com/package/kyn-ui">
+  <a href="https://kyn-ui.rodrigobueno.dev/">
     <img src="https://raw.githubusercontent.com/rodrigobuen0/kyn-ui/refs/heads/master/public/kyn-icon.svg" alt="Kyn UI icon" height="28" />
   </a>
 </div>

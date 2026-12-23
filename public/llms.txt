@@ -27,7 +27,7 @@ import "kyn-ui/styles.css";
 - Every animated component respects `prefers-reduced-motion`.
 - Pass `sound={true}` to opt into subtle Web Audio API feedback (disabled by default).
 
-## Components (58)
+## Components (59)
 
 ### Ring Chart (`ring-chart`)
 
@@ -1033,6 +1033,32 @@ export function Example() {
         { id: "2", title: "Typed", description: "Full TypeScript" },
       ]}
     />
+  );
+}
+```
+
+### Aurora Background (`aurora-background`)
+
+- **Category**: Interactive
+- **What it does**: Pure WebGL fragment-shader aurora with silky undulating folds, film grain, and spring cursor bending.
+
+**Props**:
+- `colors` (`[string, string, string]`, default: `["#8b7cff", "#5fb4ff", "#e879f9"]`): Three accent colors for the aurora bands.
+- `theme` (`"auto" | "dark" | "light"`, default: `"auto"`): Theme mode; auto watches html.light.
+- `speed` (`number`, default: `1`): Animation speed multiplier.
+- `grain` (`number`, default: `0.09`): Static per-pixel shader film-grain intensity.
+- `interactive` (`boolean`, default: `true`): Small soft cursor glow with spring delay.
+- `titleVignette` (`boolean`, default: `true`): Preserves contrast behind left-side title.
+
+**Example**:
+```tsx
+import { AuroraBackground } from "kyn-ui";
+
+export function Example() {
+  return (
+    <AuroraBackground className="min-h-[360px] rounded-2xl p-8">
+      <h2>Hero content</h2>
+    </AuroraBackground>
   );
 }
 ```
