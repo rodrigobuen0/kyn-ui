@@ -1,6 +1,4 @@
-<p align="center">
-  <img src="./public/kyn-logo-dark.svg" alt="Kyn UI" height="44" />
-</p>
+<h1 align="center">Kyn UI</h1>
 
 <p align="center">
   <strong>Interactive open-source UI component library built with React, TypeScript, Tailwind CSS, and Motion.</strong>
