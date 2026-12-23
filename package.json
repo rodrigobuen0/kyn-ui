@@ -1,6 +1,6 @@
 {
   "name": "kyn-ui",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Interactive open-source UI component library built with React, TypeScript, Tailwind CSS, and Motion.",
   "license": "MIT",
   "type": "module",
