@@ -3,6 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { motion, useReducedMotion } from "motion/react";
 import { Button, Input, SpringTabs } from "kyn-ui";
 import type { ComponentMeta } from "@/lib/registry";
 import { RingChartGalleryPreview } from "./ring-chart-playground";
@@ -22,6 +23,7 @@ export function GalleryBrowser({
 }) {
   const { locale } = useLocale();
   const t = LOCALE_STRINGS[locale];
+  const reducedMotion = useReducedMotion();
   const [query, setQuery] = React.useState("");
   const [tab, setTab] = React.useState("all");
 
@@ -58,9 +60,27 @@ export function GalleryBrowser({
     (c) => c.category === "primitive"
   ).length;
 
-  const renderCard = (comp: ComponentMeta, compact = false) => (
-    <div
+  const renderCard = (
+    comp: ComponentMeta,
+    compact = false,
+    index = 0
+  ) => (
+    <motion.div
       key={comp.slug}
+      initial={reducedMotion ? false : { opacity: 0, y: 40, scale: 0.94 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={
+        reducedMotion
+          ? { duration: 0 }
+          : {
+              type: "spring",
+              stiffness: 240,
+              damping: 18,
+              mass: 0.9,
+              delay: (index % (compact ? 3 : 2)) * 0.06,
+            }
+      }
       className="group flex min-w-0 flex-col justify-between gap-4 overflow-hidden rounded-[24px] border border-[var(--kyn-border)] bg-[var(--kyn-surface)] p-4 transition-colors hover:border-[var(--kyn-border-strong)] sm:p-6"
     >
       <div
@@ -89,7 +109,7 @@ export function GalleryBrowser({
           <ArrowRight className="h-3 w-3" />
         </Link>
       </div>
-    </div>
+    </motion.div>
   );
 
   return (
@@ -139,7 +159,7 @@ export function GalleryBrowser({
                 {t.interactiveSection} ({interactiveItems.length})
               </h2>
               <div className="grid gap-6 md:grid-cols-2">
-                {interactiveItems.map((comp) => renderCard(comp, false))}
+                {interactiveItems.map((comp, i) => renderCard(comp, false, i))}
               </div>
             </section>
           )}
@@ -150,7 +170,7 @@ export function GalleryBrowser({
                 {t.primitivesSection} ({primitiveItems.length})
               </h2>
               <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                {primitiveItems.map((comp) => renderCard(comp, true))}
+                {primitiveItems.map((comp, i) => renderCard(comp, true, i))}
               </div>
             </section>
           )}

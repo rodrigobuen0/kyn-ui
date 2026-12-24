@@ -278,6 +278,6 @@ export {
 } from "./components/card";
 
 export {
-  AuroraBackground,
-  type AuroraBackgroundProps,
-} from "./components/aurora-background";
+  VectorField,
+  type VectorFieldProps,
+} from "./components/vector-field";

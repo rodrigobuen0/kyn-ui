@@ -1010,28 +1010,26 @@ export function Example() {
     ],
   },
   {
-    slug: "aurora-background",
-    name: "Aurora Background",
+    slug: "vector-field",
+    name: "Vector Field",
     category: "interactive",
-    description: "Pure WebGL fragment-shader aurora with silky undulating folds, film grain, and spring cursor bending.",
+    description: "2D Canvas grid of micro-dashes that smoothly orient toward the cursor with spring damping.",
     installCommand: "npm install kyn-ui motion",
-    usageCode: `import { AuroraBackground } from "kyn-ui";
+    usageCode: `import { VectorField } from "kyn-ui";
 
 export function Example() {
   return (
-    <AuroraBackground className="min-h-[360px] rounded-2xl p-8">
-      <h2>Hero content</h2>
-    </AuroraBackground>
+    <VectorField className="h-[300px] rounded-2xl border p-6">
+      <h2>Interactive canvas</h2>
+    </VectorField>
   );
 }`,
-    sourcePath: "src/components/aurora-background/aurora-background.tsx",
+    sourcePath: "src/components/vector-field/vector-field.tsx",
     props: [
-      { name: "colors", type: "[string, string, string]", defaultValue: '["#8b7cff", "#5fb4ff", "#e879f9"]', description: "Three accent colors for the aurora bands." },
+      { name: "color", type: "string", defaultValue: '"#8b7cff"', description: "Accent color for active dashes near the cursor." },
+      { name: "spacing", type: "number", defaultValue: "44", description: "Grid spacing in CSS pixels." },
+      { name: "radius", type: "number", defaultValue: "220", description: "Cursor influence radius in CSS pixels." },
       { name: "theme", type: '"auto" | "dark" | "light"', defaultValue: '"auto"', description: "Theme mode; auto watches html.light." },
-      { name: "speed", type: "number", defaultValue: "1", description: "Animation speed multiplier." },
-      { name: "grain", type: "number", defaultValue: "0.09", description: "Static per-pixel shader film-grain intensity." },
-      { name: "interactive", type: "boolean", defaultValue: "true", description: "Small soft cursor glow with spring delay." },
-      { name: "titleVignette", type: "boolean", defaultValue: "true", description: "Preserves contrast behind left-side title." },
     ],
   },
   {

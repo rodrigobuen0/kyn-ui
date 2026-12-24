@@ -7,7 +7,6 @@ import {
   ActionApproval,
   ActivityBars,
   AgentSteps,
-  AuroraBackground,
   Avatar,
   Badge,
   BottomDrawer,
@@ -58,6 +57,7 @@ import {
   Textarea,
   Timeline,
   ToastStack,
+  VectorField,
   VerificationCode,
   VoiceInput,
 } from "kyn-ui";
@@ -652,13 +652,13 @@ export function GalleryCardPreview({ slug }: { slug: string }) {
         />
       );
 
-    case "aurora-background":
+    case "vector-field":
       return (
-        <AuroraBackground className="flex h-[210px] w-full items-end rounded-[18px] border border-[var(--kyn-border)] p-5">
+        <VectorField className="flex h-[210px] w-full items-end rounded-[18px] border border-[var(--kyn-border)] bg-[var(--kyn-bg)] p-5">
           <span className="text-xs font-medium text-[var(--kyn-text)]">
-            WebGL Aurora
+            Vector Field
           </span>
-        </AuroraBackground>
+        </VectorField>
       );
 
     case "code-diff":
@@ -2938,26 +2938,26 @@ export function ComponentPlayground({ slug }: { slug: string }) {
         />
       );
 
-    case "aurora-background":
+    case "vector-field":
       return (
         <PlaygroundShell
           preview={
-            <AuroraBackground className="flex h-[300px] w-full items-end rounded-[18px] border border-[var(--kyn-border)] p-6">
+            <VectorField className="flex h-[300px] w-full items-end rounded-[18px] border border-[var(--kyn-border)] bg-[var(--kyn-bg)] p-6">
               <div>
                 <p className="m-0 text-lg font-semibold text-[var(--kyn-text)]">
-                  Aurora Background
+                  Vector Field
                 </p>
                 <p className="m-0 mt-1 text-xs text-[var(--kyn-muted)]">
-                  Move the cursor to bend the waves.
+                  Move the cursor to orient nearby dashes.
                 </p>
               </div>
-            </AuroraBackground>
+            </VectorField>
           }
           controls={
             <>
               <h2 className="m-0 text-sm font-semibold text-[var(--kyn-text)]">Props Controls</h2>
               <p className="m-0 text-xs text-[var(--kyn-muted)]">
-                Pure WebGL fragment shader with spring cursor bending, shader film grain, and automatic dark/light theme support.
+                Lightweight 2D Canvas field of micro-dashes with spring-damped pointer orientation, reduced-motion support, and automatic dark/light theming.
               </p>
             </>
           }

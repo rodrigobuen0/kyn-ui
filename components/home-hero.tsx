@@ -4,7 +4,6 @@ import * as React from "react";
 import { ArrowDown, Bot, ExternalLink, Terminal } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import {
-  AuroraBackground,
   ElasticSlider,
   HolographicCard,
   NotificationStack,
@@ -82,10 +81,8 @@ export function HomeHero({
   let charOffset = 0;
 
   return (
-    <div className="relative left-1/2 -mt-10 w-screen -translate-x-1/2 overflow-x-hidden sm:-mt-14">
-      <AuroraBackground className="px-4 pb-12 pt-10 sm:px-5 sm:pb-20 sm:pt-14">
-        <section className="mx-auto max-w-6xl">
-          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-[1.02fr_0.98fr] lg:gap-10">
+    <section className="relative py-4 sm:py-8 lg:py-12">
+      <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-[1.02fr_0.98fr] lg:gap-10">
             {/* Left column: copy & actions */}
             <div className="flex min-w-0 flex-col gap-6">
               <div className="flex flex-wrap items-center gap-2.5 text-xs text-[var(--kyn-muted)]">
@@ -153,7 +150,7 @@ export function HomeHero({
                   <button
                     type="button"
                     onClick={scrollToGallery}
-                    className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#8b7cff] px-5 py-2.5 text-sm font-medium text-white shadow-[0_8px_24px_rgba(139,124,255,0.28)] transition-transform hover:scale-[1.02] active:scale-[0.98]"
+                    className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#8b7cff] px-5 py-2.5 text-sm font-medium text-white transition-transform hover:scale-[1.02] active:scale-[0.98]"
                   >
                     <span>{t.browseComponents}</span>
                     <ArrowDown className="h-4 w-4" />
@@ -186,6 +183,16 @@ export function HomeHero({
                     className="inline-flex items-center gap-1 text-[var(--kyn-muted)] no-underline transition-colors hover:text-[var(--kyn-text)]"
                   >
                     <span>llms.txt</span>
+                    <ExternalLink className="h-3 w-3" />
+                  </a>
+                  <span>·</span>
+                  <a
+                    href="https://github.com/rodrigobuen0/kyn-ui"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 text-[var(--kyn-muted)] no-underline transition-colors hover:text-[var(--kyn-text)]"
+                  >
+                    <span>GitHub</span>
                     <ExternalLink className="h-3 w-3" />
                   </a>
                 </div>
@@ -348,9 +355,7 @@ export function HomeHero({
                 </motion.div>
               </motion.div>
             </div>
-          </div>
-        </section>
-      </AuroraBackground>
-    </div>
+      </div>
+    </section>
   );
 }

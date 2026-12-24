@@ -145,7 +145,7 @@ Override any token in your own CSS:
 <details open>
 <summary><strong>Visual effects</strong> (8)</summary>
 
-`AuroraBackground` · `HolographicCard` · `Dock` · `ConfettiButton` · `ImageCompare` · `ScrollReveal` · `ScrambleText` · `GlowGrid`
+`VectorField` · `HolographicCard` · `Dock` · `ConfettiButton` · `ImageCompare` · `ScrollReveal` · `ScrambleText` · `GlowGrid`
 
 </details>
 

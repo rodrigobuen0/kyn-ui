@@ -1037,28 +1037,26 @@ export function Example() {
 }
 ```
 
-### Aurora Background (`aurora-background`)
+### Vector Field (`vector-field`)
 
 - **Category**: Interactive
-- **What it does**: Pure WebGL fragment-shader aurora with silky undulating folds, film grain, and spring cursor bending.
+- **What it does**: 2D Canvas grid of micro-dashes that smoothly orient toward the cursor with spring damping.
 
 **Props**:
-- `colors` (`[string, string, string]`, default: `["#8b7cff", "#5fb4ff", "#e879f9"]`): Three accent colors for the aurora bands.
+- `color` (`string`, default: `"#8b7cff"`): Accent color for active dashes near the cursor.
+- `spacing` (`number`, default: `44`): Grid spacing in CSS pixels.
+- `radius` (`number`, default: `220`): Cursor influence radius in CSS pixels.
 - `theme` (`"auto" | "dark" | "light"`, default: `"auto"`): Theme mode; auto watches html.light.
-- `speed` (`number`, default: `1`): Animation speed multiplier.
-- `grain` (`number`, default: `0.09`): Static per-pixel shader film-grain intensity.
-- `interactive` (`boolean`, default: `true`): Small soft cursor glow with spring delay.
-- `titleVignette` (`boolean`, default: `true`): Preserves contrast behind left-side title.
 
 **Example**:
 ```tsx
-import { AuroraBackground } from "kyn-ui";
+import { VectorField } from "kyn-ui";
 
 export function Example() {
   return (
-    <AuroraBackground className="min-h-[360px] rounded-2xl p-8">
-      <h2>Hero content</h2>
-    </AuroraBackground>
+    <VectorField className="h-[300px] rounded-2xl border p-6">
+      <h2>Interactive canvas</h2>
+    </VectorField>
   );
 }
 ```

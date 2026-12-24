@@ -161,9 +161,9 @@ const DESCRIPTIONS: Record<string, { "pt-BR": string; es: string }> = {
     "pt-BR": "Grade de cartões onde um brilho radial compartilhado acompanha o cursor nas bordas.",
     es: "Cuadrícula de tarjetas donde un brillo radial compartido sigue al cursor entre bordes.",
   },
-  "aurora-background": {
-    "pt-BR": "Fundo aurora em WebGL puro com faixas onduladas, dobras luminosas, granulado no shader e curvatura pelo cursor.",
-    es: "Fondo aurora en WebGL puro con bandas onduladas, pliegues luminosos, grano en el shader y curvatura por cursor.",
+  "vector-field": {
+    "pt-BR": "Campo vetorial em Canvas 2D com micro-traços que se orientam suavemente em direção ao cursor.",
+    es: "Campo vectorial en Canvas 2D con micro-trazos que se orientan suavemente hacia el cursor.",
   },
   "code-diff": {
     "pt-BR": "Comparador de código de IA destacando linhas removidas e adicionadas com aceitar/rejeitar.",
