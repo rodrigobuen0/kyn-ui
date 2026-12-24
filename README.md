@@ -35,7 +35,7 @@ React · TypeScript · Motion — spring physics, dark & light themes, keyboard 
 
 ## Why Kyn UI
 
-- **59 components** — charts, tactile controls, overlays, visual effects, AI interfaces and core primitives.
+- **90 components** — charts, tactile controls, overlays, visual effects, AI interfaces and core primitives.
 - **Spring physics** — every motion is powered by [`motion`](https://motion.dev) and respects `prefers-reduced-motion`.
 - **Dark & light** — dark by default, light with a single `.light` class. Colors, radii and speeds are CSS variables (`--kyn-*`).
 - **Safe to install** — `kyn-ui/styles.css` ships only `--kyn-*` tokens and compiled utility classes. No Tailwind required, no preflight, no global resets.
@@ -122,30 +122,30 @@ Override any token in your own CSS:
 ## Components
 
 <details open>
-<summary><strong>Charts & data</strong> (9)</summary>
+<summary><strong>Charts & data</strong> (16)</summary>
 
-`RingChart` · `LineChart` · `ActivityBars` · `ActivityHeatmap` · `GoalGauge` · `RankingBars` · `ConversionFunnel` · `MetricCard` · `Timeline`
-
-</details>
-
-<details open>
-<summary><strong>Controls & navigation</strong> (16)</summary>
-
-`ElasticSlider` · `HoldButton` · `SlideToConfirm` · `LiquidSwitch` · `VerificationCode` · `MagneticButton` · `QuantitySelector` · `FileUpload` · `CommandBar` · `SpringTabs` · `DateRangeCalendar` · `ReorderList` · `PasswordStrength` · `StatusButton` · `StepWizard` · `SnapCarousel`
+`RingChart` · `LineChart` · `AreaChart` · `StackedBarChart` · `RadarChart` · `ScatterPlot` · `Treemap` · `ActivityBars` · `ActivityHeatmap` · `GoalGauge` · `RankingBars` · `ConversionFunnel` · `MetricCard` · `Timeline` · `NumberTicker` · `SortableTable`
 
 </details>
 
 <details open>
-<summary><strong>Overlays & feedback</strong> (8)</summary>
+<summary><strong>Controls & navigation</strong> (32)</summary>
 
-`ToastStack` · `SpringModal` · `BottomDrawer` · `SharedTooltipGroup` · `ContextMenu` · `Accordion` · `SkeletonLoader` · `NotificationStack`
+`ElasticSlider` · `HoldButton` · `SlideToConfirm` · `LiquidSwitch` · `VerificationCode` · `MagneticButton` · `QuantitySelector` · `FileUpload` · `CommandBar` · `SpringTabs` · `DateRangeCalendar` · `ReorderList` · `PasswordStrength` · `StatusButton` · `StepWizard` · `SnapCarousel` · `TagInput` · `SplitButton` · `CodeBlock` · `OrbitMenu` · `Combobox` · `SegmentedControl` · `CopyField` · `Breadcrumbs` · `Pagination` · `Rating` · `ColorSwatchPicker` · `FilterChips` · `SidebarNav` · `KeyValueList` · `StatusStepper` · `LiveSearch`
 
 </details>
 
 <details open>
-<summary><strong>Visual effects</strong> (8)</summary>
+<summary><strong>Overlays & feedback</strong> (14)</summary>
 
-`VectorField` · `HolographicCard` · `Dock` · `ConfettiButton` · `ImageCompare` · `ScrollReveal` · `ScrambleText` · `GlowGrid`
+`ToastStack` · `SpringModal` · `BottomDrawer` · `SideDrawer` · `SharedTooltipGroup` · `ContextMenu` · `Accordion` · `SkeletonLoader` · `NotificationStack` · `Popover` · `AvatarGroup` · `ProgressBar` · `AlertBanner` · `EmptyState`
+
+</details>
+
+<details open>
+<summary><strong>Visual effects</strong> (10)</summary>
+
+`VectorField` · `HolographicCard` · `Dock` · `ConfettiButton` · `ImageCompare` · `ScrollReveal` · `ScrambleText` · `GlowGrid` · `Marquee` · `SpotlightCard`
 
 </details>
 

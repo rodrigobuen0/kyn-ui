@@ -8,10 +8,13 @@ export interface PropDoc {
   description: string;
 }
 
+export type ComponentGroup = "charts" | "controls" | "navigation" | "overlays" | "effects" | "ai";
+
 export interface ComponentMeta {
   slug: string;
   name: string;
   category: "interactive" | "primitive";
+  group: ComponentGroup;
   description: string;
   installCommand: string;
   usageCode: string;
@@ -24,6 +27,7 @@ export const COMPONENTS: ComponentMeta[] = [
     slug: "ring-chart",
     name: "Ring Chart",
     category: "interactive",
+    group: "charts",
     description:
       "Interactive 3D/flat ring chart with spring transitions, keyboard navigation, and optional Web Audio feedback.",
     installCommand: "npm install kyn-ui motion",
@@ -60,6 +64,7 @@ export function Example() {
     slug: "elastic-slider",
     name: "Elastic Slider",
     category: "interactive",
+    group: "controls",
     description:
       "Tactile range slider with rolling digit counter, over-drag elastic stretch, and proximity-reactive tick marks.",
     installCommand: "npm install kyn-ui motion",
@@ -86,6 +91,7 @@ export function Example() {
     slug: "holographic-card",
     name: "Holographic Card",
     category: "interactive",
+    group: "effects",
     description:
       "Interactive pass card with spring-driven 3D tilt, holographic rainbow foil, and specular spotlight.",
     installCommand: "npm install kyn-ui motion",
@@ -116,6 +122,7 @@ export function Example() {
     slug: "hold-button",
     name: "Hold to Confirm",
     category: "interactive",
+    group: "controls",
     description:
       "Press-and-hold confirmation button with smooth fill progress, keyboard Space/Enter support, and auto-reset.",
     installCommand: "npm install kyn-ui motion",
@@ -146,6 +153,7 @@ export function Example() {
     slug: "agent-steps",
     name: "Agent Steps",
     category: "interactive",
+    group: "ai",
     description:
       "Animated step-by-step execution tracker with progress bar, spinner/check states, and step metadata.",
     installCommand: "npm install kyn-ui motion",
@@ -177,6 +185,7 @@ export function Example() {
     slug: "activity-bars",
     name: "Activity Bars",
     category: "interactive",
+    group: "charts",
     description:
       "Staggered spring bar chart with hover/focus inspection and optional Web Audio tones.",
     installCommand: "npm install kyn-ui motion",
@@ -212,6 +221,7 @@ export function Example() {
     slug: "goal-gauge",
     name: "Goal Gauge",
     category: "interactive",
+    group: "charts",
     description:
       "Semi-circular SVG progress gauge with animated arc sweep, numeric readout, and replay control.",
     installCommand: "npm install kyn-ui motion",
@@ -233,6 +243,7 @@ export function Example() {
     slug: "liquid-switch",
     name: "Liquid Switch",
     category: "interactive",
+    group: "controls",
     description:
       "Tactile toggle switch with a stretching thumb on press and spring-animated state transitions.",
     installCommand: "npm install kyn-ui motion",
@@ -255,6 +266,7 @@ export function Example() {
     slug: "verification-code",
     name: "Verification Code",
     category: "interactive",
+    group: "controls",
     description:
       "One-time passcode (OTP) input with spring digit lift, success/error states, and shake feedback.",
     installCommand: "npm install kyn-ui motion",
@@ -276,6 +288,7 @@ export function Example() {
     slug: "magnetic-button",
     name: "Magnetic Button",
     category: "interactive",
+    group: "effects",
     description:
       "Button that subtly pulls toward the pointer within a configurable radius using spring physics.",
     installCommand: "npm install kyn-ui motion",
@@ -297,6 +310,7 @@ export function Example() {
     slug: "notification-stack",
     name: "Notification Stack",
     category: "interactive",
+    group: "overlays",
     description:
       "Collapsible stack of notification cards that fans out with spring physics on click or keyboard activation.",
     installCommand: "npm install kyn-ui motion",
@@ -325,6 +339,7 @@ export function Example() {
     slug: "chat-box",
     name: "Chat",
     category: "interactive",
+    group: "ai",
     description:
       "Compact conversational thread with auto-resizing composer, typing indicator, and keyboard submission.",
     installCommand: "npm install kyn-ui motion",
@@ -351,6 +366,7 @@ export function Example() {
     slug: "ai-response",
     name: "AI Response",
     category: "interactive",
+    group: "ai",
     description:
       "Streaming AI output card with animated conic orb, thinking phase, word-by-word reveal, stop, and copy.",
     installCommand: "npm install kyn-ui motion",
@@ -375,6 +391,7 @@ export function Example() {
     slug: "button",
     name: "Button",
     category: "primitive",
+    group: "controls",
     description:
       "Spring-pressed button primitive with primary, secondary, ghost, and danger variants.",
     installCommand: "npm install kyn-ui motion",
@@ -394,6 +411,7 @@ export function Example() {
     slug: "input",
     name: "Input",
     category: "primitive",
+    group: "controls",
     description:
       "Clean text input primitive with label, helper hint, and error state.",
     installCommand: "npm install kyn-ui",
@@ -413,6 +431,7 @@ export function Example() {
     slug: "checkbox",
     name: "Checkbox",
     category: "primitive",
+    group: "controls",
     description:
       "Accessible checkbox primitive with spring-animated checkmark, optional description, and sound.",
     installCommand: "npm install kyn-ui motion",
@@ -435,6 +454,7 @@ export function Example() {
     slug: "badge",
     name: "Badge",
     category: "primitive",
+    group: "overlays",
     description:
       "Compact pill badge for status indicators, tags, and counts.",
     installCommand: "npm install kyn-ui",
@@ -452,6 +472,7 @@ export function Example() {
     slug: "card",
     name: "Card",
     category: "primitive",
+    group: "navigation",
     description:
       "Surface container with consistent Kyn UI radius, border, and elevation tokens.",
     installCommand: "npm install kyn-ui",
@@ -476,6 +497,7 @@ export function Example() {
     slug: "activity-heatmap",
     name: "Activity Heatmap",
     category: "interactive",
+    group: "charts",
     description:
       "Weekly activity grid where hovering, focusing, or tapping any day reveals its value with spring scaling and optional Web Audio feedback.",
     installCommand: "npm install kyn-ui motion",
@@ -512,6 +534,7 @@ export function Example() {
     slug: "line-chart",
     name: "Line Chart",
     category: "interactive",
+    group: "charts",
     description:
       "Smooth SVG line chart with a spring-animated cursor marker, rolling digit counter, keyboard scrubbing, and optional Web Audio feedback.",
     installCommand: "npm install kyn-ui motion",
@@ -547,6 +570,7 @@ export function Example() {
     slug: "ranking-bars",
     name: "Ranking",
     category: "interactive",
+    group: "charts",
     description: "Animated leaderboard bars that smoothly reorder when values change.",
     installCommand: "npm install kyn-ui motion",
     usageCode: `import { RankingBars } from "kyn-ui";
@@ -575,6 +599,7 @@ export function Example() {
     slug: "file-upload",
     name: "File Upload",
     category: "interactive",
+    group: "controls",
     description: "Dropzone that expands on drag-over and shows animated upload progress.",
     installCommand: "npm install kyn-ui motion",
     usageCode: `import { FileUpload } from "kyn-ui";
@@ -594,6 +619,7 @@ export function Example() {
     slug: "command-bar",
     name: "Command Bar",
     category: "interactive",
+    group: "navigation",
     description: "Ctrl+K / Cmd+K command palette with instant search and arrow-key navigation.",
     installCommand: "npm install kyn-ui motion",
     usageCode: `import { CommandBar } from "kyn-ui";
@@ -620,6 +646,7 @@ export function Example() {
     slug: "spring-tabs",
     name: "Tabs",
     category: "interactive",
+    group: "navigation",
     description: "Segmented tab bar where the active pill slides smoothly with spring physics.",
     installCommand: "npm install kyn-ui motion",
     usageCode: `import { SpringTabs } from "kyn-ui";
@@ -646,6 +673,7 @@ export function Example() {
     slug: "quantity-selector",
     name: "Quantity Selector",
     category: "interactive",
+    group: "controls",
     description: "Numeric stepper with rolling digits and press-and-hold acceleration.",
     installCommand: "npm install kyn-ui motion",
     usageCode: `import { QuantitySelector } from "kyn-ui";
@@ -666,6 +694,7 @@ export function Example() {
     slug: "dock",
     name: "Dock",
     category: "interactive",
+    group: "navigation",
     description: "Interactive icon dock that magnifies items smoothly as the pointer approaches.",
     installCommand: "npm install kyn-ui motion",
     usageCode: `import { Dock } from "kyn-ui";
@@ -693,6 +722,7 @@ export function Example() {
     slug: "confetti-button",
     name: "Confetti",
     category: "interactive",
+    group: "effects",
     description: "Button that bursts spring-animated confetti particles from its click point.",
     installCommand: "npm install kyn-ui motion",
     usageCode: `import { ConfettiButton } from "kyn-ui";
@@ -711,6 +741,7 @@ export function Example() {
     slug: "image-compare",
     name: "Image Compare",
     category: "interactive",
+    group: "effects",
     description: "Before/after comparison container with a draggable and keyboard-accessible divider.",
     installCommand: "npm install kyn-ui motion",
     usageCode: `import { ImageCompare } from "kyn-ui";
@@ -737,6 +768,7 @@ export function Example() {
     slug: "action-approval",
     name: "Action Approval",
     category: "interactive",
+    group: "ai",
     description: "AI agent permission prompt with command preview and Approve / Reject actions.",
     installCommand: "npm install kyn-ui motion",
     usageCode: `import { ActionApproval } from "kyn-ui";
@@ -764,6 +796,7 @@ export function Example() {
     slug: "context-meter",
     name: "Context Meter",
     category: "interactive",
+    group: "ai",
     description: "Context window usage meter showing consumed tokens, percentage, and threshold color.",
     installCommand: "npm install kyn-ui motion",
     usageCode: `import { ContextMeter } from "kyn-ui";
@@ -784,6 +817,7 @@ export function Example() {
     slug: "conversion-funnel",
     name: "Conversion Funnel",
     category: "interactive",
+    group: "charts",
     description:
       "Multi-stage funnel showing proportional bars and step-to-step drop-off loss between stages.",
     installCommand: "npm install kyn-ui motion",
@@ -816,6 +850,7 @@ export function Example() {
     slug: "metric-card",
     name: "Metric Card",
     category: "interactive",
+    group: "charts",
     description: "KPI card with animated counting number, trend delta badge, and SVG sparkline.",
     installCommand: "npm install kyn-ui motion",
     usageCode: `import { MetricCard } from "kyn-ui";
@@ -843,6 +878,7 @@ export function Example() {
     slug: "timeline",
     name: "Timeline",
     category: "interactive",
+    group: "charts",
     description: "Chronological event list where clicking or activating any item expands its details.",
     installCommand: "npm install kyn-ui motion",
     usageCode: `import { Timeline } from "kyn-ui";
@@ -866,6 +902,7 @@ export function Example() {
     slug: "date-range-calendar",
     name: "Calendar",
     category: "interactive",
+    group: "controls",
     description: "Monthly calendar supporting drag-to-select date ranges and month navigation.",
     installCommand: "npm install kyn-ui motion",
     usageCode: `import { DateRangeCalendar } from "kyn-ui";
@@ -887,6 +924,7 @@ export function Example() {
     slug: "reorder-list",
     name: "Reorder List",
     category: "interactive",
+    group: "controls",
     description: "Drag-and-drop list with spring physics and accessible up/down keyboard buttons.",
     installCommand: "npm install kyn-ui motion",
     usageCode: `import { ReorderList } from "kyn-ui";
@@ -912,6 +950,7 @@ export function Example() {
     slug: "password-strength",
     name: "Password Strength",
     category: "interactive",
+    group: "controls",
     description: "Password field with live strength meter and animated requirement checklist.",
     installCommand: "npm install kyn-ui motion",
     usageCode: `import { PasswordStrength } from "kyn-ui";
@@ -930,6 +969,7 @@ export function Example() {
     slug: "slide-to-confirm",
     name: "Slide to Confirm",
     category: "interactive",
+    group: "controls",
     description: "Draggable pill handle that springs back if released before reaching the end.",
     installCommand: "npm install kyn-ui motion",
     usageCode: `import { SlideToConfirm } from "kyn-ui";
@@ -949,6 +989,7 @@ export function Example() {
     slug: "scroll-reveal",
     name: "Scroll Reveal",
     category: "interactive",
+    group: "effects",
     description: "Viewport-triggered spring reveal wrapper respecting reduced-motion preferences.",
     installCommand: "npm install kyn-ui motion",
     usageCode: `import { ScrollReveal } from "kyn-ui";
@@ -971,6 +1012,7 @@ export function Example() {
     slug: "scramble-text",
     name: "Scramble Text",
     category: "interactive",
+    group: "effects",
     description: "Kinetic text reveal where glyphs scramble before locking into the target phrase.",
     installCommand: "npm install kyn-ui motion",
     usageCode: `import { ScrambleText } from "kyn-ui";
@@ -989,6 +1031,7 @@ export function Example() {
     slug: "glow-grid",
     name: "Glow Border Grid",
     category: "interactive",
+    group: "effects",
     description: "Multi-card grid where a shared radial glow tracks the cursor across card borders.",
     installCommand: "npm install kyn-ui motion",
     usageCode: `import { GlowGrid } from "kyn-ui";
@@ -1013,6 +1056,7 @@ export function Example() {
     slug: "vector-field",
     name: "Vector Field",
     category: "interactive",
+    group: "effects",
     description: "2D Canvas grid of micro-dashes that smoothly orient toward the cursor with spring damping.",
     installCommand: "npm install kyn-ui motion",
     usageCode: `import { VectorField } from "kyn-ui";
@@ -1033,9 +1077,670 @@ export function Example() {
     ],
   },
   {
+    slug: "tag-input",
+    name: "Tag Input",
+    category: "primitive",
+    group: "controls",
+    description: "Tokenized input where Enter creates spring-animated tag chips and Backspace removes them.",
+    installCommand: "npm install kyn-ui motion",
+    usageCode: `import { TagInput } from "kyn-ui";
+
+export function Example() {
+  return <TagInput label="Keywords" defaultValue={["react", "motion"]} />;
+}`,
+    sourcePath: "src/components/tag-input/tag-input.tsx",
+    props: [
+      { name: "value", type: "string[]", defaultValue: "undefined", description: "Controlled tags array." },
+      { name: "defaultValue", type: "string[]", defaultValue: '["react", "motion"]', description: "Initial tags." },
+      { name: "label", type: "string", defaultValue: "undefined", description: "Optional field label." },
+      { name: "maxTags", type: "number", defaultValue: "undefined", description: "Maximum number of tags allowed." },
+      { name: "sound", type: "boolean", defaultValue: "false", description: "Enable subtle Web Audio feedback." },
+    ],
+  },
+  {
+    slug: "marquee",
+    name: "Marquee",
+    category: "interactive",
+    group: "effects",
+    description: "Continuous scrolling strip that pauses smoothly on hover or keyboard focus.",
+    installCommand: "npm install kyn-ui motion",
+    usageCode: `import { Marquee } from "kyn-ui";
+
+export function Example() {
+  return (
+    <Marquee
+      items={[
+        { id: "1", label: "Spring Physics", meta: "Motion" },
+        { id: "2", label: "Dark & Light", meta: "--kyn-*" },
+      ]}
+    />
+  );
+}`,
+    sourcePath: "src/components/marquee/marquee.tsx",
+    props: [
+      { name: "items", type: "MarqueeItem[]", defaultValue: "5 items", description: "Pill items to scroll." },
+      { name: "speed", type: "number", defaultValue: "20", description: "Loop duration in seconds." },
+      { name: "pauseOnHover", type: "boolean", defaultValue: "true", description: "Pause scroll on hover/focus." },
+      { name: "reverse", type: "boolean", defaultValue: "false", description: "Reverse scroll direction." },
+    ],
+  },
+  {
+    slug: "combobox",
+    name: "Combobox",
+    category: "primitive",
+    group: "controls",
+    description: "Searchable select input with instant filtering, keyboard navigation, and spring menu.",
+    installCommand: "npm install kyn-ui motion",
+    usageCode: `import { Combobox } from "kyn-ui";
+
+export function Example() {
+  return <Combobox label="Framework" />;
+}`,
+    sourcePath: "src/components/combobox/combobox.tsx",
+    props: [
+      { name: "options", type: "ComboboxOption[]", defaultValue: "5 options", description: "Selectable options." },
+      { name: "value", type: "string", defaultValue: "undefined", description: "Controlled value." },
+      { name: "placeholder", type: "string", defaultValue: '"Search framework..."', description: "Search input placeholder." },
+      { name: "sound", type: "boolean", defaultValue: "false", description: "Enable subtle Web Audio feedback." },
+    ],
+  },
+  {
+    slug: "spotlight-card",
+    name: "Spotlight Card",
+    category: "interactive",
+    group: "effects",
+    description: "Surface card with a soft spring-tracked radial spotlight following the pointer.",
+    installCommand: "npm install kyn-ui motion",
+    usageCode: `import { SpotlightCard } from "kyn-ui";
+
+export function Example() {
+  return (
+    <SpotlightCard
+      eyebrow="Interactive"
+      title="Spotlight Surface"
+      description="Move your pointer across this card."
+    />
+  );
+}`,
+    sourcePath: "src/components/spotlight-card/spotlight-card.tsx",
+    props: [
+      { name: "eyebrow", type: "string", defaultValue: '"Interactive"', description: "Small uppercase label." },
+      { name: "title", type: "string", defaultValue: '"Spotlight Surface"', description: "Card title." },
+      { name: "spotlightColor", type: "string", defaultValue: '"rgba(139, 124, 255, 0.16)"', description: "Radial spotlight color." },
+    ],
+  },
+  {
+    slug: "segmented-control",
+    name: "Segmented Control",
+    category: "primitive",
+    group: "navigation",
+    description: "Compact pill selector with a spring-sliding active indicator and arrow-key support.",
+    installCommand: "npm install kyn-ui motion",
+    usageCode: `import { SegmentedControl } from "kyn-ui";
+
+export function Example() {
+  return (
+    <SegmentedControl
+      options={[
+        { id: "day", label: "Day" },
+        { id: "week", label: "Week" },
+        { id: "month", label: "Month" },
+      ]}
+    />
+  );
+}`,
+    sourcePath: "src/components/segmented-control/segmented-control.tsx",
+    props: [
+      { name: "options", type: "SegmentedOption[]", defaultValue: "Day/Week/Month", description: "Segment options." },
+      { name: "value", type: "string", defaultValue: "undefined", description: "Controlled active id." },
+      { name: "sound", type: "boolean", defaultValue: "false", description: "Enable subtle Web Audio feedback." },
+    ],
+  },
+  {
+    slug: "copy-field",
+    name: "Copy Field",
+    category: "primitive",
+    group: "controls",
+    description: "Read-only monospace field with one-click copy and animated check feedback.",
+    installCommand: "npm install kyn-ui motion",
+    usageCode: `import { CopyField } from "kyn-ui";
+
+export function Example() {
+  return <CopyField label="Share URL" value="https://kyn-ui.rodrigobueno.dev" />;
+}`,
+    sourcePath: "src/components/copy-field/copy-field.tsx",
+    props: [
+      { name: "value", type: "string", defaultValue: '"https://kyn-ui.rodrigobueno.dev"', description: "Text to copy." },
+      { name: "label", type: "string", defaultValue: "undefined", description: "Optional label." },
+      { name: "sound", type: "boolean", defaultValue: "false", description: "Enable subtle Web Audio feedback." },
+    ],
+  },
+  {
+    slug: "avatar-group",
+    name: "Avatar Group",
+    category: "primitive",
+    group: "overlays",
+    description: "Overlapping circular avatar stack that fans apart smoothly with spring physics on hover.",
+    installCommand: "npm install kyn-ui motion",
+    usageCode: `import { AvatarGroup } from "kyn-ui";
+
+export function Example() {
+  return <AvatarGroup max={4} />;
+}`,
+    sourcePath: "src/components/avatar-group/avatar-group.tsx",
+    props: [
+      { name: "items", type: "AvatarGroupItem[]", defaultValue: "5 items", description: "Avatar entries." },
+      { name: "max", type: "number", defaultValue: "4", description: "Max avatars before +N badge." },
+      { name: "sound", type: "boolean", defaultValue: "false", description: "Enable subtle Web Audio feedback." },
+    ],
+  },
+  {
+    slug: "progress-bar",
+    name: "Progress Bar",
+    category: "primitive",
+    group: "overlays",
+    description: "Spring-animated progress bar with percentage label and indeterminate mode.",
+    installCommand: "npm install kyn-ui motion",
+    usageCode: `import { ProgressBar } from "kyn-ui";
+
+export function Example() {
+  return <ProgressBar label="Upload progress" value={64} />;
+}`,
+    sourcePath: "src/components/progress-bar/progress-bar.tsx",
+    props: [
+      { name: "value", type: "number", defaultValue: "64", description: "Current progress value." },
+      { name: "max", type: "number", defaultValue: "100", description: "Maximum value." },
+      { name: "indeterminate", type: "boolean", defaultValue: "false", description: "Continuous loading animation." },
+      { name: "color", type: "string", defaultValue: '"#8b7cff"', description: "Fill bar color." },
+    ],
+  },
+  {
+    slug: "breadcrumbs",
+    name: "Breadcrumbs",
+    category: "primitive",
+    group: "navigation",
+    description: "Accessible navigation trail with customizable separator and current-page state.",
+    installCommand: "npm install kyn-ui motion",
+    usageCode: `import { Breadcrumbs } from "kyn-ui";
+
+export function Example() {
+  return (
+    <Breadcrumbs
+      items={[
+        { id: "1", label: "Home", href: "/" },
+        { id: "2", label: "Components", href: "#gallery" },
+        { id: "3", label: "Breadcrumbs" },
+      ]}
+    />
+  );
+}`,
+    sourcePath: "src/components/breadcrumbs/breadcrumbs.tsx",
+    props: [
+      { name: "items", type: "BreadcrumbItem[]", defaultValue: "3 items", description: "Breadcrumb links." },
+      { name: "separator", type: "ReactNode", defaultValue: "ChevronRight", description: "Custom separator element." },
+    ],
+  },
+  {
+    slug: "pagination",
+    name: "Pagination",
+    category: "primitive",
+    group: "navigation",
+    description: "Page selector with a spring-sliding active pill and automatic ellipsis.",
+    installCommand: "npm install kyn-ui motion",
+    usageCode: `import { Pagination } from "kyn-ui";
+
+export function Example() {
+  return <Pagination totalPages={8} defaultPage={1} />;
+}`,
+    sourcePath: "src/components/pagination/pagination.tsx",
+    props: [
+      { name: "totalPages", type: "number", defaultValue: "5", description: "Total number of pages." },
+      { name: "page", type: "number", defaultValue: "undefined", description: "Controlled active page." },
+      { name: "sound", type: "boolean", defaultValue: "false", description: "Enable subtle Web Audio feedback." },
+    ],
+  },
+  {
+    slug: "sortable-table",
+    name: "Sortable Table",
+    category: "interactive",
+    group: "charts",
+    description: "Column-sortable table where rows smoothly reorder with spring layout transitions.",
+    installCommand: "npm install kyn-ui motion",
+    usageCode: `import { SortableTable } from "kyn-ui";
+
+export function Example() {
+  return <SortableTable />;
+}`,
+    sourcePath: "src/components/sortable-table/sortable-table.tsx",
+    props: [
+      { name: "columns", type: "SortableColumn[]", defaultValue: "3 columns", description: "Table column definitions." },
+      { name: "rows", type: "SortableRow[]", defaultValue: "4 rows", description: "Table row data." },
+      { name: "sound", type: "boolean", defaultValue: "false", description: "Enable subtle Web Audio feedback." },
+    ],
+  },
+  {
+    slug: "rating",
+    name: "Rating",
+    category: "interactive",
+    group: "controls",
+    description: "Star rating control with spring hover/select physics and keyboard arrow navigation.",
+    installCommand: "npm install kyn-ui motion",
+    usageCode: `import { Rating } from "kyn-ui";
+
+export function Example() {
+  return <Rating label="Rate experience" defaultValue={4} />;
+}`,
+    sourcePath: "src/components/rating/rating.tsx",
+    props: [
+      { name: "value", type: "number", defaultValue: "undefined", description: "Controlled rating value." },
+      { name: "max", type: "number", defaultValue: "5", description: "Number of stars." },
+      { name: "sound", type: "boolean", defaultValue: "false", description: "Enable subtle Web Audio feedback." },
+    ],
+  },
+  {
+    slug: "color-swatch-picker",
+    name: "Color Swatch Picker",
+    category: "interactive",
+    group: "controls",
+    description: "Color swatch selector with a spring-sliding active ring and hex input.",
+    installCommand: "npm install kyn-ui motion",
+    usageCode: `import { ColorSwatchPicker } from "kyn-ui";
+
+export function Example() {
+  return <ColorSwatchPicker label="Accent color" />;
+}`,
+    sourcePath: "src/components/color-swatch-picker/color-swatch-picker.tsx",
+    props: [
+      { name: "colors", type: "string[]", defaultValue: "6 presets", description: "Preset hex swatches." },
+      { name: "value", type: "string", defaultValue: "undefined", description: "Controlled hex color." },
+      { name: "allowCustom", type: "boolean", defaultValue: "true", description: "Show hex text input." },
+      { name: "sound", type: "boolean", defaultValue: "false", description: "Enable subtle Web Audio feedback." },
+    ],
+  },
+  {
+    slug: "area-chart",
+    name: "Area Chart",
+    category: "interactive",
+    group: "charts",
+    description: "Gradient SVG area chart with animated stroke path and interactive point inspection.",
+    installCommand: "npm install kyn-ui motion",
+    usageCode: `import { AreaChart } from "kyn-ui";
+
+export function Example() {
+  return <AreaChart title="Revenue trend" prefix="$" suffix="k" />;
+}`,
+    sourcePath: "src/components/area-chart/area-chart.tsx",
+    props: [
+      { name: "title", type: "string", defaultValue: '"Revenue trend"', description: "Chart heading." },
+      { name: "data", type: "AreaChartPoint[]", defaultValue: "7 points", description: "Series data points." },
+      { name: "color", type: "string", defaultValue: '"#8b7cff"', description: "Stroke and gradient accent color." },
+      { name: "sound", type: "boolean", defaultValue: "false", description: "Enable subtle Web Audio feedback." },
+    ],
+  },
+  {
+    slug: "stacked-bar-chart",
+    name: "Stacked Bar Chart",
+    category: "interactive",
+    group: "charts",
+    description: "Multi-series stacked vertical bars with spring entrance, hover dimming, and legend.",
+    installCommand: "npm install kyn-ui motion",
+    usageCode: `import { StackedBarChart } from "kyn-ui";
+
+export function Example() {
+  return <StackedBarChart title="Traffic by channel" />;
+}`,
+    sourcePath: "src/components/stacked-bar-chart/stacked-bar-chart.tsx",
+    props: [
+      { name: "title", type: "string", defaultValue: '"Traffic by channel"', description: "Chart heading." },
+      { name: "data", type: "StackedBarGroup[]", defaultValue: "4 groups", description: "Grouped bar segments." },
+      { name: "sound", type: "boolean", defaultValue: "false", description: "Enable subtle Web Audio feedback." },
+    ],
+  },
+  {
+    slug: "radar-chart",
+    name: "Radar Chart",
+    category: "interactive",
+    group: "charts",
+    description: "Polygonal radar chart with spring-scaled area and interactive vertex inspection.",
+    installCommand: "npm install kyn-ui motion",
+    usageCode: `import { RadarChart } from "kyn-ui";
+
+export function Example() {
+  return <RadarChart title="Quality metrics" />;
+}`,
+    sourcePath: "src/components/radar-chart/radar-chart.tsx",
+    props: [
+      { name: "title", type: "string", defaultValue: '"Quality metrics"', description: "Chart heading." },
+      { name: "axes", type: "RadarAxis[]", defaultValue: "5 axes", description: "Radar axis values." },
+      { name: "color", type: "string", defaultValue: '"#8b7cff"', description: "Polygon accent color." },
+      { name: "sound", type: "boolean", defaultValue: "false", description: "Enable subtle Web Audio feedback." },
+    ],
+  },
+  {
+    slug: "scatter-plot",
+    name: "Scatter Plot",
+    category: "interactive",
+    group: "charts",
+    description: "2D scatter plot with proportional spring-animated bubbles and point readout.",
+    installCommand: "npm install kyn-ui motion",
+    usageCode: `import { ScatterPlot } from "kyn-ui";
+
+export function Example() {
+  return <ScatterPlot title="Spend vs. Conversions" />;
+}`,
+    sourcePath: "src/components/scatter-plot/scatter-plot.tsx",
+    props: [
+      { name: "title", type: "string", defaultValue: '"Spend vs. Conversions"', description: "Chart heading." },
+      { name: "points", type: "ScatterPoint[]", defaultValue: "5 points", description: "Data points." },
+      { name: "sound", type: "boolean", defaultValue: "false", description: "Enable subtle Web Audio feedback." },
+    ],
+  },
+  {
+    slug: "treemap",
+    name: "Treemap",
+    category: "interactive",
+    group: "charts",
+    description: "Proportional treemap blocks with spring entrance for visualizing resource distribution.",
+    installCommand: "npm install kyn-ui motion",
+    usageCode: `import { Treemap } from "kyn-ui";
+
+export function Example() {
+  return <Treemap title="Resource allocation" />;
+}`,
+    sourcePath: "src/components/treemap/treemap.tsx",
+    props: [
+      { name: "title", type: "string", defaultValue: '"Resource allocation"', description: "Chart heading." },
+      { name: "items", type: "TreemapItem[]", defaultValue: "4 items", description: "Proportional blocks." },
+      { name: "unit", type: "string", defaultValue: '"%"', description: "Value unit suffix." },
+      { name: "sound", type: "boolean", defaultValue: "false", description: "Enable subtle Web Audio feedback." },
+    ],
+  },
+  {
+    slug: "alert-banner",
+    name: "Alert Banner",
+    category: "primitive",
+    group: "overlays",
+    description: "Dismissible status banner with semantic variants and spring entrance/exit.",
+    installCommand: "npm install kyn-ui motion",
+    usageCode: `import { AlertBanner } from "kyn-ui";
+
+export function Example() {
+  return (
+    <AlertBanner
+      variant="success"
+      title="Deployment ready"
+      description="Your latest build is live."
+    />
+  );
+}`,
+    sourcePath: "src/components/alert-banner/alert-banner.tsx",
+    props: [
+      { name: "title", type: "string", defaultValue: '"Deployment ready"', description: "Banner heading." },
+      { name: "variant", type: '"info" | "success" | "warning" | "danger"', defaultValue: '"info"', description: "Semantic style." },
+      { name: "dismissible", type: "boolean", defaultValue: "true", description: "Show close button." },
+      { name: "sound", type: "boolean", defaultValue: "false", description: "Enable subtle Web Audio feedback." },
+    ],
+  },
+  {
+    slug: "empty-state",
+    name: "Empty State",
+    category: "primitive",
+    group: "overlays",
+    description: "Dashed empty-state container with icon, message, and spring CTA button.",
+    installCommand: "npm install kyn-ui motion",
+    usageCode: `import { EmptyState } from "kyn-ui";
+
+export function Example() {
+  return <EmptyState title="No items yet" actionLabel="Create item" />;
+}`,
+    sourcePath: "src/components/empty-state/empty-state.tsx",
+    props: [
+      { name: "title", type: "string", defaultValue: '"No items yet"', description: "Empty state heading." },
+      { name: "description", type: "string", defaultValue: "default text", description: "Supporting message." },
+      { name: "actionLabel", type: "string", defaultValue: '"Create item"', description: "Primary button label." },
+      { name: "sound", type: "boolean", defaultValue: "false", description: "Enable subtle Web Audio feedback." },
+    ],
+  },
+  {
+    slug: "filter-chips",
+    name: "Filter Chips",
+    category: "primitive",
+    group: "controls",
+    description: "Multi-select pill filter bar with animated checkmarks and spring tap feedback.",
+    installCommand: "npm install kyn-ui motion",
+    usageCode: `import { FilterChips } from "kyn-ui";
+
+export function Example() {
+  return <FilterChips />;
+}`,
+    sourcePath: "src/components/filter-chips/filter-chips.tsx",
+    props: [
+      { name: "items", type: "FilterChipItem[]", defaultValue: "4 items", description: "Filter chip options." },
+      { name: "multiple", type: "boolean", defaultValue: "true", description: "Allow multiple active chips." },
+      { name: "sound", type: "boolean", defaultValue: "false", description: "Enable subtle Web Audio feedback." },
+    ],
+  },
+  {
+    slug: "sidebar-nav",
+    name: "Sidebar Nav",
+    category: "primitive",
+    group: "navigation",
+    description: "Collapsible vertical navigation rail with a spring-sliding active indicator.",
+    installCommand: "npm install kyn-ui motion",
+    usageCode: `import { SidebarNav } from "kyn-ui";
+
+export function Example() {
+  return <SidebarNav />;
+}`,
+    sourcePath: "src/components/sidebar-nav/sidebar-nav.tsx",
+    props: [
+      { name: "items", type: "SidebarNavItem[]", defaultValue: "5 items", description: "Navigation items." },
+      { name: "collapsible", type: "boolean", defaultValue: "true", description: "Show collapse toggle." },
+      { name: "sound", type: "boolean", defaultValue: "false", description: "Enable subtle Web Audio feedback." },
+    ],
+  },
+  {
+    slug: "key-value-list",
+    name: "Key Value List",
+    category: "primitive",
+    group: "navigation",
+    description: "Aligned key-value summary card for metadata, deployments, or user details with copyable rows.",
+    installCommand: "npm install kyn-ui motion",
+    usageCode: `import { KeyValueList } from "kyn-ui";
+
+export function Example() {
+  return <KeyValueList title="Deployment details" />;
+}`,
+    sourcePath: "src/components/key-value-list/key-value-list.tsx",
+    props: [
+      { name: "title", type: "string", defaultValue: '"Deployment details"', description: "Card header title." },
+      { name: "items", type: "KeyValueItem[]", defaultValue: "4 items", description: "Key-value pairs." },
+      { name: "sound", type: "boolean", defaultValue: "false", description: "Enable subtle Web Audio feedback." },
+    ],
+  },
+  {
+    slug: "status-stepper",
+    name: "Status Stepper",
+    category: "interactive",
+    group: "navigation",
+    description: "Horizontal pipeline stepper with spring-animated progress connector and clickable stages.",
+    installCommand: "npm install kyn-ui motion",
+    usageCode: `import { StatusStepper } from "kyn-ui";
+
+export function Example() {
+  return <StatusStepper defaultActiveIndex={2} />;
+}`,
+    sourcePath: "src/components/status-stepper/status-stepper.tsx",
+    props: [
+      { name: "steps", type: "StatusStepItem[]", defaultValue: "4 steps", description: "Pipeline step items." },
+      { name: "activeIndex", type: "number", defaultValue: "undefined", description: "Controlled active step." },
+      { name: "sound", type: "boolean", defaultValue: "false", description: "Enable subtle Web Audio feedback." },
+    ],
+  },
+  {
+    slug: "side-drawer",
+    name: "Side Drawer",
+    category: "primitive",
+    group: "overlays",
+    description: "Spring-animated slide-over panel anchored to the left or right edge with Escape dismiss.",
+    installCommand: "npm install kyn-ui motion",
+    usageCode: `import { SideDrawer } from "kyn-ui";
+
+export function Example() {
+  return <SideDrawer triggerLabel="Open inspector" side="right" />;
+}`,
+    sourcePath: "src/components/side-drawer/side-drawer.tsx",
+    props: [
+      { name: "triggerLabel", type: "string", defaultValue: '"Open side drawer"', description: "Trigger button text." },
+      { name: "side", type: '"left" | "right"', defaultValue: '"right"', description: "Drawer edge." },
+      { name: "sound", type: "boolean", defaultValue: "false", description: "Enable subtle Web Audio feedback." },
+    ],
+  },
+  {
+    slug: "live-search",
+    name: "Live Search",
+    category: "interactive",
+    group: "navigation",
+    description: "Instant filter search box with keyboard shortcut focus and spring results dropdown.",
+    installCommand: "npm install kyn-ui motion",
+    usageCode: `import { LiveSearch } from "kyn-ui";
+
+export function Example() {
+  return <LiveSearch placeholder="Quick search..." />;
+}`,
+    sourcePath: "src/components/live-search/live-search.tsx",
+    props: [
+      { name: "items", type: "LiveSearchItem[]", defaultValue: "5 items", description: "Searchable items." },
+      { name: "shortcutKey", type: "string", defaultValue: '"/"', description: "Global shortcut key." },
+      { name: "sound", type: "boolean", defaultValue: "false", description: "Enable subtle Web Audio feedback." },
+    ],
+  },
+  {
+    slug: "split-button",
+    name: "Split Button",
+    category: "primitive",
+    group: "controls",
+    description: "Primary action button paired with a spring-animated dropdown of secondary actions.",
+    installCommand: "npm install kyn-ui motion",
+    usageCode: `import { SplitButton } from "kyn-ui";
+
+export function Example() {
+  return (
+    <SplitButton
+      label="Publish"
+      actions={[
+        { id: "draft", label: "Save as draft" },
+        { id: "schedule", label: "Schedule release" },
+      ]}
+    />
+  );
+}`,
+    sourcePath: "src/components/split-button/split-button.tsx",
+    props: [
+      { name: "label", type: "string", defaultValue: '"Publish"', description: "Primary button label." },
+      { name: "actions", type: "SplitButtonAction[]", defaultValue: "default list", description: "Secondary menu actions." },
+      { name: "variant", type: '"primary" | "secondary"', defaultValue: '"primary"', description: "Visual variant." },
+      { name: "sound", type: "boolean", defaultValue: "false", description: "Enable subtle Web Audio feedback." },
+    ],
+  },
+  {
+    slug: "code-block",
+    name: "Code Block",
+    category: "interactive",
+    group: "ai",
+    description: "Tabbed code snippet viewer with a spring-sliding active tab indicator and copy feedback.",
+    installCommand: "npm install kyn-ui motion",
+    usageCode: `import { CodeBlock } from "kyn-ui";
+
+export function Example() {
+  return (
+    <CodeBlock
+      tabs={[
+        { id: "npm", label: "npm", code: "npm install kyn-ui motion" },
+        { id: "pnpm", label: "pnpm", code: "pnpm add kyn-ui motion" },
+      ]}
+    />
+  );
+}`,
+    sourcePath: "src/components/code-block/code-block.tsx",
+    props: [
+      { name: "tabs", type: "CodeBlockTab[]", defaultValue: "npm/pnpm/bun", description: "Tabbed code snippets." },
+      { name: "code", type: "string", defaultValue: "undefined", description: "Single snippet when tabs are omitted." },
+      { name: "showLineNumbers", type: "boolean", defaultValue: "false", description: "Show line numbers." },
+      { name: "sound", type: "boolean", defaultValue: "false", description: "Enable subtle Web Audio feedback." },
+    ],
+  },
+  {
+    slug: "number-ticker",
+    name: "Number Ticker",
+    category: "interactive",
+    group: "charts",
+    description: "Spring-animated numeric counter with locale formatting, prefix, and suffix support.",
+    installCommand: "npm install kyn-ui motion",
+    usageCode: `import { NumberTicker } from "kyn-ui";
+
+export function Example() {
+  return <NumberTicker value={48290} prefix="$" className="text-3xl font-semibold" />;
+}`,
+    sourcePath: "src/components/number-ticker/number-ticker.tsx",
+    props: [
+      { name: "value", type: "number", defaultValue: "1280", description: "Target numeric value." },
+      { name: "prefix", type: "string", defaultValue: '""', description: "Prefix before the number." },
+      { name: "suffix", type: "string", defaultValue: '""', description: "Suffix after the number." },
+      { name: "decimals", type: "number", defaultValue: "0", description: "Fraction digits to display." },
+    ],
+  },
+  {
+    slug: "popover",
+    name: "Popover",
+    category: "primitive",
+    group: "overlays",
+    description: "Anchored floating panel with spring entrance, alignment options, and Escape/outside-click dismiss.",
+    installCommand: "npm install kyn-ui motion",
+    usageCode: `import { Popover } from "kyn-ui";
+
+export function Example() {
+  return (
+    <Popover
+      triggerLabel="Settings"
+      title="Motion tokens"
+      description="Adjust spring damping and duration."
+    />
+  );
+}`,
+    sourcePath: "src/components/popover/popover.tsx",
+    props: [
+      { name: "triggerLabel", type: "string", defaultValue: '"Open popover"', description: "Trigger button text." },
+      { name: "title", type: "string", defaultValue: '"Workspace settings"', description: "Panel heading." },
+      { name: "description", type: "string", defaultValue: "default text", description: "Panel description." },
+      { name: "align", type: '"start" | "center" | "end"', defaultValue: '"center"', description: "Horizontal alignment." },
+      { name: "sound", type: "boolean", defaultValue: "false", description: "Enable subtle Web Audio feedback." },
+    ],
+  },
+  {
+    slug: "orbit-menu",
+    name: "Orbit Menu",
+    category: "interactive",
+    group: "navigation",
+    description: "Radial action menu that fans shortcuts out in an arc around the trigger button with spring physics.",
+    installCommand: "npm install kyn-ui motion",
+    usageCode: `import { OrbitMenu } from "kyn-ui";
+
+export function Example() {
+  return <OrbitMenu />;
+}`,
+    sourcePath: "src/components/orbit-menu/orbit-menu.tsx",
+    props: [
+      { name: "items", type: "OrbitMenuItem[]", defaultValue: "4 items", description: "Radial shortcut items." },
+      { name: "radius", type: "number", defaultValue: "74", description: "Orbit radius in pixels." },
+      { name: "sound", type: "boolean", defaultValue: "false", description: "Enable subtle Web Audio feedback." },
+    ],
+  },
+  {
     slug: "code-diff",
     name: "Code Diff",
     category: "interactive",
+    group: "ai",
     description: "AI code change viewer highlighting removed and added lines with Accept / Reject actions.",
     installCommand: "npm install kyn-ui motion",
     usageCode: `import { CodeDiff } from "kyn-ui";
@@ -1063,6 +1768,7 @@ export function Example() {
     slug: "voice-input",
     name: "Voice Input",
     category: "interactive",
+    group: "ai",
     description: "Microphone button requesting permission and animating sound waves from live audio input.",
     installCommand: "npm install kyn-ui motion",
     usageCode: `import { VoiceInput } from "kyn-ui";
@@ -1083,6 +1789,7 @@ export function Example() {
     slug: "toast-stack",
     name: "Toast",
     category: "interactive",
+    group: "overlays",
     description:
       "Stacked toast notifications that can be dragged horizontally to dismiss or closed via button.",
     installCommand: "npm install kyn-ui motion",
@@ -1111,6 +1818,7 @@ export function Example() {
     slug: "spring-modal",
     name: "Modal",
     category: "interactive",
+    group: "overlays",
     description: "Accessible dialog that opens from the trigger button's coordinates and traps keyboard focus.",
     installCommand: "npm install kyn-ui motion",
     usageCode: `import { SpringModal } from "kyn-ui";
@@ -1135,6 +1843,7 @@ export function Example() {
     slug: "bottom-drawer",
     name: "Drawer",
     category: "interactive",
+    group: "overlays",
     description: "Mobile-friendly bottom sheet that slides up and dismisses when dragged down.",
     installCommand: "npm install kyn-ui motion",
     usageCode: `import { BottomDrawer } from "kyn-ui";
@@ -1157,6 +1866,7 @@ export function Example() {
     slug: "shared-tooltip",
     name: "Tooltip",
     category: "interactive",
+    group: "overlays",
     description: "Shared floating tooltip that slides smoothly between items without disappearing.",
     installCommand: "npm install kyn-ui motion",
     usageCode: `import { SharedTooltipGroup } from "kyn-ui";
@@ -1181,6 +1891,7 @@ export function Example() {
     slug: "context-menu",
     name: "Context Menu",
     category: "interactive",
+    group: "overlays",
     description: "Floating menu opening on right-click or touch long-press at the pointer position.",
     installCommand: "npm install kyn-ui motion",
     usageCode: `import { ContextMenu } from "kyn-ui";
@@ -1206,6 +1917,7 @@ export function Example() {
     slug: "accordion",
     name: "Accordion",
     category: "interactive",
+    group: "overlays",
     description: "Expandable sections opening and closing with smooth spring-animated height.",
     installCommand: "npm install kyn-ui motion",
     usageCode: `import { Accordion } from "kyn-ui";
@@ -1230,6 +1942,7 @@ export function Example() {
     slug: "skeleton-loader",
     name: "Skeleton",
     category: "interactive",
+    group: "overlays",
     description: "Shimmer placeholder that smoothly morphs into the loaded content.",
     installCommand: "npm install kyn-ui motion",
     usageCode: `import { SkeletonLoader } from "kyn-ui";
@@ -1250,6 +1963,7 @@ export function Example() {
     slug: "step-wizard",
     name: "Step Wizard",
     category: "interactive",
+    group: "navigation",
     description: "Multi-step form container with animated progress bar and step transitions.",
     installCommand: "npm install kyn-ui motion",
     usageCode: `import { StepWizard } from "kyn-ui";
@@ -1276,6 +1990,7 @@ export function Example() {
     slug: "snap-carousel",
     name: "Carousel",
     category: "interactive",
+    group: "navigation",
     description: "Draggable carousel with inertia that snaps cleanly to the nearest slide.",
     installCommand: "npm install kyn-ui motion",
     usageCode: `import { SnapCarousel } from "kyn-ui";
@@ -1300,6 +2015,7 @@ export function Example() {
     slug: "status-button",
     name: "Status Button",
     category: "interactive",
+    group: "controls",
     description: "Stateful action button transitioning across idle, loading, success, and error.",
     installCommand: "npm install kyn-ui motion",
     usageCode: `import { StatusButton } from "kyn-ui";
@@ -1318,6 +2034,7 @@ export function Example() {
     slug: "textarea",
     name: "Textarea",
     category: "primitive",
+    group: "controls",
     description: "Multiline text input with focus spring, recessed surface, and error shake.",
     installCommand: "npm install kyn-ui motion",
     usageCode: `import { Textarea } from "kyn-ui";
@@ -1336,6 +2053,7 @@ export function Example() {
     slug: "select",
     name: "Select",
     category: "primitive",
+    group: "controls",
     description: "Animated dropdown select with spring menu entrance and active check indicator.",
     installCommand: "npm install kyn-ui motion",
     usageCode: `import { Select } from "kyn-ui";
@@ -1362,6 +2080,7 @@ export function Example() {
     slug: "radio-group",
     name: "Radio Group",
     category: "primitive",
+    group: "controls",
     description: "Tactile radio cards with spring-scaled selection dot and descriptions.",
     installCommand: "npm install kyn-ui motion",
     usageCode: `import { RadioGroup } from "kyn-ui";
@@ -1386,6 +2105,7 @@ export function Example() {
     slug: "avatar",
     name: "Avatar",
     category: "primitive",
+    group: "overlays",
     description: "Circular user avatar with initials fallback, status dot, and spring hover.",
     installCommand: "npm install kyn-ui motion",
     usageCode: `import { Avatar } from "kyn-ui";
@@ -1405,6 +2125,7 @@ export function Example() {
     slug: "divider",
     name: "Divider",
     category: "primitive",
+    group: "navigation",
     description: "Clean horizontal separator with optional centered text label.",
     installCommand: "npm install kyn-ui",
     usageCode: `import { Divider } from "kyn-ui";
@@ -1421,6 +2142,7 @@ export function Example() {
     slug: "spinner",
     name: "Spinner",
     category: "primitive",
+    group: "overlays",
     description: "Minimal loading spinner respecting reduced-motion preferences.",
     installCommand: "npm install kyn-ui motion",
     usageCode: `import { Spinner } from "kyn-ui";

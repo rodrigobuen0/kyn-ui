@@ -9,13 +9,13 @@ interface SoundContextValue {
 }
 
 const SoundContext = React.createContext<SoundContextValue>({
-  soundEnabled: false,
+  soundEnabled: true,
   toggleSound: () => {},
   setSoundEnabled: () => {},
 });
 
 export function SoundProvider({ children }: { children: React.ReactNode }) {
-  const [soundEnabled, setSoundEnabled] = React.useState(false);
+  const [soundEnabled, setSoundEnabled] = React.useState(true);
 
   const toggleSound = React.useCallback(() => {
     setSoundEnabled((prev) => !prev);

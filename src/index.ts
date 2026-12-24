@@ -281,3 +281,149 @@ export {
   VectorField,
   type VectorFieldProps,
 } from "./components/vector-field";
+
+export { TagInput, type TagInputProps } from "./components/tag-input";
+
+export {
+  SplitButton,
+  type SplitButtonAction,
+  type SplitButtonProps,
+} from "./components/split-button";
+
+export {
+  CodeBlock,
+  type CodeBlockProps,
+  type CodeBlockTab,
+} from "./components/code-block";
+
+export {
+  NumberTicker,
+  type NumberTickerProps,
+} from "./components/number-ticker";
+
+export { Popover, type PopoverProps } from "./components/popover";
+
+export {
+  OrbitMenu,
+  type OrbitMenuItem,
+  type OrbitMenuProps,
+} from "./components/orbit-menu";
+
+export { Marquee, type MarqueeItem, type MarqueeProps } from "./components/marquee";
+
+export {
+  Combobox,
+  type ComboboxOption,
+  type ComboboxProps,
+} from "./components/combobox";
+
+export {
+  SpotlightCard,
+  type SpotlightCardProps,
+} from "./components/spotlight-card";
+
+export {
+  SegmentedControl,
+  type SegmentedControlProps,
+  type SegmentedOption,
+} from "./components/segmented-control";
+
+export { CopyField, type CopyFieldProps } from "./components/copy-field";
+
+export {
+  AvatarGroup,
+  type AvatarGroupItem,
+  type AvatarGroupProps,
+} from "./components/avatar-group";
+
+export { ProgressBar, type ProgressBarProps } from "./components/progress-bar";
+
+export {
+  Breadcrumbs,
+  type BreadcrumbItem,
+  type BreadcrumbsProps,
+} from "./components/breadcrumbs";
+
+export { Pagination, type PaginationProps } from "./components/pagination";
+
+export {
+  SortableTable,
+  type SortableColumn,
+  type SortableRow,
+  type SortableTableProps,
+} from "./components/sortable-table";
+
+export { Rating, type RatingProps } from "./components/rating";
+
+export {
+  ColorSwatchPicker,
+  type ColorSwatchPickerProps,
+} from "./components/color-swatch-picker";
+
+export {
+  AreaChart,
+  type AreaChartPoint,
+  type AreaChartProps,
+} from "./components/area-chart";
+
+export {
+  StackedBarChart,
+  type StackedBarChartProps,
+  type StackedBarGroup,
+  type StackedBarSegment,
+} from "./components/stacked-bar-chart";
+
+export {
+  RadarChart,
+  type RadarAxis,
+  type RadarChartProps,
+} from "./components/radar-chart";
+
+export {
+  ScatterPlot,
+  type ScatterPlotProps,
+  type ScatterPoint,
+} from "./components/scatter-plot";
+
+export { Treemap, type TreemapItem, type TreemapProps } from "./components/treemap";
+
+export {
+  AlertBanner,
+  type AlertBannerProps,
+  type AlertBannerVariant,
+} from "./components/alert-banner";
+
+export { EmptyState, type EmptyStateProps } from "./components/empty-state";
+
+export {
+  FilterChips,
+  type FilterChipItem,
+  type FilterChipsProps,
+} from "./components/filter-chips";
+
+export {
+  SidebarNav,
+  type SidebarNavItem,
+  type SidebarNavProps,
+  type SidebarSubItem,
+} from "./components/sidebar-nav";
+
+export {
+  KeyValueList,
+  type KeyValueItem,
+  type KeyValueListProps,
+} from "./components/key-value-list";
+
+export {
+  StatusStepper,
+  type StatusStepItem,
+  type StatusStepperProps,
+} from "./components/status-stepper";
+
+export { SideDrawer, type SideDrawerProps } from "./components/side-drawer";
+
+export {
+  LiveSearch,
+  type LiveSearchItem,
+  type LiveSearchProps,
+} from "./components/live-search";

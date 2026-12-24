@@ -2,7 +2,7 @@
 
 import * as React from "react";
 
-export type KynLocale = "en" | "pt-BR" | "es";
+export type KynLocale = "en" | "pt-BR" | "es" | "fr" | "de" | "ja" | "zh";
 
 interface LocaleContextValue {
   locale: KynLocale;
@@ -14,12 +14,14 @@ const LocaleContext = React.createContext<LocaleContextValue>({
   setLocale: () => {},
 });
 
+const VALID_LOCALES: KynLocale[] = ["en", "pt-BR", "es", "fr", "de", "ja", "zh"];
+
 export function LocaleProvider({ children }: { children: React.ReactNode }) {
   const [locale, setLocaleState] = React.useState<KynLocale>("en");
 
   React.useEffect(() => {
-    const stored = window.localStorage.getItem("kyn-locale");
-    if (stored === "en" || stored === "pt-BR" || stored === "es") {
+    const stored = window.localStorage.getItem("kyn-locale") as KynLocale | null;
+    if (stored && VALID_LOCALES.includes(stored)) {
       setLocaleState(stored);
     }
   }, []);

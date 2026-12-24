@@ -27,7 +27,7 @@ import "kyn-ui/styles.css";
 - Every animated component respects `prefers-reduced-motion`.
 - Pass `sound={true}` to opt into subtle Web Audio API feedback (disabled by default).
 
-## Components (59)
+## Components (90)
 
 ### Ring Chart (`ring-chart`)
 
@@ -1058,6 +1058,666 @@ export function Example() {
       <h2>Interactive canvas</h2>
     </VectorField>
   );
+}
+```
+
+### Tag Input (`tag-input`)
+
+- **Category**: Core Primitive
+- **What it does**: Tokenized input where Enter creates spring-animated tag chips and Backspace removes them.
+
+**Props**:
+- `value` (`string[]`, default: `undefined`): Controlled tags array.
+- `defaultValue` (`string[]`, default: `["react", "motion"]`): Initial tags.
+- `label` (`string`, default: `undefined`): Optional field label.
+- `maxTags` (`number`, default: `undefined`): Maximum number of tags allowed.
+- `sound` (`boolean`, default: `false`): Enable subtle Web Audio feedback.
+
+**Example**:
+```tsx
+import { TagInput } from "kyn-ui";
+
+export function Example() {
+  return <TagInput label="Keywords" defaultValue={["react", "motion"]} />;
+}
+```
+
+### Marquee (`marquee`)
+
+- **Category**: Interactive
+- **What it does**: Continuous scrolling strip that pauses smoothly on hover or keyboard focus.
+
+**Props**:
+- `items` (`MarqueeItem[]`, default: `5 items`): Pill items to scroll.
+- `speed` (`number`, default: `20`): Loop duration in seconds.
+- `pauseOnHover` (`boolean`, default: `true`): Pause scroll on hover/focus.
+- `reverse` (`boolean`, default: `false`): Reverse scroll direction.
+
+**Example**:
+```tsx
+import { Marquee } from "kyn-ui";
+
+export function Example() {
+  return (
+    <Marquee
+      items={[
+        { id: "1", label: "Spring Physics", meta: "Motion" },
+        { id: "2", label: "Dark & Light", meta: "--kyn-*" },
+      ]}
+    />
+  );
+}
+```
+
+### Combobox (`combobox`)
+
+- **Category**: Core Primitive
+- **What it does**: Searchable select input with instant filtering, keyboard navigation, and spring menu.
+
+**Props**:
+- `options` (`ComboboxOption[]`, default: `5 options`): Selectable options.
+- `value` (`string`, default: `undefined`): Controlled value.
+- `placeholder` (`string`, default: `"Search framework..."`): Search input placeholder.
+- `sound` (`boolean`, default: `false`): Enable subtle Web Audio feedback.
+
+**Example**:
+```tsx
+import { Combobox } from "kyn-ui";
+
+export function Example() {
+  return <Combobox label="Framework" />;
+}
+```
+
+### Spotlight Card (`spotlight-card`)
+
+- **Category**: Interactive
+- **What it does**: Surface card with a soft spring-tracked radial spotlight following the pointer.
+
+**Props**:
+- `eyebrow` (`string`, default: `"Interactive"`): Small uppercase label.
+- `title` (`string`, default: `"Spotlight Surface"`): Card title.
+- `spotlightColor` (`string`, default: `"rgba(139, 124, 255, 0.16)"`): Radial spotlight color.
+
+**Example**:
+```tsx
+import { SpotlightCard } from "kyn-ui";
+
+export function Example() {
+  return (
+    <SpotlightCard
+      eyebrow="Interactive"
+      title="Spotlight Surface"
+      description="Move your pointer across this card."
+    />
+  );
+}
+```
+
+### Segmented Control (`segmented-control`)
+
+- **Category**: Core Primitive
+- **What it does**: Compact pill selector with a spring-sliding active indicator and arrow-key support.
+
+**Props**:
+- `options` (`SegmentedOption[]`, default: `Day/Week/Month`): Segment options.
+- `value` (`string`, default: `undefined`): Controlled active id.
+- `sound` (`boolean`, default: `false`): Enable subtle Web Audio feedback.
+
+**Example**:
+```tsx
+import { SegmentedControl } from "kyn-ui";
+
+export function Example() {
+  return (
+    <SegmentedControl
+      options={[
+        { id: "day", label: "Day" },
+        { id: "week", label: "Week" },
+        { id: "month", label: "Month" },
+      ]}
+    />
+  );
+}
+```
+
+### Copy Field (`copy-field`)
+
+- **Category**: Core Primitive
+- **What it does**: Read-only monospace field with one-click copy and animated check feedback.
+
+**Props**:
+- `value` (`string`, default: `"https://kyn-ui.rodrigobueno.dev"`): Text to copy.
+- `label` (`string`, default: `undefined`): Optional label.
+- `sound` (`boolean`, default: `false`): Enable subtle Web Audio feedback.
+
+**Example**:
+```tsx
+import { CopyField } from "kyn-ui";
+
+export function Example() {
+  return <CopyField label="Share URL" value="https://kyn-ui.rodrigobueno.dev" />;
+}
+```
+
+### Avatar Group (`avatar-group`)
+
+- **Category**: Core Primitive
+- **What it does**: Overlapping circular avatar stack that fans apart smoothly with spring physics on hover.
+
+**Props**:
+- `items` (`AvatarGroupItem[]`, default: `5 items`): Avatar entries.
+- `max` (`number`, default: `4`): Max avatars before +N badge.
+- `sound` (`boolean`, default: `false`): Enable subtle Web Audio feedback.
+
+**Example**:
+```tsx
+import { AvatarGroup } from "kyn-ui";
+
+export function Example() {
+  return <AvatarGroup max={4} />;
+}
+```
+
+### Progress Bar (`progress-bar`)
+
+- **Category**: Core Primitive
+- **What it does**: Spring-animated progress bar with percentage label and indeterminate mode.
+
+**Props**:
+- `value` (`number`, default: `64`): Current progress value.
+- `max` (`number`, default: `100`): Maximum value.
+- `indeterminate` (`boolean`, default: `false`): Continuous loading animation.
+- `color` (`string`, default: `"#8b7cff"`): Fill bar color.
+
+**Example**:
+```tsx
+import { ProgressBar } from "kyn-ui";
+
+export function Example() {
+  return <ProgressBar label="Upload progress" value={64} />;
+}
+```
+
+### Breadcrumbs (`breadcrumbs`)
+
+- **Category**: Core Primitive
+- **What it does**: Accessible navigation trail with customizable separator and current-page state.
+
+**Props**:
+- `items` (`BreadcrumbItem[]`, default: `3 items`): Breadcrumb links.
+- `separator` (`ReactNode`, default: `ChevronRight`): Custom separator element.
+
+**Example**:
+```tsx
+import { Breadcrumbs } from "kyn-ui";
+
+export function Example() {
+  return (
+    <Breadcrumbs
+      items={[
+        { id: "1", label: "Home", href: "/" },
+        { id: "2", label: "Components", href: "#gallery" },
+        { id: "3", label: "Breadcrumbs" },
+      ]}
+    />
+  );
+}
+```
+
+### Pagination (`pagination`)
+
+- **Category**: Core Primitive
+- **What it does**: Page selector with a spring-sliding active pill and automatic ellipsis.
+
+**Props**:
+- `totalPages` (`number`, default: `5`): Total number of pages.
+- `page` (`number`, default: `undefined`): Controlled active page.
+- `sound` (`boolean`, default: `false`): Enable subtle Web Audio feedback.
+
+**Example**:
+```tsx
+import { Pagination } from "kyn-ui";
+
+export function Example() {
+  return <Pagination totalPages={8} defaultPage={1} />;
+}
+```
+
+### Sortable Table (`sortable-table`)
+
+- **Category**: Interactive
+- **What it does**: Column-sortable table where rows smoothly reorder with spring layout transitions.
+
+**Props**:
+- `columns` (`SortableColumn[]`, default: `3 columns`): Table column definitions.
+- `rows` (`SortableRow[]`, default: `4 rows`): Table row data.
+- `sound` (`boolean`, default: `false`): Enable subtle Web Audio feedback.
+
+**Example**:
+```tsx
+import { SortableTable } from "kyn-ui";
+
+export function Example() {
+  return <SortableTable />;
+}
+```
+
+### Rating (`rating`)
+
+- **Category**: Interactive
+- **What it does**: Star rating control with spring hover/select physics and keyboard arrow navigation.
+
+**Props**:
+- `value` (`number`, default: `undefined`): Controlled rating value.
+- `max` (`number`, default: `5`): Number of stars.
+- `sound` (`boolean`, default: `false`): Enable subtle Web Audio feedback.
+
+**Example**:
+```tsx
+import { Rating } from "kyn-ui";
+
+export function Example() {
+  return <Rating label="Rate experience" defaultValue={4} />;
+}
+```
+
+### Color Swatch Picker (`color-swatch-picker`)
+
+- **Category**: Interactive
+- **What it does**: Color swatch selector with a spring-sliding active ring and hex input.
+
+**Props**:
+- `colors` (`string[]`, default: `6 presets`): Preset hex swatches.
+- `value` (`string`, default: `undefined`): Controlled hex color.
+- `allowCustom` (`boolean`, default: `true`): Show hex text input.
+- `sound` (`boolean`, default: `false`): Enable subtle Web Audio feedback.
+
+**Example**:
+```tsx
+import { ColorSwatchPicker } from "kyn-ui";
+
+export function Example() {
+  return <ColorSwatchPicker label="Accent color" />;
+}
+```
+
+### Area Chart (`area-chart`)
+
+- **Category**: Interactive
+- **What it does**: Gradient SVG area chart with animated stroke path and interactive point inspection.
+
+**Props**:
+- `title` (`string`, default: `"Revenue trend"`): Chart heading.
+- `data` (`AreaChartPoint[]`, default: `7 points`): Series data points.
+- `color` (`string`, default: `"#8b7cff"`): Stroke and gradient accent color.
+- `sound` (`boolean`, default: `false`): Enable subtle Web Audio feedback.
+
+**Example**:
+```tsx
+import { AreaChart } from "kyn-ui";
+
+export function Example() {
+  return <AreaChart title="Revenue trend" prefix="$" suffix="k" />;
+}
+```
+
+### Stacked Bar Chart (`stacked-bar-chart`)
+
+- **Category**: Interactive
+- **What it does**: Multi-series stacked vertical bars with spring entrance, hover dimming, and legend.
+
+**Props**:
+- `title` (`string`, default: `"Traffic by channel"`): Chart heading.
+- `data` (`StackedBarGroup[]`, default: `4 groups`): Grouped bar segments.
+- `sound` (`boolean`, default: `false`): Enable subtle Web Audio feedback.
+
+**Example**:
+```tsx
+import { StackedBarChart } from "kyn-ui";
+
+export function Example() {
+  return <StackedBarChart title="Traffic by channel" />;
+}
+```
+
+### Radar Chart (`radar-chart`)
+
+- **Category**: Interactive
+- **What it does**: Polygonal radar chart with spring-scaled area and interactive vertex inspection.
+
+**Props**:
+- `title` (`string`, default: `"Quality metrics"`): Chart heading.
+- `axes` (`RadarAxis[]`, default: `5 axes`): Radar axis values.
+- `color` (`string`, default: `"#8b7cff"`): Polygon accent color.
+- `sound` (`boolean`, default: `false`): Enable subtle Web Audio feedback.
+
+**Example**:
+```tsx
+import { RadarChart } from "kyn-ui";
+
+export function Example() {
+  return <RadarChart title="Quality metrics" />;
+}
+```
+
+### Scatter Plot (`scatter-plot`)
+
+- **Category**: Interactive
+- **What it does**: 2D scatter plot with proportional spring-animated bubbles and point readout.
+
+**Props**:
+- `title` (`string`, default: `"Spend vs. Conversions"`): Chart heading.
+- `points` (`ScatterPoint[]`, default: `5 points`): Data points.
+- `sound` (`boolean`, default: `false`): Enable subtle Web Audio feedback.
+
+**Example**:
+```tsx
+import { ScatterPlot } from "kyn-ui";
+
+export function Example() {
+  return <ScatterPlot title="Spend vs. Conversions" />;
+}
+```
+
+### Treemap (`treemap`)
+
+- **Category**: Interactive
+- **What it does**: Proportional treemap blocks with spring entrance for visualizing resource distribution.
+
+**Props**:
+- `title` (`string`, default: `"Resource allocation"`): Chart heading.
+- `items` (`TreemapItem[]`, default: `4 items`): Proportional blocks.
+- `unit` (`string`, default: `"%"`): Value unit suffix.
+- `sound` (`boolean`, default: `false`): Enable subtle Web Audio feedback.
+
+**Example**:
+```tsx
+import { Treemap } from "kyn-ui";
+
+export function Example() {
+  return <Treemap title="Resource allocation" />;
+}
+```
+
+### Alert Banner (`alert-banner`)
+
+- **Category**: Core Primitive
+- **What it does**: Dismissible status banner with semantic variants and spring entrance/exit.
+
+**Props**:
+- `title` (`string`, default: `"Deployment ready"`): Banner heading.
+- `variant` (`"info" | "success" | "warning" | "danger"`, default: `"info"`): Semantic style.
+- `dismissible` (`boolean`, default: `true`): Show close button.
+- `sound` (`boolean`, default: `false`): Enable subtle Web Audio feedback.
+
+**Example**:
+```tsx
+import { AlertBanner } from "kyn-ui";
+
+export function Example() {
+  return (
+    <AlertBanner
+      variant="success"
+      title="Deployment ready"
+      description="Your latest build is live."
+    />
+  );
+}
+```
+
+### Empty State (`empty-state`)
+
+- **Category**: Core Primitive
+- **What it does**: Dashed empty-state container with icon, message, and spring CTA button.
+
+**Props**:
+- `title` (`string`, default: `"No items yet"`): Empty state heading.
+- `description` (`string`, default: `default text`): Supporting message.
+- `actionLabel` (`string`, default: `"Create item"`): Primary button label.
+- `sound` (`boolean`, default: `false`): Enable subtle Web Audio feedback.
+
+**Example**:
+```tsx
+import { EmptyState } from "kyn-ui";
+
+export function Example() {
+  return <EmptyState title="No items yet" actionLabel="Create item" />;
+}
+```
+
+### Filter Chips (`filter-chips`)
+
+- **Category**: Core Primitive
+- **What it does**: Multi-select pill filter bar with animated checkmarks and spring tap feedback.
+
+**Props**:
+- `items` (`FilterChipItem[]`, default: `4 items`): Filter chip options.
+- `multiple` (`boolean`, default: `true`): Allow multiple active chips.
+- `sound` (`boolean`, default: `false`): Enable subtle Web Audio feedback.
+
+**Example**:
+```tsx
+import { FilterChips } from "kyn-ui";
+
+export function Example() {
+  return <FilterChips />;
+}
+```
+
+### Sidebar Nav (`sidebar-nav`)
+
+- **Category**: Core Primitive
+- **What it does**: Collapsible vertical navigation rail with a spring-sliding active indicator.
+
+**Props**:
+- `items` (`SidebarNavItem[]`, default: `5 items`): Navigation items.
+- `collapsible` (`boolean`, default: `true`): Show collapse toggle.
+- `sound` (`boolean`, default: `false`): Enable subtle Web Audio feedback.
+
+**Example**:
+```tsx
+import { SidebarNav } from "kyn-ui";
+
+export function Example() {
+  return <SidebarNav />;
+}
+```
+
+### Key Value List (`key-value-list`)
+
+- **Category**: Core Primitive
+- **What it does**: Aligned key-value summary card for metadata, deployments, or user details with copyable rows.
+
+**Props**:
+- `title` (`string`, default: `"Deployment details"`): Card header title.
+- `items` (`KeyValueItem[]`, default: `4 items`): Key-value pairs.
+- `sound` (`boolean`, default: `false`): Enable subtle Web Audio feedback.
+
+**Example**:
+```tsx
+import { KeyValueList } from "kyn-ui";
+
+export function Example() {
+  return <KeyValueList title="Deployment details" />;
+}
+```
+
+### Status Stepper (`status-stepper`)
+
+- **Category**: Interactive
+- **What it does**: Horizontal pipeline stepper with spring-animated progress connector and clickable stages.
+
+**Props**:
+- `steps` (`StatusStepItem[]`, default: `4 steps`): Pipeline step items.
+- `activeIndex` (`number`, default: `undefined`): Controlled active step.
+- `sound` (`boolean`, default: `false`): Enable subtle Web Audio feedback.
+
+**Example**:
+```tsx
+import { StatusStepper } from "kyn-ui";
+
+export function Example() {
+  return <StatusStepper defaultActiveIndex={2} />;
+}
+```
+
+### Side Drawer (`side-drawer`)
+
+- **Category**: Core Primitive
+- **What it does**: Spring-animated slide-over panel anchored to the left or right edge with Escape dismiss.
+
+**Props**:
+- `triggerLabel` (`string`, default: `"Open side drawer"`): Trigger button text.
+- `side` (`"left" | "right"`, default: `"right"`): Drawer edge.
+- `sound` (`boolean`, default: `false`): Enable subtle Web Audio feedback.
+
+**Example**:
+```tsx
+import { SideDrawer } from "kyn-ui";
+
+export function Example() {
+  return <SideDrawer triggerLabel="Open inspector" side="right" />;
+}
+```
+
+### Live Search (`live-search`)
+
+- **Category**: Interactive
+- **What it does**: Instant filter search box with keyboard shortcut focus and spring results dropdown.
+
+**Props**:
+- `items` (`LiveSearchItem[]`, default: `5 items`): Searchable items.
+- `shortcutKey` (`string`, default: `"/"`): Global shortcut key.
+- `sound` (`boolean`, default: `false`): Enable subtle Web Audio feedback.
+
+**Example**:
+```tsx
+import { LiveSearch } from "kyn-ui";
+
+export function Example() {
+  return <LiveSearch placeholder="Quick search..." />;
+}
+```
+
+### Split Button (`split-button`)
+
+- **Category**: Core Primitive
+- **What it does**: Primary action button paired with a spring-animated dropdown of secondary actions.
+
+**Props**:
+- `label` (`string`, default: `"Publish"`): Primary button label.
+- `actions` (`SplitButtonAction[]`, default: `default list`): Secondary menu actions.
+- `variant` (`"primary" | "secondary"`, default: `"primary"`): Visual variant.
+- `sound` (`boolean`, default: `false`): Enable subtle Web Audio feedback.
+
+**Example**:
+```tsx
+import { SplitButton } from "kyn-ui";
+
+export function Example() {
+  return (
+    <SplitButton
+      label="Publish"
+      actions={[
+        { id: "draft", label: "Save as draft" },
+        { id: "schedule", label: "Schedule release" },
+      ]}
+    />
+  );
+}
+```
+
+### Code Block (`code-block`)
+
+- **Category**: Interactive
+- **What it does**: Tabbed code snippet viewer with a spring-sliding active tab indicator and copy feedback.
+
+**Props**:
+- `tabs` (`CodeBlockTab[]`, default: `npm/pnpm/bun`): Tabbed code snippets.
+- `code` (`string`, default: `undefined`): Single snippet when tabs are omitted.
+- `showLineNumbers` (`boolean`, default: `false`): Show line numbers.
+- `sound` (`boolean`, default: `false`): Enable subtle Web Audio feedback.
+
+**Example**:
+```tsx
+import { CodeBlock } from "kyn-ui";
+
+export function Example() {
+  return (
+    <CodeBlock
+      tabs={[
+        { id: "npm", label: "npm", code: "npm install kyn-ui motion" },
+        { id: "pnpm", label: "pnpm", code: "pnpm add kyn-ui motion" },
+      ]}
+    />
+  );
+}
+```
+
+### Number Ticker (`number-ticker`)
+
+- **Category**: Interactive
+- **What it does**: Spring-animated numeric counter with locale formatting, prefix, and suffix support.
+
+**Props**:
+- `value` (`number`, default: `1280`): Target numeric value.
+- `prefix` (`string`, default: `""`): Prefix before the number.
+- `suffix` (`string`, default: `""`): Suffix after the number.
+- `decimals` (`number`, default: `0`): Fraction digits to display.
+
+**Example**:
+```tsx
+import { NumberTicker } from "kyn-ui";
+
+export function Example() {
+  return <NumberTicker value={48290} prefix="$" className="text-3xl font-semibold" />;
+}
+```
+
+### Popover (`popover`)
+
+- **Category**: Core Primitive
+- **What it does**: Anchored floating panel with spring entrance, alignment options, and Escape/outside-click dismiss.
+
+**Props**:
+- `triggerLabel` (`string`, default: `"Open popover"`): Trigger button text.
+- `title` (`string`, default: `"Workspace settings"`): Panel heading.
+- `description` (`string`, default: `default text`): Panel description.
+- `align` (`"start" | "center" | "end"`, default: `"center"`): Horizontal alignment.
+- `sound` (`boolean`, default: `false`): Enable subtle Web Audio feedback.
+
+**Example**:
+```tsx
+import { Popover } from "kyn-ui";
+
+export function Example() {
+  return (
+    <Popover
+      triggerLabel="Settings"
+      title="Motion tokens"
+      description="Adjust spring damping and duration."
+    />
+  );
+}
+```
+
+### Orbit Menu (`orbit-menu`)
+
+- **Category**: Interactive
+- **What it does**: Radial action menu that fans shortcuts out in an arc around the trigger button with spring physics.
+
+**Props**:
+- `items` (`OrbitMenuItem[]`, default: `4 items`): Radial shortcut items.
+- `radius` (`number`, default: `74`): Orbit radius in pixels.
+- `sound` (`boolean`, default: `false`): Enable subtle Web Audio feedback.
+
+**Example**:
+```tsx
+import { OrbitMenu } from "kyn-ui";
+
+export function Example() {
+  return <OrbitMenu />;
 }
 ```
 

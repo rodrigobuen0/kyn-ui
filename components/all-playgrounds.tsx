@@ -7,9 +7,13 @@ import {
   ActionApproval,
   ActivityBars,
   AgentSteps,
+  AlertBanner,
+  AreaChart,
   Avatar,
+  AvatarGroup,
   Badge,
   BottomDrawer,
+  Breadcrumbs,
   Button,
   Card,
   CardDescription,
@@ -17,46 +21,73 @@ import {
   CardTitle,
   ChatBox,
   Checkbox,
+  CodeBlock,
   CodeDiff,
+  ColorSwatchPicker,
+  Combobox,
   CommandBar,
   ConfettiButton,
   ContextMenu,
   ContextMeter,
   ConversionFunnel,
+  CopyField,
   DateRangeCalendar,
   Divider,
   Dock,
   ElasticSlider,
+  EmptyState,
   FileUpload,
+  FilterChips,
   GlowGrid,
   GoalGauge,
   HoldButton,
   ImageCompare,
   Input,
+  KeyValueList,
   LiquidSwitch,
+  LiveSearch,
   MagneticButton,
+  Marquee,
   MetricCard,
   NotificationStack,
+  NumberTicker,
+  OrbitMenu,
+  Pagination,
   PasswordStrength,
+  Popover,
+  ProgressBar,
   QuantitySelector,
+  RadarChart,
   RadioGroup,
   RankingBars,
+  Rating,
   ReorderList,
+  ScatterPlot,
   ScrambleText,
   ScrollReveal,
+  SegmentedControl,
   Select,
   SharedTooltipGroup,
+  SideDrawer,
+  SidebarNav,
   SkeletonLoader,
   SlideToConfirm,
   SnapCarousel,
+  SortableTable,
   Spinner,
+  SplitButton,
+  SpotlightCard,
   SpringModal,
   SpringTabs,
+  StackedBarChart,
   StatusButton,
+  StatusStepper,
   StepWizard,
+  TagInput,
   Textarea,
   Timeline,
   ToastStack,
+  Treemap,
   VectorField,
   VerificationCode,
   VoiceInput,
@@ -219,6 +250,7 @@ export function GalleryCardPreview({ slug }: { slug: string }) {
   const [rankingItems, setRankingItems] = React.useState(SAMPLE_RANKING);
   const [toasts, setToasts] = React.useState(INITIAL_TOASTS);
   const [skeletonLoaded, setSkeletonLoaded] = React.useState(false);
+  const [tickerValue, setTickerValue] = React.useState(48290);
 
   switch (slug) {
     case "hold-button":
@@ -660,6 +692,128 @@ export function GalleryCardPreview({ slug }: { slug: string }) {
           </span>
         </VectorField>
       );
+
+    case "tag-input":
+      return <TagInput sound={soundEnabled} />;
+
+    case "split-button":
+      return <SplitButton sound={soundEnabled} />;
+
+    case "code-block":
+      return (
+        <CodeBlock
+          copyLabel={t.copyLabel}
+          copiedLabel={t.copiedLabel}
+          sound={soundEnabled}
+        />
+      );
+
+    case "number-ticker":
+      return (
+        <div className="flex flex-col items-center gap-3">
+          <NumberTicker
+            value={tickerValue}
+            prefix="$"
+            className="text-4xl font-semibold"
+          />
+          <Button
+            size="sm"
+            variant="secondary"
+            onClick={() =>
+              setTickerValue(Math.round(12000 + Math.random() * 88000))
+            }
+          >
+            Randomize
+          </Button>
+        </div>
+      );
+
+    case "popover":
+      return <Popover sound={soundEnabled} />;
+
+    case "orbit-menu":
+      return <OrbitMenu sound={soundEnabled} />;
+
+    case "marquee":
+      return <Marquee />;
+
+    case "combobox":
+      return <Combobox sound={soundEnabled} />;
+
+    case "spotlight-card":
+      return <SpotlightCard />;
+
+    case "segmented-control":
+      return <SegmentedControl sound={soundEnabled} />;
+
+    case "copy-field":
+      return (
+        <CopyField
+          copyLabel={t.copyLabel}
+          copiedLabel={t.copiedLabel}
+          sound={soundEnabled}
+        />
+      );
+
+    case "avatar-group":
+      return <AvatarGroup sound={soundEnabled} />;
+
+    case "progress-bar":
+      return <ProgressBar />;
+
+    case "breadcrumbs":
+      return <Breadcrumbs />;
+
+    case "pagination":
+      return <Pagination totalPages={6} sound={soundEnabled} />;
+
+    case "sortable-table":
+      return <SortableTable sound={soundEnabled} />;
+
+    case "rating":
+      return <Rating sound={soundEnabled} />;
+
+    case "color-swatch-picker":
+      return <ColorSwatchPicker sound={soundEnabled} />;
+
+    case "area-chart":
+      return <AreaChart sound={soundEnabled} />;
+
+    case "stacked-bar-chart":
+      return <StackedBarChart sound={soundEnabled} />;
+
+    case "radar-chart":
+      return <RadarChart sound={soundEnabled} />;
+
+    case "scatter-plot":
+      return <ScatterPlot sound={soundEnabled} />;
+
+    case "treemap":
+      return <Treemap sound={soundEnabled} />;
+
+    case "alert-banner":
+      return <AlertBanner sound={soundEnabled} />;
+
+    case "empty-state":
+      return <EmptyState sound={soundEnabled} />;
+
+    case "filter-chips":
+      return <FilterChips sound={soundEnabled} />;
+
+    case "sidebar-nav":
+      return <SidebarNav sound={soundEnabled} />;
+
+    case "key-value-list":
+      return <KeyValueList sound={soundEnabled} />;
+
+    case "status-stepper":
+      return <StatusStepper sound={soundEnabled} />;
+
+    case "side-drawer":
+      return <SideDrawer sound={soundEnabled} />;
+
+    case "live-search":
+      return <LiveSearch sound={soundEnabled} />;
 
     case "code-diff":
       return (
@@ -2959,6 +3113,560 @@ export function ComponentPlayground({ slug }: { slug: string }) {
               <p className="m-0 text-xs text-[var(--kyn-muted)]">
                 Lightweight 2D Canvas field of micro-dashes with spring-damped pointer orientation, reduced-motion support, and automatic dark/light theming.
               </p>
+            </>
+          }
+        />
+      );
+
+    case "tag-input":
+      return (
+        <PlaygroundShell
+          preview={<TagInput label="Keywords" sound={effectiveSound} />}
+          controls={
+            <>
+              <h2 className="m-0 text-sm font-semibold text-[var(--kyn-text)]">Props Controls</h2>
+              <Checkbox
+                label="sound (Web Audio)"
+                checked={effectiveSound}
+                onCheckedChange={setLocalSound}
+              />
+            </>
+          }
+        />
+      );
+
+    case "split-button":
+      return (
+        <PlaygroundShell
+          preview={<SplitButton sound={effectiveSound} />}
+          controls={
+            <>
+              <h2 className="m-0 text-sm font-semibold text-[var(--kyn-text)]">Props Controls</h2>
+              <Checkbox
+                label="sound (Web Audio)"
+                checked={effectiveSound}
+                onCheckedChange={setLocalSound}
+              />
+            </>
+          }
+        />
+      );
+
+    case "code-block":
+      return (
+        <PlaygroundShell
+          preview={
+            <CodeBlock
+              showLineNumbers
+              copyLabel={t.copyLabel}
+              copiedLabel={t.copiedLabel}
+              sound={effectiveSound}
+            />
+          }
+          controls={
+            <>
+              <h2 className="m-0 text-sm font-semibold text-[var(--kyn-text)]">Props Controls</h2>
+              <Checkbox
+                label="sound (Web Audio)"
+                checked={effectiveSound}
+                onCheckedChange={setLocalSound}
+              />
+            </>
+          }
+        />
+      );
+
+    case "number-ticker":
+      return (
+        <PlaygroundShell
+          preview={
+            <div className="flex flex-col items-center gap-4">
+              <NumberTicker
+                value={gaugeValue * 1000}
+                prefix="$"
+                className="text-4xl font-semibold"
+              />
+              <Button
+                size="sm"
+                variant="secondary"
+                onClick={() =>
+                  setGaugeValue(Math.round(15 + Math.random() * 85))
+                }
+              >
+                Randomize
+              </Button>
+            </div>
+          }
+          controls={
+            <>
+              <h2 className="m-0 text-sm font-semibold text-[var(--kyn-text)]">Props Controls</h2>
+              <p className="m-0 text-xs text-[var(--kyn-muted)]">
+                Click Randomize to see spring-interpolated counting.
+              </p>
+            </>
+          }
+        />
+      );
+
+    case "popover":
+      return (
+        <PlaygroundShell
+          preview={<Popover sound={effectiveSound} />}
+          controls={
+            <>
+              <h2 className="m-0 text-sm font-semibold text-[var(--kyn-text)]">Props Controls</h2>
+              <Checkbox
+                label="sound (Web Audio)"
+                checked={effectiveSound}
+                onCheckedChange={setLocalSound}
+              />
+            </>
+          }
+        />
+      );
+
+    case "orbit-menu":
+      return (
+        <PlaygroundShell
+          preview={<OrbitMenu sound={effectiveSound} />}
+          controls={
+            <>
+              <h2 className="m-0 text-sm font-semibold text-[var(--kyn-text)]">Props Controls</h2>
+              <Checkbox
+                label="sound (Web Audio)"
+                checked={effectiveSound}
+                onCheckedChange={setLocalSound}
+              />
+            </>
+          }
+        />
+      );
+
+    case "marquee":
+      return (
+        <PlaygroundShell
+          preview={<Marquee />}
+          controls={
+            <>
+              <h2 className="m-0 text-sm font-semibold text-[var(--kyn-text)]">Props Controls</h2>
+              <p className="m-0 text-xs text-[var(--kyn-muted)]">
+                Hover or focus the strip to pause scrolling smoothly.
+              </p>
+            </>
+          }
+        />
+      );
+
+    case "combobox":
+      return (
+        <PlaygroundShell
+          preview={<Combobox label="Framework" sound={effectiveSound} />}
+          controls={
+            <>
+              <h2 className="m-0 text-sm font-semibold text-[var(--kyn-text)]">Props Controls</h2>
+              <Checkbox
+                label="sound (Web Audio)"
+                checked={effectiveSound}
+                onCheckedChange={setLocalSound}
+              />
+            </>
+          }
+        />
+      );
+
+    case "spotlight-card":
+      return (
+        <PlaygroundShell
+          preview={<SpotlightCard />}
+          controls={
+            <>
+              <h2 className="m-0 text-sm font-semibold text-[var(--kyn-text)]">Props Controls</h2>
+              <p className="m-0 text-xs text-[var(--kyn-muted)]">
+                Move your pointer over the card to track the radial spotlight.
+              </p>
+            </>
+          }
+        />
+      );
+
+    case "segmented-control":
+      return (
+        <PlaygroundShell
+          preview={<SegmentedControl sound={effectiveSound} />}
+          controls={
+            <>
+              <h2 className="m-0 text-sm font-semibold text-[var(--kyn-text)]">Props Controls</h2>
+              <Checkbox
+                label="sound (Web Audio)"
+                checked={effectiveSound}
+                onCheckedChange={setLocalSound}
+              />
+            </>
+          }
+        />
+      );
+
+    case "copy-field":
+      return (
+        <PlaygroundShell
+          preview={
+            <CopyField
+              label="Share URL"
+              copyLabel={t.copyLabel}
+              copiedLabel={t.copiedLabel}
+              sound={effectiveSound}
+            />
+          }
+          controls={
+            <>
+              <h2 className="m-0 text-sm font-semibold text-[var(--kyn-text)]">Props Controls</h2>
+              <Checkbox
+                label="sound (Web Audio)"
+                checked={effectiveSound}
+                onCheckedChange={setLocalSound}
+              />
+            </>
+          }
+        />
+      );
+
+    case "avatar-group":
+      return (
+        <PlaygroundShell
+          preview={<AvatarGroup sound={effectiveSound} />}
+          controls={
+            <>
+              <h2 className="m-0 text-sm font-semibold text-[var(--kyn-text)]">Props Controls</h2>
+              <Checkbox
+                label="sound (Web Audio)"
+                checked={effectiveSound}
+                onCheckedChange={setLocalSound}
+              />
+            </>
+          }
+        />
+      );
+
+    case "progress-bar":
+      return (
+        <PlaygroundShell
+          preview={<ProgressBar value={gaugeValue} />}
+          controls={
+            <>
+              <h2 className="m-0 text-sm font-semibold text-[var(--kyn-text)]">Props Controls</h2>
+              <Button
+                size="sm"
+                variant="secondary"
+                onClick={() =>
+                  setGaugeValue(Math.round(15 + Math.random() * 85))
+                }
+              >
+                Randomize
+              </Button>
+            </>
+          }
+        />
+      );
+
+    case "breadcrumbs":
+      return (
+        <PlaygroundShell
+          preview={<Breadcrumbs />}
+          controls={
+            <>
+              <h2 className="m-0 text-sm font-semibold text-[var(--kyn-text)]">Props Controls</h2>
+              <p className="m-0 text-xs text-[var(--kyn-muted)]">
+                Accessible Breadcrumb trail with aria-current on the active page.
+              </p>
+            </>
+          }
+        />
+      );
+
+    case "pagination":
+      return (
+        <PlaygroundShell
+          preview={<Pagination totalPages={8} sound={effectiveSound} />}
+          controls={
+            <>
+              <h2 className="m-0 text-sm font-semibold text-[var(--kyn-text)]">Props Controls</h2>
+              <Checkbox
+                label="sound (Web Audio)"
+                checked={effectiveSound}
+                onCheckedChange={setLocalSound}
+              />
+            </>
+          }
+        />
+      );
+
+    case "sortable-table":
+      return (
+        <PlaygroundShell
+          preview={<SortableTable sound={effectiveSound} />}
+          controls={
+            <>
+              <h2 className="m-0 text-sm font-semibold text-[var(--kyn-text)]">Props Controls</h2>
+              <Checkbox
+                label="sound (Web Audio)"
+                checked={effectiveSound}
+                onCheckedChange={setLocalSound}
+              />
+            </>
+          }
+        />
+      );
+
+    case "rating":
+      return (
+        <PlaygroundShell
+          preview={<Rating sound={effectiveSound} />}
+          controls={
+            <>
+              <h2 className="m-0 text-sm font-semibold text-[var(--kyn-text)]">Props Controls</h2>
+              <Checkbox
+                label="sound (Web Audio)"
+                checked={effectiveSound}
+                onCheckedChange={setLocalSound}
+              />
+            </>
+          }
+        />
+      );
+
+    case "color-swatch-picker":
+      return (
+        <PlaygroundShell
+          preview={<ColorSwatchPicker sound={effectiveSound} />}
+          controls={
+            <>
+              <h2 className="m-0 text-sm font-semibold text-[var(--kyn-text)]">Props Controls</h2>
+              <Checkbox
+                label="sound (Web Audio)"
+                checked={effectiveSound}
+                onCheckedChange={setLocalSound}
+              />
+            </>
+          }
+        />
+      );
+
+    case "area-chart":
+      return (
+        <PlaygroundShell
+          preview={<AreaChart sound={effectiveSound} />}
+          controls={
+            <>
+              <h2 className="m-0 text-sm font-semibold text-[var(--kyn-text)]">Props Controls</h2>
+              <Checkbox
+                label="sound (Web Audio)"
+                checked={effectiveSound}
+                onCheckedChange={setLocalSound}
+              />
+            </>
+          }
+        />
+      );
+
+    case "stacked-bar-chart":
+      return (
+        <PlaygroundShell
+          preview={<StackedBarChart sound={effectiveSound} />}
+          controls={
+            <>
+              <h2 className="m-0 text-sm font-semibold text-[var(--kyn-text)]">Props Controls</h2>
+              <Checkbox
+                label="sound (Web Audio)"
+                checked={effectiveSound}
+                onCheckedChange={setLocalSound}
+              />
+            </>
+          }
+        />
+      );
+
+    case "radar-chart":
+      return (
+        <PlaygroundShell
+          preview={<RadarChart sound={effectiveSound} />}
+          controls={
+            <>
+              <h2 className="m-0 text-sm font-semibold text-[var(--kyn-text)]">Props Controls</h2>
+              <Checkbox
+                label="sound (Web Audio)"
+                checked={effectiveSound}
+                onCheckedChange={setLocalSound}
+              />
+            </>
+          }
+        />
+      );
+
+    case "scatter-plot":
+      return (
+        <PlaygroundShell
+          preview={<ScatterPlot sound={effectiveSound} />}
+          controls={
+            <>
+              <h2 className="m-0 text-sm font-semibold text-[var(--kyn-text)]">Props Controls</h2>
+              <Checkbox
+                label="sound (Web Audio)"
+                checked={effectiveSound}
+                onCheckedChange={setLocalSound}
+              />
+            </>
+          }
+        />
+      );
+
+    case "treemap":
+      return (
+        <PlaygroundShell
+          preview={<Treemap sound={effectiveSound} />}
+          controls={
+            <>
+              <h2 className="m-0 text-sm font-semibold text-[var(--kyn-text)]">Props Controls</h2>
+              <Checkbox
+                label="sound (Web Audio)"
+                checked={effectiveSound}
+                onCheckedChange={setLocalSound}
+              />
+            </>
+          }
+        />
+      );
+
+    case "alert-banner":
+      return (
+        <PlaygroundShell
+          preview={<AlertBanner sound={effectiveSound} />}
+          controls={
+            <>
+              <h2 className="m-0 text-sm font-semibold text-[var(--kyn-text)]">Props Controls</h2>
+              <Checkbox
+                label="sound (Web Audio)"
+                checked={effectiveSound}
+                onCheckedChange={setLocalSound}
+              />
+            </>
+          }
+        />
+      );
+
+    case "empty-state":
+      return (
+        <PlaygroundShell
+          preview={<EmptyState sound={effectiveSound} />}
+          controls={
+            <>
+              <h2 className="m-0 text-sm font-semibold text-[var(--kyn-text)]">Props Controls</h2>
+              <Checkbox
+                label="sound (Web Audio)"
+                checked={effectiveSound}
+                onCheckedChange={setLocalSound}
+              />
+            </>
+          }
+        />
+      );
+
+    case "filter-chips":
+      return (
+        <PlaygroundShell
+          preview={<FilterChips sound={effectiveSound} />}
+          controls={
+            <>
+              <h2 className="m-0 text-sm font-semibold text-[var(--kyn-text)]">Props Controls</h2>
+              <Checkbox
+                label="sound (Web Audio)"
+                checked={effectiveSound}
+                onCheckedChange={setLocalSound}
+              />
+            </>
+          }
+        />
+      );
+
+    case "sidebar-nav":
+      return (
+        <PlaygroundShell
+          preview={<SidebarNav sound={effectiveSound} />}
+          controls={
+            <>
+              <h2 className="m-0 text-sm font-semibold text-[var(--kyn-text)]">Props Controls</h2>
+              <Checkbox
+                label="sound (Web Audio)"
+                checked={effectiveSound}
+                onCheckedChange={setLocalSound}
+              />
+            </>
+          }
+        />
+      );
+
+    case "key-value-list":
+      return (
+        <PlaygroundShell
+          preview={<KeyValueList sound={effectiveSound} />}
+          controls={
+            <>
+              <h2 className="m-0 text-sm font-semibold text-[var(--kyn-text)]">Props Controls</h2>
+              <Checkbox
+                label="sound (Web Audio)"
+                checked={effectiveSound}
+                onCheckedChange={setLocalSound}
+              />
+            </>
+          }
+        />
+      );
+
+    case "status-stepper":
+      return (
+        <PlaygroundShell
+          preview={<StatusStepper sound={effectiveSound} />}
+          controls={
+            <>
+              <h2 className="m-0 text-sm font-semibold text-[var(--kyn-text)]">Props Controls</h2>
+              <Checkbox
+                label="sound (Web Audio)"
+                checked={effectiveSound}
+                onCheckedChange={setLocalSound}
+              />
+            </>
+          }
+        />
+      );
+
+    case "side-drawer":
+      return (
+        <PlaygroundShell
+          preview={<SideDrawer sound={effectiveSound} />}
+          controls={
+            <>
+              <h2 className="m-0 text-sm font-semibold text-[var(--kyn-text)]">Props Controls</h2>
+              <Checkbox
+                label="sound (Web Audio)"
+                checked={effectiveSound}
+                onCheckedChange={setLocalSound}
+              />
+            </>
+          }
+        />
+      );
+
+    case "live-search":
+      return (
+        <PlaygroundShell
+          preview={<LiveSearch sound={effectiveSound} />}
+          controls={
+            <>
+              <h2 className="m-0 text-sm font-semibold text-[var(--kyn-text)]">Props Controls</h2>
+              <Checkbox
+                label="sound (Web Audio)"
+                checked={effectiveSound}
+                onCheckedChange={setLocalSound}
+              />
             </>
           }
         />

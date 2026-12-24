@@ -1,23 +1,53 @@
 "use client";
 
+import * as React from "react";
 import Link from "next/link";
-import { Moon, Sun, Volume2, VolumeX } from "lucide-react";
+import { Check, ChevronDown, Globe, Moon, Sun, Volume2, VolumeX } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useTheme } from "./theme-provider";
 import { useSound } from "./sound-provider";
 import { useLocale, type KynLocale } from "./locale-provider";
 import { LOCALE_STRINGS } from "@/lib/i18n-presets";
 
-const LOCALE_OPTIONS: { id: KynLocale; label: string }[] = [
-  { id: "en", label: "EN" },
-  { id: "pt-BR", label: "PT" },
-  { id: "es", label: "ES" },
+const LOCALE_OPTIONS: { id: KynLocale; code: string; name: string }[] = [
+  { id: "en", code: "EN", name: "English" },
+  { id: "pt-BR", code: "PT", name: "Português" },
+  { id: "es", code: "ES", name: "Español" },
+  { id: "fr", code: "FR", name: "Français" },
+  { id: "de", code: "DE", name: "Deutsch" },
+  { id: "ja", code: "JA", name: "日本語" },
+  { id: "zh", code: "ZH", name: "中文" },
 ];
 
 export function SiteHeader() {
   const { theme, toggleTheme } = useTheme();
   const { soundEnabled, toggleSound } = useSound();
   const { locale, setLocale } = useLocale();
+  const reducedMotion = useReducedMotion();
   const t = LOCALE_STRINGS[locale];
+  const [langOpen, setLangOpen] = React.useState(false);
+  const langRef = React.useRef<HTMLDivElement>(null);
+
+  const currentLang =
+    LOCALE_OPTIONS.find((opt) => opt.id === locale) ?? LOCALE_OPTIONS[0];
+
+  React.useEffect(() => {
+    if (!langOpen) return;
+    const onPointerDown = (e: PointerEvent) => {
+      if (!langRef.current?.contains(e.target as Node)) {
+        setLangOpen(false);
+      }
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setLangOpen(false);
+    };
+    window.addEventListener("pointerdown", onPointerDown);
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      window.removeEventListener("pointerdown", onPointerDown);
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [langOpen]);
 
   return (
     <header className="sticky top-0 z-40 border-b border-[var(--kyn-border)] bg-[var(--kyn-bg)]/85 backdrop-blur-md">
@@ -41,26 +71,75 @@ export function SiteHeader() {
         </div>
 
         <div className="flex items-center gap-2">
-          <div
-            role="group"
-            aria-label="Language"
-            className="flex rounded-[var(--kyn-radius-pill)] border border-[var(--kyn-border)] bg-[var(--kyn-card)] p-0.5"
-          >
-            {LOCALE_OPTIONS.map((opt) => (
-              <button
-                key={opt.id}
-                type="button"
-                onClick={() => setLocale(opt.id)}
-                aria-pressed={locale === opt.id}
-                className={`cursor-pointer rounded-[var(--kyn-radius-pill)] border-0 px-2.5 py-1 text-[11px] font-medium transition-colors ${
-                  locale === opt.id
-                    ? "bg-[var(--kyn-accent)] text-[var(--kyn-accent-fg)]"
-                    : "bg-transparent text-[var(--kyn-muted)] hover:text-[var(--kyn-text)]"
+          <div ref={langRef} className="relative">
+            <button
+              type="button"
+              aria-haspopup="menu"
+              aria-expanded={langOpen}
+              aria-label="Language"
+              onClick={() => setLangOpen((v) => !v)}
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-[var(--kyn-radius-pill)] border border-[var(--kyn-border)] bg-[var(--kyn-card)] px-2.5 py-1.5 text-xs font-medium text-[var(--kyn-text)] transition-colors hover:border-[var(--kyn-border-strong)] sm:px-3"
+            >
+              <Globe className="h-3.5 w-3.5 text-[var(--kyn-muted)]" />
+              <span>{currentLang.code}</span>
+              <ChevronDown
+                className={`h-3 w-3 text-[var(--kyn-muted)] transition-transform ${
+                  langOpen ? "rotate-180" : ""
                 }`}
-              >
-                {opt.label}
-              </button>
-            ))}
+              />
+            </button>
+
+            <AnimatePresence>
+              {langOpen && (
+                <motion.div
+                  role="menu"
+                  initial={
+                    reducedMotion
+                      ? { opacity: 0 }
+                      : { opacity: 0, y: -6, scale: 0.96 }
+                  }
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={
+                    reducedMotion
+                      ? { opacity: 0 }
+                      : { opacity: 0, y: -4, scale: 0.96 }
+                  }
+                  transition={{ type: "spring", stiffness: 420, damping: 28 }}
+                  className="absolute right-0 top-full z-50 mt-2 w-40 origin-top-right rounded-[var(--kyn-radius-md)] border border-[var(--kyn-border)] bg-[var(--kyn-card)] p-1 shadow-[var(--kyn-shadow-card)]"
+                >
+                  {LOCALE_OPTIONS.map((opt) => {
+                    const active = opt.id === locale;
+                    return (
+                      <button
+                        key={opt.id}
+                        role="menuitemradio"
+                        aria-checked={active}
+                        type="button"
+                        onClick={() => {
+                          setLocale(opt.id);
+                          setLangOpen(false);
+                        }}
+                        className={`flex w-full cursor-pointer items-center justify-between gap-2 rounded-[var(--kyn-radius-sm)] border-0 px-2.5 py-1.5 text-left text-xs transition-colors ${
+                          active
+                            ? "bg-[var(--kyn-surface)] font-medium text-[var(--kyn-text)]"
+                            : "bg-transparent text-[var(--kyn-muted)] hover:bg-[var(--kyn-surface)] hover:text-[var(--kyn-text)]"
+                        }`}
+                      >
+                        <span className="flex items-center gap-2">
+                          <span className="w-5 font-mono text-[10px] opacity-70">
+                            {opt.code}
+                          </span>
+                          <span>{opt.name}</span>
+                        </span>
+                        {active ? (
+                          <Check className="h-3.5 w-3.5 text-[#3ecf8e]" />
+                        ) : null}
+                      </button>
+                    );
+                  })}
+                </motion.div>
+              )}
+            </AnimatePresence>
           </div>
 
           <button
